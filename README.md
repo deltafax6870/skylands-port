@@ -2,6 +2,7 @@
 
 Unofficial compatibility work on [Sky Lands by DeepCanionStudio](https://github.com/DeepCanionStudio/SkyLandsForge).
 See [LICENSE.md](LICENSE.md) for original creator links and the upstream license discrepancy.
+See [TESTING.md](TESTING.md) for the Crystal Launcher verification results.
 
 ## First worldgen repair
 
@@ -28,7 +29,7 @@ Copy TerraBlender, GeckoLib, Cloth Config and Player Animator jars matching NeoF
 
 ## Remaining work
 
-- Runtime-test the candidate in a separate 1.21.1 instance and newly generated chunks.
+- Extend in-game testing to the other structure types and newly generated chunks across more seeds.
 - Two pool references target NBT absent from both supplied jars: `gsi_big/chunk3` and `isle_tower_dungeon_3`. No substitute content has been invented.
 - Audit other legacy data folders and JSON schemas: recipes, loot tables, advancements, and tags.
 - Compare source-built runtime behavior with the candidate that preserves the supplied compiled classes.
