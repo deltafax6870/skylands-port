@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "flying_stuff:diskice"
+  },
+  "description": {
+    "text": "Diskice"
+  },
+  "length_in_seconds": 190.0,
+  "comparator_output": 0
+}

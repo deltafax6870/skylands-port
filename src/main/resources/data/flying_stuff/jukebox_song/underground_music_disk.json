@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "flying_stuff:underground_music_disk"
+  },
+  "description": {
+    "text": "Underground Music Disk"
+  },
+  "length_in_seconds": 95.0,
+  "comparator_output": 10
+}

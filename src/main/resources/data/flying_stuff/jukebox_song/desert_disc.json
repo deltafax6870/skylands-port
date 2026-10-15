@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "flying_stuff:desert_disc"
+  },
+  "description": {
+    "text": "Desert Disc"
+  },
+  "length_in_seconds": 83.25,
+  "comparator_output": 0
+}

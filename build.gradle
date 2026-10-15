@@ -1,0 +1,27 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.107'
+}
+version = '0.6.1-port-1.21.1-source-worldgen1'
+group = 'net.mcreator.flyingstuff'
+base { archivesName = 'flying_stuff' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    version = '21.1.238'
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+    }
+    mods { flying_stuff { sourceSet sourceSets.main } }
+}
+dependencies {
+    // Copy matching NeoForge 1.21.1 dependency jars here; excluded from Git.
+    implementation fileTree(dir: '.local/dependencies', include: ['*.jar'])
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// Preserve original creator links and licensing in source-built artifacts.
+tasks.named('jar') {
+    from('LICENSE.md')
+    from('licenses') { into 'licenses' }
+}

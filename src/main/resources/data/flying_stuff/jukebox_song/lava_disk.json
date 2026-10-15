@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "flying_stuff:lava_disk"
+  },
+  "description": {
+    "text": "Lava Disk"
+  },
+  "length_in_seconds": 84.0,
+  "comparator_output": 13
+}

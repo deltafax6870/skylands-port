@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "flying_stuff:sky_river_disk"
+  },
+  "description": {
+    "text": "Sky River Disk"
+  },
+  "length_in_seconds": 127.5,
+  "comparator_output": 0
+}

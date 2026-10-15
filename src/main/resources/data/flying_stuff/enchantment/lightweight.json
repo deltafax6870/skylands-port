@@ -1,0 +1,22 @@
+{
+  "description": {
+    "translate": "enchantment.flying_stuff.lightweight"
+  },
+  "exclusive_set": "#minecraft:exclusive_set/armor",
+  "supported_items": "flying_stuff:glider",
+  "primary_items": "flying_stuff:glider",
+  "weight": 2,
+  "max_level": 5,
+  "min_cost": {
+    "base": 15,
+    "per_level_above_first": 9
+  },
+  "max_cost": {
+    "base": 65,
+    "per_level_above_first": 9
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "any"
+  ]
+}

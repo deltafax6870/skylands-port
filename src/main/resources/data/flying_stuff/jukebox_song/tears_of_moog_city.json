@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "flying_stuff:tears_of_moog_city"
+  },
+  "description": {
+    "text": "Tears Of Moogcity"
+  },
+  "length_in_seconds": 167.0,
+  "comparator_output": 15
+}
