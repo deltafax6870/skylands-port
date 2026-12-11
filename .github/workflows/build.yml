@@ -35,6 +35,18 @@ jobs:
         run: echo "JAVA21_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+      - name: Fetch pinned public Skylands API dependencies
+        run: |
+          mkdir -p .local/dependencies-26.1.2
+          curl --fail --location --retry 3 https://www.curseforge.com/api/v1/mods/348521/files/7817583/download --output .local/dependencies-26.1.2/cloth-config-26.1.154.jar
+          echo "d9147c8549fedad478bd18e2ddeef172ef290a081f80bd4d242d54e027ecd9d8  .local/dependencies-26.1.2/cloth-config-26.1.154.jar" | sha256sum --check
+          curl --fail --location --retry 3 https://www.curseforge.com/api/v1/mods/940057/files/8384529/download --output .local/dependencies-26.1.2/TerraBlender-neoforge-26.1.2-26.1.2.0.3.jar
+          echo "0628c8c33b270282b09a650f4ed51382d461d95170c9f017c5812027e261ac72  .local/dependencies-26.1.2/TerraBlender-neoforge-26.1.2-26.1.2.0.3.jar" | sha256sum --check
+          curl --fail --location --retry 3 https://www.curseforge.com/api/v1/mods/1283899/files/9080907/download --output .local/dependencies-26.1.2/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar
+          echo "6d863d3a5e81ba59b004342756e7bd50720058d16e113e87eb97603b523dfb51  .local/dependencies-26.1.2/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar" | sha256sum --check
+          unzip -t .local/dependencies-26.1.2/cloth-config-26.1.154.jar
+          unzip -t .local/dependencies-26.1.2/TerraBlender-neoforge-26.1.2-26.1.2.0.3.jar
+          unzip -t .local/dependencies-26.1.2/PlayerAnimationLibMerged-1.2.8+mc.26.1.jar
       - name: Fetch pinned public GeckoLib 26.1.2 dependency
         run: |
           mkdir -p .local/dependencies-26.1.2
