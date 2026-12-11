@@ -33,6 +33,14 @@ jobs:
         run: echo "JAVA21_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+      - name: Fetch pinned public GeckoLib 26.1.2 dependency
+        run: |
+          mkdir -p .local/dependencies-26.1.2
+          curl --fail --location --retry 3 \
+            https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/com/geckolib/geckolib-neoforge-26.1.2/5.5.2/geckolib-neoforge-26.1.2-5.5.2.jar \
+            --output .local/dependencies-26.1.2/geckolib-neoforge-26.1.2-5.5.2.jar
+          echo "e335e5392274016c0e50d52f867b8975c6ee9d21035b45e4baf853a4d2d9dd2d  .local/dependencies-26.1.2/geckolib-neoforge-26.1.2-5.5.2.jar" | sha256sum --check
+          unzip -t .local/dependencies-26.1.2/geckolib-neoforge-26.1.2-5.5.2.jar
       - name: Build all production variants
         run: ./gradlew --no-daemon clean build
       - name: Validate production mod jars
