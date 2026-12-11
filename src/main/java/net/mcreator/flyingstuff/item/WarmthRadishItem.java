@@ -10,8 +10,8 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.Level;
 
 public class WarmthRadishItem extends Item {
-   public WarmthRadishItem() {
-      super(new Properties().stacksTo(64).rarity(Rarity.COMMON).food(new Builder().nutrition(1).saturationModifier(0.1F).alwaysEdible().build()));
+   public WarmthRadishItem(net.minecraft.world.item.Item.Properties properties) {
+      super(properties.stacksTo(64).rarity(Rarity.COMMON).food(new Builder().nutrition(1).saturationModifier(0.1F).alwaysEdible().build()));
    }
 
    public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {

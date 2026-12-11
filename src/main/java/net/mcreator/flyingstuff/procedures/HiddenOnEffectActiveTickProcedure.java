@@ -9,8 +9,8 @@ import net.minecraft.world.entity.monster.warden.Warden;
 public class HiddenOnEffectActiveTickProcedure {
    public static void execute(Entity entity) {
       if (entity != null && !(entity instanceof Warden)) {
-         if (!entity.level().isClientSide() && entity.getServer() != null) {
-            entity.getServer()
+         if (!entity.level().isClientSide() && entity.level().getServer() != null) {
+            entity.level().getServer()
                .getCommands()
                .performPrefixedCommand(
                   new CommandSourceStack(
@@ -18,7 +18,7 @@ public class HiddenOnEffectActiveTickProcedure {
                      entity.position(),
                      entity.getRotationVector(),
                      entity.level() instanceof ServerLevel ? (ServerLevel)entity.level() : null,
-                     4,
+                     net.minecraft.server.permissions.PermissionSet.ALL_PERMISSIONS,
                      entity.getName().getString(),
                      entity.getDisplayName(),
                      entity.level().getServer(),
@@ -28,8 +28,8 @@ public class HiddenOnEffectActiveTickProcedure {
                );
          }
 
-         if (!entity.level().isClientSide() && entity.getServer() != null) {
-            entity.getServer()
+         if (!entity.level().isClientSide() && entity.level().getServer() != null) {
+            entity.level().getServer()
                .getCommands()
                .performPrefixedCommand(
                   new CommandSourceStack(
@@ -37,7 +37,7 @@ public class HiddenOnEffectActiveTickProcedure {
                      entity.position(),
                      entity.getRotationVector(),
                      entity.level() instanceof ServerLevel ? (ServerLevel)entity.level() : null,
-                     4,
+                     net.minecraft.server.permissions.PermissionSet.ALL_PERMISSIONS,
                      entity.getName().getString(),
                      entity.getDisplayName(),
                      entity.level().getServer(),

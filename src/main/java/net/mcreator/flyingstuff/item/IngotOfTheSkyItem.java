@@ -5,7 +5,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.Item.Properties;
 
 public class IngotOfTheSkyItem extends Item {
-   public IngotOfTheSkyItem() {
-      super(new Properties().stacksTo(64).rarity(Rarity.RARE));
+   public IngotOfTheSkyItem(net.minecraft.world.item.Item.Properties properties) {
+      super(properties.stacksTo(64).rarity(Rarity.RARE));
    }
 }

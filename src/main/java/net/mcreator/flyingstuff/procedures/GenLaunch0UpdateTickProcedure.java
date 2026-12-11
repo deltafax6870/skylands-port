@@ -1,7 +1,7 @@
 package net.mcreator.flyingstuff.procedures;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Mirror;
@@ -12,14 +12,14 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 public class GenLaunch0UpdateTickProcedure {
    public static void execute(LevelAccessor world, double x, double y, double z) {
       if (world instanceof ServerLevel _serverworld) {
-         StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("flying_stuff", "launch_part1"));
+         StructureTemplate template = _serverworld.getStructureManager().getOrCreate(Identifier.fromNamespaceAndPath("flying_stuff", "launch_part1"));
          if (template != null) {
             template.placeInWorld(
                _serverworld,
                BlockPos.containing(x, y, z),
                BlockPos.containing(x, y, z),
                new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false),
-               _serverworld.random,
+               _serverworld.getRandom(),
                3
             );
          }

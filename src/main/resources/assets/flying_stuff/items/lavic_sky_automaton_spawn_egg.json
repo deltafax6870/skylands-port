@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "flying_stuff:item/lavic_sky_automaton_spawn_egg",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 3342336
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 16764108
+      }
+    ]
+  }
+}

@@ -14,35 +14,37 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class SkyLauncherBlock extends Block {
-   public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+   public static final EnumProperty<net.minecraft.core.Direction> FACING = HorizontalDirectionalBlock.FACING;
 
-   public SkyLauncherBlock() {
+   public SkyLauncherBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .sound(SoundType.ANVIL)
             .strength(15.0F, 25.0F)
             .requiresCorrectToolForDrops()
             .jumpFactor(3.0F)
             .noOcclusion()
-            .hasPostProcess((bs, br, bp) -> true)
+            .postProcess((bs, br, bp) -> bp)
             .emissiveRendering((bs, br, bp) -> true)
             .isRedstoneConductor((bs, br, bp) -> false)
       );
       this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue(FACING, Direction.NORTH));
    }
 
-   public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+   @Override
+   public boolean propagatesSkylightDown(BlockState state) {
       return true;
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 0;
    }
 
@@ -75,8 +77,8 @@ public class SkyLauncherBlock extends Block {
       return state.rotate(mirrorIn.getRotation((Direction)state.getValue(FACING)));
    }
 
-   public void neighborChanged(BlockState blockstate, Level world, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
-      super.neighborChanged(blockstate, world, pos, neighborBlock, fromPos, moving);
+   public void neighborChanged(BlockState blockstate, Level world, BlockPos pos, Block neighborBlock, net.minecraft.world.level.redstone.Orientation orientation, boolean moving) {
+      super.neighborChanged(blockstate, world, pos, neighborBlock, orientation, moving);
       if (world.getBestNeighborSignal(pos) > 0) {
          SkyLauncherRedstoneOnProcedure.execute(world, (double)pos.getX(), (double)pos.getY(), (double)pos.getZ());
       }

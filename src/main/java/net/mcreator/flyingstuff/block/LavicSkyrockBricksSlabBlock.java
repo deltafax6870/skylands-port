@@ -6,7 +6,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class LavicSkyrockBricksSlabBlock extends SlabBlock {
-   public LavicSkyrockBricksSlabBlock() {
-      super(Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE).strength(1.1F, 12.0F).requiresCorrectToolForDrops().dynamicShape());
+   public LavicSkyrockBricksSlabBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE).strength(1.1F, 12.0F).requiresCorrectToolForDrops().dynamicShape());
    }
 }

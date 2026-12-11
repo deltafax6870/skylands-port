@@ -9,7 +9,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.Holder.Direct;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
@@ -39,15 +39,19 @@ public class FlyingStuffModBiomes {
    @SubscribeEvent
    public static void onServerAboutToStart(ServerAboutToStartEvent event) {
       MinecraftServer server = event.getServer();
-      Registry<DimensionType> dimensionTypeRegistry = server.registryAccess().registryOrThrow(Registries.DIMENSION_TYPE);
-      Registry<LevelStem> levelStemTypeRegistry = server.registryAccess().registryOrThrow(Registries.LEVEL_STEM);
-      Registry<Biome> biomeRegistry = server.registryAccess().registryOrThrow(Registries.BIOME);
+      Registry<DimensionType> dimensionTypeRegistry = server.registryAccess().lookupOrThrow(Registries.DIMENSION_TYPE);
+      Registry<LevelStem> levelStemTypeRegistry = server.registryAccess().lookupOrThrow(Registries.LEVEL_STEM);
+      Registry<Biome> biomeRegistry = server.registryAccess().lookupOrThrow(Registries.BIOME);
 
       for (LevelStem levelStem : levelStemTypeRegistry.stream().toList()) {
          DimensionType dimensionType = (DimensionType)levelStem.type().value();
-         if (dimensionType == dimensionTypeRegistry.getOrThrow(BuiltinDimensionTypes.OVERWORLD)) {
+         if (dimensionType == dimensionTypeRegistry.getOrThrow(BuiltinDimensionTypes.OVERWORLD).value()) {
             ChunkGenerator chunkGenerator = levelStem.generator();
-            if (chunkGenerator.getBiomeSource() instanceof MultiNoiseBiomeSource noiseSource) {
+            net.minecraft.world.level.biome.BiomeSource originalSource = chunkGenerator.getBiomeSource();
+            if (originalSource instanceof net.mcreator.flyingstuff.world.biome.SkylandsBiomeSource skylands) {
+               originalSource = skylands.original();
+            }
+            if (originalSource instanceof MultiNoiseBiomeSource noiseSource) {
                List<Pair<ParameterPoint, Holder<Biome>>> parameters = new ArrayList<>(noiseSource.parameters().values());
                addParameterPoint(
                   parameters,
@@ -61,8 +65,8 @@ public class FlyingStuffModBiomes {
                         Parameter.span(0.5F, 1.0F),
                         0L
                      ),
-                     biomeRegistry.getHolderOrThrow(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "flying_islands"))
+                     biomeRegistry.getOrThrow(
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "flying_islands"))
                      )
                   )
                );
@@ -78,8 +82,8 @@ public class FlyingStuffModBiomes {
                         Parameter.span(0.5F, 1.0F),
                         0L
                      ),
-                     biomeRegistry.getHolderOrThrow(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "flying_islands"))
+                     biomeRegistry.getOrThrow(
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "flying_islands"))
                      )
                   )
                );
@@ -95,8 +99,8 @@ public class FlyingStuffModBiomes {
                         Parameter.span(-0.1F, 0.5F),
                         0L
                      ),
-                     biomeRegistry.getHolderOrThrow(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "glaciated_floating_islands"))
+                     biomeRegistry.getOrThrow(
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "glaciated_floating_islands"))
                      )
                   )
                );
@@ -112,8 +116,8 @@ public class FlyingStuffModBiomes {
                         Parameter.span(-0.1F, 0.5F),
                         0L
                      ),
-                     biomeRegistry.getHolderOrThrow(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "glaciated_floating_islands"))
+                     biomeRegistry.getOrThrow(
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "glaciated_floating_islands"))
                      )
                   )
                );
@@ -129,8 +133,8 @@ public class FlyingStuffModBiomes {
                         Parameter.span(-1.0F, -0.55F),
                         0L
                      ),
-                     biomeRegistry.getHolderOrThrow(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "lavic_floating_islands"))
+                     biomeRegistry.getOrThrow(
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "lavic_floating_islands"))
                      )
                   )
                );
@@ -146,8 +150,8 @@ public class FlyingStuffModBiomes {
                         Parameter.span(-1.0F, -0.55F),
                         0L
                      ),
-                     biomeRegistry.getHolderOrThrow(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "lavic_floating_islands"))
+                     biomeRegistry.getOrThrow(
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "lavic_floating_islands"))
                      )
                   )
                );
@@ -163,8 +167,8 @@ public class FlyingStuffModBiomes {
                         Parameter.span(-0.45F, 0.0F),
                         0L
                      ),
-                     biomeRegistry.getHolderOrThrow(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "arid_floating_islands"))
+                     biomeRegistry.getOrThrow(
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "arid_floating_islands"))
                      )
                   )
                );
@@ -180,8 +184,8 @@ public class FlyingStuffModBiomes {
                         Parameter.span(-0.45F, 0.0F),
                         0L
                      ),
-                     biomeRegistry.getHolderOrThrow(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "arid_floating_islands"))
+                     biomeRegistry.getOrThrow(
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "arid_floating_islands"))
                      )
                   )
                );
@@ -197,8 +201,8 @@ public class FlyingStuffModBiomes {
                         Parameter.span(0.0F, 1.0E-4F),
                         0L
                      ),
-                     biomeRegistry.getHolderOrThrow(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "floating_cherry_grove"))
+                     biomeRegistry.getOrThrow(
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "floating_cherry_grove"))
                      )
                   )
                );
@@ -214,8 +218,8 @@ public class FlyingStuffModBiomes {
                         Parameter.span(0.0F, 1.0E-4F),
                         0L
                      ),
-                     biomeRegistry.getHolderOrThrow(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "floating_cherry_grove"))
+                     biomeRegistry.getOrThrow(
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "floating_cherry_grove"))
                      )
                   )
                );
@@ -231,8 +235,8 @@ public class FlyingStuffModBiomes {
                         Parameter.span(0.0F, 1.0E-4F),
                         0L
                      ),
-                     biomeRegistry.getHolderOrThrow(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "floating_swamp"))
+                     biomeRegistry.getOrThrow(
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "floating_swamp"))
                      )
                   )
                );
@@ -248,12 +252,12 @@ public class FlyingStuffModBiomes {
                         Parameter.span(0.0F, 1.0E-4F),
                         0L
                      ),
-                     biomeRegistry.getHolderOrThrow(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "floating_swamp"))
+                     biomeRegistry.getOrThrow(
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "floating_swamp"))
                      )
                   )
                );
-               chunkGenerator.biomeSource = MultiNoiseBiomeSource.createFromList(new ParameterList(parameters));
+               chunkGenerator.biomeSource = new net.mcreator.flyingstuff.world.biome.SkylandsBiomeSource(originalSource, MultiNoiseBiomeSource.createFromList(new ParameterList(parameters)));
                chunkGenerator.featuresPerStep = Suppliers.memoize(
                   () -> FeatureSorter.buildFeaturesPerStep(
                         List.copyOf(chunkGenerator.biomeSource.possibleBiomes()),
@@ -272,7 +276,7 @@ public class FlyingStuffModBiomes {
                      surfaceRules,
                      1,
                      preliminarySurfaceRule(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "flying_islands")),
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "flying_islands")),
                         Blocks.TUFF.defaultBlockState(),
                         Blocks.TUFF.defaultBlockState(),
                         Blocks.STONE.defaultBlockState()
@@ -282,7 +286,7 @@ public class FlyingStuffModBiomes {
                      surfaceRules,
                      1,
                      preliminarySurfaceRule(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "glaciated_floating_islands")),
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "glaciated_floating_islands")),
                         Blocks.DIORITE.defaultBlockState(),
                         Blocks.DIORITE.defaultBlockState(),
                         Blocks.DIORITE.defaultBlockState()
@@ -292,7 +296,7 @@ public class FlyingStuffModBiomes {
                      surfaceRules,
                      1,
                      preliminarySurfaceRule(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "lavic_floating_islands")),
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "lavic_floating_islands")),
                         Blocks.MUD.defaultBlockState(),
                         Blocks.BLACKSTONE.defaultBlockState(),
                         Blocks.BLACKSTONE.defaultBlockState()
@@ -302,7 +306,7 @@ public class FlyingStuffModBiomes {
                      surfaceRules,
                      1,
                      preliminarySurfaceRule(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "arid_floating_islands")),
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "arid_floating_islands")),
                         Blocks.SAND.defaultBlockState(),
                         Blocks.SANDSTONE.defaultBlockState(),
                         Blocks.SAND.defaultBlockState()
@@ -312,7 +316,7 @@ public class FlyingStuffModBiomes {
                      surfaceRules,
                      1,
                      preliminarySurfaceRule(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "floating_cherry_grove")),
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "floating_cherry_grove")),
                         Blocks.TUFF.defaultBlockState(),
                         Blocks.TUFF.defaultBlockState(),
                         Blocks.TUFF.defaultBlockState()
@@ -322,7 +326,7 @@ public class FlyingStuffModBiomes {
                      surfaceRules,
                      1,
                      preliminarySurfaceRule(
-                        ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("flying_stuff", "floating_swamp")),
+                        ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("flying_stuff", "floating_swamp")),
                         Blocks.GRASS_BLOCK.defaultBlockState(),
                         Blocks.DIRT.defaultBlockState(),
                         Blocks.DIRT.defaultBlockState()
@@ -341,7 +345,7 @@ public class FlyingStuffModBiomes {
                      noiseGeneratorSettings.oreVeinsEnabled(),
                      noiseGeneratorSettings.useLegacyRandomSource()
                   );
-                  noiseGenerator.settings = new Direct(moddedNoiseGeneratorSettings);
+                  noiseGenerator.settings = net.minecraft.core.Holder.direct(moddedNoiseGeneratorSettings);
                }
             }
          }

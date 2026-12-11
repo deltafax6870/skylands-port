@@ -9,7 +9,7 @@ import net.minecraft.world.level.LevelAccessor;
 public class FriendlyVexOnEntityTickUpdateProcedure {
    public static void execute(LevelAccessor world, Entity entity) {
       if (entity != null && Math.random() < 0.2) {
-         entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC)), 1.0F);
+         entity.hurtOrSimulate(new DamageSource(world.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypes.GENERIC)), 1.0F);
       }
    }
 }

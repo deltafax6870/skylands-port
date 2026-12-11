@@ -8,15 +8,17 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 
 public class PaleCelestiumBlockBlock extends Block {
-   public PaleCelestiumBlockBlock() {
-      super(Properties.of().sound(SoundType.LANTERN).strength(1.3F, 14.0F).requiresCorrectToolForDrops());
+   public PaleCelestiumBlockBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.sound(SoundType.LANTERN).strength(1.3F, 14.0F).requiresCorrectToolForDrops());
    }
 
-   public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+   @Override
+   public boolean propagatesSkylightDown(BlockState state) {
       return true;
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 0;
    }
 }

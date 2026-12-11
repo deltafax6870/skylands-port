@@ -1,22 +1,29 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.107'
+    id 'net.neoforged.moddev' version '2.0.140'
 }
-version = '0.6.1-port-1.21.1-source-worldgen1'
+version = '0.6.1-port-26.1.2-SNAPSHOT'
 group = 'net.mcreator.flyingstuff'
 base { archivesName = 'flying_stuff' }
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 neoForge {
-    version = '21.1.238'
+    version = '26.1.2.122'
     runs {
-        client { client() }
-        server { server(); programArgument '--nogui' }
+        client {
+            client()
+            gameDirectory = layout.projectDirectory.dir('.local/test-client-26.1.2')
+            jvmArguments.addAll(['-Xms512M', '-Xmx2G'])
+            if (providers.gradleProperty('portTestAddress').isPresent()) {
+                programArguments.addAll(['--quickPlayMultiplayer', providers.gradleProperty('portTestAddress').get()])
+            }
+        }
+        server { server(); programArgument '--nogui'; gameDirectory = layout.projectDirectory.dir('.local/test-server-26.1.2'); jvmArguments.addAll(['-Xms512M', '-Xmx2G']) }
     }
     mods { flying_stuff { sourceSet sourceSets.main } }
 }
 dependencies {
-    // Copy matching NeoForge 1.21.1 dependency jars here; excluded from Git.
-    implementation fileTree(dir: '.local/dependencies', include: ['*.jar'])
+    // Matching 26.1.2 dependency jars; excluded from Git.
+    implementation fileTree(dir: '.local/dependencies-26.1.2', include: ['*.jar'])
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
@@ -25,3 +32,77 @@ tasks.named('jar') {
     from('LICENSE.md')
     from('licenses') { into 'licenses' }
 }
+
+// Verify the shared renderer migration without hiding unrelated main-source errors.
+tasks.register('verifyGeoPort', JavaCompile) {
+    source fileTree('src/main/java/net/mcreator/flyingstuff/client/renderer/geo') { include '*.java' }
+    source 'src/main/java/net/mcreator/flyingstuff/client/renderer/GliderCanvasProperty.java'
+    classpath = sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('verification/geo')
+    javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(25) }
+    options.encoding = 'UTF-8'
+}
+
+tasks.register('verifyParticlePort', JavaCompile) {
+    source fileTree('src/main/java/net/mcreator/flyingstuff/client/particle') { include '*.java' }
+    classpath = sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('verification/particles')
+    javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(25) }
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xmaxerrs', '1000', '-Xmaxwarns', '10'] }
+
+tasks.register('verifyVanillaModelPort', JavaCompile) {
+    source fileTree('src/main/java/net/mcreator/flyingstuff/client/model') { include '*.java' }
+    classpath = sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('verification/vanilla-models')
+    javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(25) }
+    options.encoding = 'UTF-8'
+}
+
+tasks.register('verifyDataPort', JavaCompile) {
+    source 'src/main/java/net/mcreator/flyingstuff/util/CapabilityHelper.java'
+    source 'src/main/java/net/mcreator/flyingstuff/util/ContainerItemHandler.java'
+    source 'src/main/java/net/mcreator/flyingstuff/network/FlyingStuffModVariables.java'
+    classpath = sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('verification/data')
+    javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(25) }
+    options.encoding = 'UTF-8'
+}
+
+// Read legacy egg sprites from a local game-resource input; no game files are tracked.
+def legacyGameResources = providers.gradleProperty('legacyMinecraftResourcesJar').orElse('.local/legacy-minecraft-resources.jar')
+def extractLegacyEggTextures = tasks.register('extractLegacyEggTextures', Copy) {
+    from({ zipTree(file(legacyGameResources.get())) }) {
+        include 'assets/minecraft/textures/item/spawn_egg.png'
+        include 'assets/minecraft/textures/item/spawn_egg_overlay.png'
+        eachFile { entry -> entry.path = 'assets/flying_stuff/textures/item/legacy_' + entry.name }
+        includeEmptyDirs = false
+    }
+    into layout.buildDirectory.dir('generated/legacy-game-resources')
+}
+sourceSets.main.resources.srcDir(extractLegacyEggTextures)
+
+// Allow local console interaction for the isolated development server.
+tasks.named('runServer') { standardInput = System.in }
+
+// The opt-in verification mod is a separate source set and never enters the main JAR.
+if (providers.gradleProperty('portSmoke').isPresent()) {
+    def checks = sourceSets.create('portSmoke') {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+    neoForge.mods { port_smoke { sourceSet checks } }
+}
+
+tasks.register('verifyDataResourcePaths') {
+    inputs.dir('src/main/resources/data')
+    doLast {
+        fileTree('src/main/resources/data').files.each { resource ->
+            def path = file('src/main/resources/data').toPath().relativize(resource.toPath()).toString().replace(File.separatorChar, '/' as char)
+            if (!(path ==~ /[a-z0-9_\.\/-]+/)) throw new GradleException('Invalid datapack resource path: ' + path)
+        }
+    }
+}
+tasks.named('check') { dependsOn 'verifyDataResourcePaths' }

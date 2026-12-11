@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 1,
+  "ingredient": "flying_stuff:polished_glacitated_skyrock",
+  "result": {
+    "id": "flying_stuff:glaciated_skyrock_bricks"
+  }
+}

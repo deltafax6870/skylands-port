@@ -1,41 +1,16 @@
 package net.mcreator.flyingstuff.client.renderer;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.mcreator.flyingstuff.entity.HappySlobertEntity;
 import net.mcreator.flyingstuff.entity.model.HappySlobertModel;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.mcreator.flyingstuff.client.renderer.geo.SkyGeoEntityRenderer;
+import net.mcreator.flyingstuff.client.renderer.geo.SkyGeoRenderState;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
-import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.cache.object.BakedGeoModel;
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
+import com.geckolib.renderer.base.GeoRenderState;
 
-public class HappySlobertRenderer extends GeoEntityRenderer<HappySlobertEntity> {
-   public HappySlobertRenderer(Context renderManager) {
-      super(renderManager, new HappySlobertModel());
-      this.shadowRadius = 1.0F;
-   }
 
-   public RenderType getRenderType(HappySlobertEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
-      return RenderType.entityTranslucent(this.getTextureLocation(animatable));
-   }
+public class HappySlobertRenderer extends SkyGeoEntityRenderer<HappySlobertEntity> {
+    public HappySlobertRenderer(Context context) {
+        super(context, new HappySlobertModel(), HappySlobertEntity::getTexture, 1.0F, false);
 
-   public void preRender(
-      PoseStack poseStack,
-      HappySlobertEntity entity,
-      BakedGeoModel model,
-      MultiBufferSource bufferSource,
-      VertexConsumer buffer,
-      boolean isReRender,
-      float partialTick,
-      int packedLight,
-      int packedOverlay,
-      int color
-   ) {
-      float scale = 1.0F;
-      this.scaleHeight = scale;
-      this.scaleWidth = scale;
-      super.preRender(poseStack, entity, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, color);
-   }
+    }
 }

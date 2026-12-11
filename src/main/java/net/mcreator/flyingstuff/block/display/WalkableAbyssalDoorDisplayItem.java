@@ -2,18 +2,18 @@ package net.mcreator.flyingstuff.block.display;
 
 import java.util.function.Consumer;
 import net.mcreator.flyingstuff.block.renderer.WalkableAbyssalDoorDisplayItemRenderer;
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import com.geckolib.renderer.GeoItemRenderer;
+import com.geckolib.animatable.client.GeoRenderProvider;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import software.bernie.geckolib.animatable.GeoItem;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.PlayState;
-import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
-import software.bernie.geckolib.util.GeckoLibUtil;
+import com.geckolib.animatable.GeoItem;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.state.AnimationTest;
+import com.geckolib.animation.object.PlayState;
+import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import com.geckolib.util.GeckoLibUtil;
 
 public class WalkableAbyssalDoorDisplayItem extends BlockItem implements GeoItem {
    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
@@ -22,23 +22,22 @@ public class WalkableAbyssalDoorDisplayItem extends BlockItem implements GeoItem
       super(block, settings);
    }
 
-   private PlayState predicate(AnimationState event) {
+   private PlayState predicate(AnimationTest<WalkableAbyssalDoorDisplayItem> event) {
       return PlayState.CONTINUE;
    }
 
-   public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-      super.initializeClient(consumer);
-      consumer.accept(new IClientItemExtensions() {
-         private final BlockEntityWithoutLevelRenderer renderer = new WalkableAbyssalDoorDisplayItemRenderer();
+   public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
+      consumer.accept(new GeoRenderProvider() {
+         private final GeoItemRenderer<?> renderer = new WalkableAbyssalDoorDisplayItemRenderer();
 
-         public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+         public GeoItemRenderer<?> getGeoItemRenderer() {
             return this.renderer;
          }
       });
    }
 
    public void registerControllers(ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "controller", 0, this::predicate)});
+      data.add(new AnimationController[]{new AnimationController<WalkableAbyssalDoorDisplayItem>( "controller", 0, this::predicate)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

@@ -1,19 +1,19 @@
 {
- "type": "minecraft:netherrack_replace_blobs",
- "config": {
-  "target": {
-   "Name": "minecraft:diorite"
-  },
-  "state": {
-   "Name": "minecraft:grass_block",
-   "Properties": {
-    "snowy": "false"
-   }
-  },
-  "radius": {
-   "type": "minecraft:uniform",
-   "max_inclusive": 10,
-   "min_inclusive": 7
+  "type": "minecraft:netherrack_replace_blobs",
+  "config": {
+    "target": {
+      "Name": "minecraft:diorite"
+    },
+    "state": {
+      "Name": "minecraft:grass_block",
+      "Properties": {
+        "snowy": "false"
+      }
+    },
+    "radius": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 10,
+      "min_inclusive": 7
+    }
   }
- }
 }

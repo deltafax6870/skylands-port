@@ -3,13 +3,9 @@
   "temperature": 0.8,
   "downfall": 0.7,
   "effects": {
-    "ambient_sound": "flying_stuff:sky_wind",
-    "foliage_color": -13597101,
-    "grass_color": -13543368,
-    "sky_color": 7972607,
-    "fog_color": 12638463,
-    "water_color": -13475763,
-    "water_fog_color": -13337759
+    "foliage_color": "#308653",
+    "grass_color": "#315838",
+    "water_color": "#32604d"
   },
   "spawners": {
     "monster": [],
@@ -22,13 +18,11 @@
     "misc": []
   },
   "spawn_costs": {},
-  "carvers": {
-    "air": [
-      "minecraft:cave",
-      "minecraft:cave_extra_underground",
-      "minecraft:canyon"
-    ]
-  },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
   "features": [
     [],
     [
@@ -70,5 +64,13 @@
       "minecraft:patch_grass_jungle"
     ],
     []
-  ]
+  ],
+  "attributes": {
+    "minecraft:visual/sky_color": "#79a6ff",
+    "minecraft:visual/fog_color": "#c0d8ff",
+    "minecraft:visual/water_fog_color": "#347b61",
+    "minecraft:audio/ambient_sounds": {
+      "loop": "flying_stuff:sky_wind"
+    }
+  }
 }

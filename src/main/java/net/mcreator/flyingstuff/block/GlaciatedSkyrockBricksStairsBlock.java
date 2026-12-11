@@ -8,10 +8,10 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class GlaciatedSkyrockBricksStairsBlock extends StairBlock {
-   public GlaciatedSkyrockBricksStairsBlock() {
+   public GlaciatedSkyrockBricksStairsBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
          Blocks.AIR.defaultBlockState(),
-         Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE).strength(1.1F, 11.0F).requiresCorrectToolForDrops().dynamicShape()
+         properties.instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE).strength(1.1F, 11.0F).requiresCorrectToolForDrops().dynamicShape()
       );
    }
 

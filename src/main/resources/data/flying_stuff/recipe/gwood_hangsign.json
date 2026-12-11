@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "b b",
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": "flying_stuff:glaciated_planks",
+    "b": "minecraft:iron_chain"
+  },
+  "result": {
+    "count": 3,
+    "id": "flying_stuff:glaciated_hanging_sign"
+  }
+}

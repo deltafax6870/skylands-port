@@ -1,7 +1,7 @@
 package net.mcreator.flyingstuff.procedures;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -15,14 +15,14 @@ public class Lavictree1Procedure {
    public static void execute(LevelAccessor world, double x, double y, double z) {
       double treetipe = 0.0;
       if (Mth.nextInt(RandomSource.create(), 1, 6) <= 1 && world instanceof ServerLevel _serverworld) {
-         StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("flying_stuff", "lavic_tree"));
+         StructureTemplate template = _serverworld.getStructureManager().getOrCreate(Identifier.fromNamespaceAndPath("flying_stuff", "lavic_tree"));
          if (template != null) {
             template.placeInWorld(
                _serverworld,
                BlockPos.containing(x - 2.0, y, z - 2.0),
                BlockPos.containing(x - 2.0, y, z - 2.0),
                new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false),
-               _serverworld.random,
+               _serverworld.getRandom(),
                3
             );
          }

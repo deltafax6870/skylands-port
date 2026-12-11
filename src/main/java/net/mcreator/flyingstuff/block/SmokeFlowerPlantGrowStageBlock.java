@@ -12,13 +12,13 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public class SmokeFlowerPlantGrowStageBlock extends DoublePlantBlock {
-   public SmokeFlowerPlantGrowStageBlock() {
+   public SmokeFlowerPlantGrowStageBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .mapColor(MapColor.PLANT)
             .sound(SoundType.GRASS)
             .instabreak()
-            .noCollission()
+            .noCollision()
             .offsetType(OffsetType.XZ)
             .pushReaction(PushReaction.DESTROY)
       );

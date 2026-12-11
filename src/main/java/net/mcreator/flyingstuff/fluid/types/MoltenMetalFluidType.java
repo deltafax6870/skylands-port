@@ -1,7 +1,7 @@
 package net.mcreator.flyingstuff.fluid.types;
 
 import java.util.function.Consumer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
@@ -30,14 +30,14 @@ public class MoltenMetalFluidType extends FluidType {
 
    public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
       consumer.accept(new IClientFluidTypeExtensions() {
-         private static final ResourceLocation STILL_TEXTURE = ResourceLocation.parse("flying_stuff:block/molten_metal_still");
-         private static final ResourceLocation FLOWING_TEXTURE = ResourceLocation.parse("flying_stuff:block/molten_metal_flow");
+         private static final Identifier STILL_TEXTURE = Identifier.parse("flying_stuff:block/molten_metal_still");
+         private static final Identifier FLOWING_TEXTURE = Identifier.parse("flying_stuff:block/molten_metal_flow");
 
-         public ResourceLocation getStillTexture() {
+         public Identifier getStillTexture() {
             return STILL_TEXTURE;
          }
 
-         public ResourceLocation getFlowingTexture() {
+         public Identifier getFlowingTexture() {
             return FLOWING_TEXTURE;
          }
       });

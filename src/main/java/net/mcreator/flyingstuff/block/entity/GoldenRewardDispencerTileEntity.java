@@ -9,6 +9,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.ContainerHelper;
@@ -21,15 +23,14 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import software.bernie.geckolib.animatable.GeoBlockEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.PlayState;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
-import software.bernie.geckolib.animation.AnimationController.State;
-import software.bernie.geckolib.util.GeckoLibUtil;
+import com.geckolib.animatable.GeoBlockEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.state.AnimationTest;
+import com.geckolib.animation.object.PlayState;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import com.geckolib.util.GeckoLibUtil;
 
 public class GoldenRewardDispencerTileEntity extends RandomizableContainerBlockEntity implements GeoBlockEntity, WorldlyContainer {
    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
@@ -39,21 +40,21 @@ public class GoldenRewardDispencerTileEntity extends RandomizableContainerBlockE
       super((BlockEntityType)FlyingStuffModBlockEntities.GOLDEN_REWARD_DISPENCER.get(), pos, state);
    }
 
-   private PlayState predicate(AnimationState event) {
+   private PlayState predicate(AnimationTest<GoldenRewardDispencerTileEntity> event) {
       String animationprocedure = this.getBlockState().getValue(GoldenRewardDispencerBlock.ANIMATION) + "";
       return animationprocedure.equals("0") ? event.setAndContinue(RawAnimation.begin().thenLoop(animationprocedure)) : PlayState.STOP;
    }
 
-   private PlayState procedurePredicate(AnimationState event) {
+   private PlayState procedurePredicate(AnimationTest<GoldenRewardDispencerTileEntity> event) {
       String animationprocedure = this.getBlockState().getValue(GoldenRewardDispencerBlock.ANIMATION) + "";
-      if (!animationprocedure.equals("0") && event.getController().getAnimationState() == State.STOPPED) {
-         event.getController().setAnimation(RawAnimation.begin().thenPlay(animationprocedure));
-         if (event.getController().getAnimationState() == State.STOPPED) {
+      if (!animationprocedure.equals("0") && (event.controller().getCurrentRawAnimation() == null || event.controller().hasAnimationFinished())) {
+         event.controller().setAnimation(RawAnimation.begin().thenPlay(animationprocedure));
+         if ((event.controller().getCurrentRawAnimation() == null || event.controller().hasAnimationFinished())) {
             if (this.getBlockState().getBlock().getStateDefinition().getProperty("animation") instanceof IntegerProperty _integerProp) {
                this.level.setBlock(this.getBlockPos(), (BlockState)this.getBlockState().setValue(_integerProp, 0), 3);
             }
 
-            event.getController().forceAnimationReset();
+            event.controller().reset();
          }
       } else if (animationprocedure.equals("0")) {
          return PlayState.STOP;
@@ -63,27 +64,27 @@ public class GoldenRewardDispencerTileEntity extends RandomizableContainerBlockE
    }
 
    public void registerControllers(ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "controller", 0, this::predicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedurecontroller", 0, this::procedurePredicate)});
+      data.add(new AnimationController[]{new AnimationController<GoldenRewardDispencerTileEntity>( "controller", 0, this::predicate)});
+      data.add(new AnimationController[]{new AnimationController<GoldenRewardDispencerTileEntity>( "procedurecontroller", 0, this::procedurePredicate)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {
       return this.cache;
    }
 
-   public void loadAdditional(CompoundTag compound, Provider provider) {
-      super.loadAdditional(compound, provider);
+   public void loadAdditional(ValueInput compound) {
+      super.loadAdditional(compound);
       if (!this.tryLoadLootTable(compound)) {
          this.stacks = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
       }
 
-      ContainerHelper.loadAllItems(compound, this.stacks, provider);
+      ContainerHelper.loadAllItems(compound, this.stacks);
    }
 
-   public void saveAdditional(CompoundTag compound, Provider provider) {
-      super.saveAdditional(compound, provider);
+   public void saveAdditional(ValueOutput compound) {
+      super.saveAdditional(compound);
       if (!this.trySaveLootTable(compound)) {
-         ContainerHelper.saveAllItems(compound, this.stacks, provider);
+         ContainerHelper.saveAllItems(compound, this.stacks);
       }
    }
 
@@ -91,8 +92,8 @@ public class GoldenRewardDispencerTileEntity extends RandomizableContainerBlockE
       return ClientboundBlockEntityDataPacket.create(this);
    }
 
-   public CompoundTag getUpdateTag() {
-      return this.saveWithFullMetadata(this.getLevel().registryAccess());
+   public CompoundTag getUpdateTag(Provider provider) {
+      return this.saveWithoutMetadata(provider);
    }
 
    public int getContainerSize() {

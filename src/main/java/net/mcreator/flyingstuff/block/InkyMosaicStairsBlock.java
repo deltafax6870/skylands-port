@@ -8,10 +8,10 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class InkyMosaicStairsBlock extends StairBlock {
-   public InkyMosaicStairsBlock() {
+   public InkyMosaicStairsBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
          Blocks.AIR.defaultBlockState(),
-         Properties.of().ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(1.1F, 11.0F).dynamicShape()
+         properties.ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(1.1F, 11.0F).dynamicShape()
       );
    }
 

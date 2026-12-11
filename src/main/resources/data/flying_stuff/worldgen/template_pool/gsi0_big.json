@@ -1,5 +1,5 @@
 {
-  "name": "flying_stuff:gsi0_big" ,
+  "name": "flying_stuff:gsi0_big",
   "fallback": "flying_stuff:gsi0_edge",
   "elements": [
     {
@@ -75,5 +75,4 @@
       }
     }
   ]
-   
 }

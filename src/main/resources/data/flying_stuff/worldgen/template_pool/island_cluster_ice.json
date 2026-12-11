@@ -1,5 +1,5 @@
 {
-  "name":"flying_stuff:island_cluster_ice",
+  "name": "flying_stuff:island_cluster_ice",
   "fallback": "flying_stuff:island_cluster_ice_fallback",
   "elements": [
     {
@@ -48,5 +48,4 @@
       }
     }
   ]
-   
 }

@@ -1,5 +1,5 @@
 {
-  "name":"flying_stuff:floating_dungeons",
+  "name": "flying_stuff:floating_dungeons",
   "fallback": "minecraft:empty",
   "elements": [
     {
@@ -66,5 +66,4 @@
       }
     }
   ]
-   
 }

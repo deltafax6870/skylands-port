@@ -8,7 +8,7 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.material.Fluid;
 
 public class MoltenMetalItem extends BucketItem {
-   public MoltenMetalItem() {
-      super((Fluid)FlyingStuffModFluids.MOLTEN_METAL.get(), new Properties().craftRemainder(Items.BUCKET).stacksTo(1).rarity(Rarity.COMMON));
+   public MoltenMetalItem(net.minecraft.world.item.Item.Properties properties) {
+      super((Fluid)FlyingStuffModFluids.MOLTEN_METAL.get(), properties.craftRemainder(Items.BUCKET).stacksTo(1).rarity(Rarity.COMMON));
    }
 }

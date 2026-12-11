@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "flying_stuff:item/lavic_reward_dispenser",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

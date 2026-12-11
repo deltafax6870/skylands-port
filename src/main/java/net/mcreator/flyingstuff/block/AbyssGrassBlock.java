@@ -13,15 +13,15 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public class AbyssGrassBlock extends FlowerBlock {
-   public AbyssGrassBlock() {
+   public AbyssGrassBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         MobEffects.MOVEMENT_SPEED,
+         MobEffects.SPEED,
          100.0F,
-         Properties.of()
+         properties
             .mapColor(MapColor.PLANT)
             .sound(SoundType.GRASS)
             .instabreak()
-            .noCollission()
+            .noCollision()
             .offsetType(OffsetType.XZ)
             .pushReaction(PushReaction.DESTROY)
       );

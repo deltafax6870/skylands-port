@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": "flying_stuff:celestium"
+  },
+  "result": {
+    "count": 1,
+    "id": "flying_stuff:celestium_block"
+  }
+}

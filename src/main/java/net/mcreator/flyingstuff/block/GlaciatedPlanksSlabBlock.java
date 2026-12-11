@@ -6,7 +6,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class GlaciatedPlanksSlabBlock extends SlabBlock {
-   public GlaciatedPlanksSlabBlock() {
-      super(Properties.of().ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(0.7F, 6.0F).dynamicShape());
+   public GlaciatedPlanksSlabBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(0.7F, 6.0F).dynamicShape());
    }
 }

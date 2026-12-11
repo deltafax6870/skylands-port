@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a",
+    "b",
+    "b"
+  ],
+  "key": {
+    "a": "flying_stuff:f_iery_planks",
+    "b": "minecraft:stick"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:wooden_shovel"
+  }
+}

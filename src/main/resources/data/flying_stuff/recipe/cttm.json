@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "misc",
+  "experience": 1,
+  "cookingtime": 60,
+  "ingredient": "flying_stuff:raw_tuc_tuc_wing",
+  "result": {
+    "id": "flying_stuff:cooked_tuc_tuc_wing"
+  }
+}

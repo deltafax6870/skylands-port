@@ -1,19 +1,20 @@
 package net.mcreator.flyingstuff.block.model;
 
 import net.mcreator.flyingstuff.block.display.GoldenRewardDispencerDisplayItem;
-import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.model.GeoModel;
+import net.minecraft.resources.Identifier;
+import com.geckolib.renderer.base.GeoRenderState;
+import com.geckolib.model.GeoModel;
 
 public class GoldenRewardDispencerDisplayModel extends GeoModel<GoldenRewardDispencerDisplayItem> {
-   public ResourceLocation getAnimationResource(GoldenRewardDispencerDisplayItem animatable) {
-      return ResourceLocation.fromNamespaceAndPath("flying_stuff", "animations/gambling_machine.animation.json");
+   public Identifier getAnimationResource(GoldenRewardDispencerDisplayItem animatable) {
+      return Identifier.fromNamespaceAndPath("flying_stuff", "gambling_machine");
    }
 
-   public ResourceLocation getModelResource(GoldenRewardDispencerDisplayItem animatable) {
-      return ResourceLocation.fromNamespaceAndPath("flying_stuff", "geo/gambling_machine.geo.json");
+   public Identifier getModelResource(GeoRenderState state) {
+      return Identifier.fromNamespaceAndPath("flying_stuff", "gambling_machine");
    }
 
-   public ResourceLocation getTextureResource(GoldenRewardDispencerDisplayItem entity) {
-      return ResourceLocation.fromNamespaceAndPath("flying_stuff", "textures/block/gambling_machine.png");
+   public Identifier getTextureResource(GeoRenderState state) {
+      return Identifier.fromNamespaceAndPath("flying_stuff", "textures/block/gambling_machine.png");
    }
 }

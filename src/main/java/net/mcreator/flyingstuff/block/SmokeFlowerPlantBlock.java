@@ -5,7 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -20,13 +20,13 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class SmokeFlowerPlantBlock extends DoublePlantBlock {
-   public SmokeFlowerPlantBlock() {
+   public SmokeFlowerPlantBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .mapColor(MapColor.PLANT)
             .sound(SoundType.GRASS)
             .instabreak()
-            .noCollission()
+            .noCollision()
             .offsetType(OffsetType.XZ)
             .pushReaction(PushReaction.DESTROY)
       );
@@ -46,11 +46,11 @@ public class SmokeFlowerPlantBlock extends DoublePlantBlock {
       return InteractionResult.SUCCESS;
    }
 
-   public ItemInteractionResult useItemOn(
+   public InteractionResult useItemOn(
       ItemStack itemstack, BlockState blockstate, Level world, BlockPos pos, Player entity, InteractionHand hand, BlockHitResult hit
    ) {
       super.useItemOn(itemstack, blockstate, world, pos, entity, hand, hit);
       SmokeFlowerPlantPlantRightClickedProcedure.execute(world, (double)pos.getX(), (double)pos.getY(), (double)pos.getZ());
-      return ItemInteractionResult.SUCCESS;
+      return InteractionResult.SUCCESS;
    }
 }

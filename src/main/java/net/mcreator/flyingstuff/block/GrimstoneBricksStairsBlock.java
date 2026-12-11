@@ -8,10 +8,10 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class GrimstoneBricksStairsBlock extends StairBlock {
-   public GrimstoneBricksStairsBlock() {
+   public GrimstoneBricksStairsBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
          Blocks.AIR.defaultBlockState(),
-         Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE).strength(1.3F, 10.0F).requiresCorrectToolForDrops().dynamicShape()
+         properties.instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE).strength(1.3F, 10.0F).requiresCorrectToolForDrops().dynamicShape()
       );
    }
 

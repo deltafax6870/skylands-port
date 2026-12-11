@@ -1,19 +1,14 @@
 package net.mcreator.flyingstuff.procedures;
 
-import dev.kosmx.playerAnim.api.layered.IAnimation;
-import dev.kosmx.playerAnim.api.layered.ModifierLayer;
-import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationAccess;
-import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationRegistry;
 import javax.annotation.Nullable;
 import net.mcreator.flyingstuff.init.FlyingStuffModParticleTypes;
 import net.mcreator.flyingstuff.network.FlyingStuffModVariables;
-import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -45,19 +40,13 @@ public class FreefallTickProcedure {
       if (entity != null) {
          if (!((FlyingStuffModVariables.PlayerVariables)entity.getData(FlyingStuffModVariables.PLAYER_VARIABLES.get())).is_freefall) {
             if (((FlyingStuffModVariables.PlayerVariables)entity.getData(FlyingStuffModVariables.PLAYER_VARIABLES.get())).was_freefall) {
-               if (world.isClientSide() && entity instanceof AbstractClientPlayer playerxx) {
-                  ModifierLayer<IAnimation> animation = (ModifierLayer<IAnimation>)PlayerAnimationAccess.getPlayerAssociatedData(playerxx)
-                     .get(ResourceLocation.fromNamespaceAndPath("flying_stuff", "player_animation"));
-                  if (animation != null) {
-                     animation.setAnimation(
-                        PlayerAnimationRegistry.getAnimation(ResourceLocation.fromNamespaceAndPath("flying_stuff", "freefalltransition")).playAnimation()
-                     );
-                  }
+               if (world.isClientSide() && entity instanceof Player playerxx) {
+                  net.mcreator.flyingstuff.client.animation.SkyPlayerAnimations.play(playerxx, Identifier.fromNamespaceAndPath("flying_stuff", "freefalltransition"), true);
                }
 
                if (!world.isClientSide() && entity instanceof Player) {
                   PacketDistributor.sendToAllPlayers(
-                     new SetupPlayerAnimationProcedure.FlyingStuffModAnimationMessage(Component.literal("freefalltransition"), entity.getId(), true),
+                     new net.mcreator.flyingstuff.network.PlayerAnimationMessage(Component.literal("freefalltransition"), entity.getId(), true),
                      new CustomPacketPayload[0]
                   );
                }
@@ -74,19 +63,13 @@ public class FreefallTickProcedure {
             if (entity.isShiftKeyDown()) {
                if (((FlyingStuffModVariables.PlayerVariables)entity.getData(FlyingStuffModVariables.PLAYER_VARIABLES.get())).was_freefall
                   || !((FlyingStuffModVariables.PlayerVariables)entity.getData(FlyingStuffModVariables.PLAYER_VARIABLES.get())).is_fast_freefalling) {
-                  if (world.isClientSide() && entity instanceof AbstractClientPlayer player) {
-                     ModifierLayer<IAnimation> animation = (ModifierLayer<IAnimation>)PlayerAnimationAccess.getPlayerAssociatedData(player)
-                        .get(ResourceLocation.fromNamespaceAndPath("flying_stuff", "player_animation"));
-                     if (animation != null) {
-                        animation.setAnimation(
-                           PlayerAnimationRegistry.getAnimation(ResourceLocation.fromNamespaceAndPath("flying_stuff", "freefallfast")).playAnimation()
-                        );
-                     }
-                  }
+                  if (world.isClientSide() && entity instanceof Player player) {
+                  net.mcreator.flyingstuff.client.animation.SkyPlayerAnimations.play(player, Identifier.fromNamespaceAndPath("flying_stuff", "freefallfast"), true);
+               }
 
                   if (!world.isClientSide() && entity instanceof Player) {
                      PacketDistributor.sendToAllPlayers(
-                        new SetupPlayerAnimationProcedure.FlyingStuffModAnimationMessage(Component.literal("freefallfast"), entity.getId(), true),
+                        new net.mcreator.flyingstuff.network.PlayerAnimationMessage(Component.literal("freefallfast"), entity.getId(), true),
                         new CustomPacketPayload[0]
                      );
                   }
@@ -102,7 +85,7 @@ public class FreefallTickProcedure {
                         _level.playSound(
                            null,
                            BlockPos.containing(x, y, z),
-                           (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("flying_stuff:freefall_fast")),
+                           (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("flying_stuff:freefall_fast")),
                            SoundSource.PLAYERS,
                            0.3F,
                            1.5F
@@ -112,7 +95,7 @@ public class FreefallTickProcedure {
                            x,
                            y,
                            z,
-                           (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("flying_stuff:freefall_fast")),
+                           (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("flying_stuff:freefall_fast")),
                            SoundSource.PLAYERS,
                            0.3F,
                            1.5F,
@@ -128,19 +111,13 @@ public class FreefallTickProcedure {
             } else {
                if (((FlyingStuffModVariables.PlayerVariables)entity.getData(FlyingStuffModVariables.PLAYER_VARIABLES.get())).was_freefall
                   || ((FlyingStuffModVariables.PlayerVariables)entity.getData(FlyingStuffModVariables.PLAYER_VARIABLES.get())).is_fast_freefalling) {
-                  if (world.isClientSide() && entity instanceof AbstractClientPlayer playerx) {
-                     ModifierLayer<IAnimation> animation = (ModifierLayer<IAnimation>)PlayerAnimationAccess.getPlayerAssociatedData(playerx)
-                        .get(ResourceLocation.fromNamespaceAndPath("flying_stuff", "player_animation"));
-                     if (animation != null) {
-                        animation.setAnimation(
-                           PlayerAnimationRegistry.getAnimation(ResourceLocation.fromNamespaceAndPath("flying_stuff", "freefall")).playAnimation()
-                        );
-                     }
-                  }
+                  if (world.isClientSide() && entity instanceof Player playerx) {
+                  net.mcreator.flyingstuff.client.animation.SkyPlayerAnimations.play(playerx, Identifier.fromNamespaceAndPath("flying_stuff", "freefall"), true);
+               }
 
                   if (!world.isClientSide() && entity instanceof Player) {
                      PacketDistributor.sendToAllPlayers(
-                        new SetupPlayerAnimationProcedure.FlyingStuffModAnimationMessage(Component.literal("freefall"), entity.getId(), true),
+                        new net.mcreator.flyingstuff.network.PlayerAnimationMessage(Component.literal("freefall"), entity.getId(), true),
                         new CustomPacketPayload[0]
                      );
                   }
@@ -156,7 +133,7 @@ public class FreefallTickProcedure {
                         _levelx.playSound(
                            null,
                            BlockPos.containing(x, y, z),
-                           (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("flying_stuff:freefall")),
+                           (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("flying_stuff:freefall")),
                            SoundSource.PLAYERS,
                            0.2F,
                            1.0F
@@ -166,7 +143,7 @@ public class FreefallTickProcedure {
                            x,
                            y,
                            z,
-                           (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("flying_stuff:freefall")),
+                           (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("flying_stuff:freefall")),
                            SoundSource.PLAYERS,
                            0.2F,
                            1.0F,
@@ -210,19 +187,13 @@ public class FreefallTickProcedure {
 
          if (entity.onGround() || entity.isInWater() || entity instanceof LivingEntity _livEnt28 && _livEnt28.isFallFlying() || entity.isPassenger()) {
             if (((FlyingStuffModVariables.PlayerVariables)entity.getData(FlyingStuffModVariables.PLAYER_VARIABLES.get())).was_freefall) {
-               if (world.isClientSide() && entity instanceof AbstractClientPlayer playerxxx) {
-                  ModifierLayer<IAnimation> animation = (ModifierLayer<IAnimation>)PlayerAnimationAccess.getPlayerAssociatedData(playerxxx)
-                     .get(ResourceLocation.fromNamespaceAndPath("flying_stuff", "player_animation"));
-                  if (animation != null) {
-                     animation.setAnimation(
-                        PlayerAnimationRegistry.getAnimation(ResourceLocation.fromNamespaceAndPath("flying_stuff", "freefalltransition")).playAnimation()
-                     );
-                  }
+               if (world.isClientSide() && entity instanceof Player playerxxx) {
+                  net.mcreator.flyingstuff.client.animation.SkyPlayerAnimations.play(playerxxx, Identifier.fromNamespaceAndPath("flying_stuff", "freefalltransition"), true);
                }
 
                if (!world.isClientSide() && entity instanceof Player) {
                   PacketDistributor.sendToAllPlayers(
-                     new SetupPlayerAnimationProcedure.FlyingStuffModAnimationMessage(Component.literal("freefalltransition"), entity.getId(), true),
+                     new net.mcreator.flyingstuff.network.PlayerAnimationMessage(Component.literal("freefalltransition"), entity.getId(), true),
                      new CustomPacketPayload[0]
                   );
                }

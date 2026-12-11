@@ -2,18 +2,18 @@ package net.mcreator.flyingstuff.item;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.Item.Properties;
 
 public class SkyRiverMusicDiskItem extends Item {
-   public SkyRiverMusicDiskItem() {
+   public SkyRiverMusicDiskItem(net.minecraft.world.item.Item.Properties properties) {
       super(
-         new Properties()
+         properties
             .stacksTo(1)
             .rarity(Rarity.UNCOMMON)
-            .jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.parse("flying_stuff:sky_river_disk")))
+            .jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, Identifier.parse("flying_stuff:sky_river_disk")))
       );
    }
 }

@@ -2,7 +2,7 @@ package net.mcreator.flyingstuff.entity;
 
 import net.mcreator.flyingstuff.init.FlyingStuffModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AreaEffectCloud;
@@ -19,7 +19,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.ThrownPotion;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThrownPotion;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
@@ -46,16 +46,16 @@ public class SkyAutomatonEntity extends Monster {
    }
 
    public SoundEvent getHurtSound(DamageSource ds) {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("block.bone_block.break"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("block.bone_block.break"));
    }
 
    public SoundEvent getDeathSound() {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("block.bone_block.break"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("block.bone_block.break"));
    }
 
-   public boolean hurt(DamageSource damagesource, float amount) {
-      return !(damagesource.getDirectEntity() instanceof ThrownPotion) && !(damagesource.getDirectEntity() instanceof AreaEffectCloud)
-         ? super.hurt(damagesource, amount)
+   public boolean hurtServer(net.minecraft.server.level.ServerLevel serverLevel, DamageSource damagesource, float amount) {
+      return !(damagesource.getDirectEntity() instanceof AbstractThrownPotion) && !(damagesource.getDirectEntity() instanceof AreaEffectCloud)
+         ? super.hurtServer(serverLevel, damagesource, amount)
          : false;
    }
 

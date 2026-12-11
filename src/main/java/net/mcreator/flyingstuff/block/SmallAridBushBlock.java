@@ -17,15 +17,15 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public class SmallAridBushBlock extends FlowerBlock {
-   public SmallAridBushBlock() {
+   public SmallAridBushBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         MobEffects.MOVEMENT_SPEED,
+         MobEffects.SPEED,
          100.0F,
-         Properties.of()
+         properties
             .mapColor(MapColor.PLANT)
             .sound(SoundType.GRASS)
             .instabreak()
-            .noCollission()
+            .noCollision()
             .replaceable()
             .offsetType(OffsetType.XZ)
             .pushReaction(PushReaction.DESTROY)

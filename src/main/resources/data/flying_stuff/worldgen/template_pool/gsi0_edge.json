@@ -1,5 +1,5 @@
 {
-  "name": "flying_stuff:gsi0_edge" ,
+  "name": "flying_stuff:gsi0_edge",
   "fallback": "minecraft:empty",
   "elements": [
     {
@@ -11,6 +11,5 @@
         "processors": "minecraft:empty"
       }
     }
-   ]
-   
+  ]
 }

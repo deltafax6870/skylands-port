@@ -8,20 +8,21 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 
 public class CristalizediceBlock extends Block {
-   public CristalizediceBlock() {
+   public CristalizediceBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .sound(SoundType.AMETHYST)
             .strength(0.6F, 4.0F)
             .lightLevel(s -> 3)
             .requiresCorrectToolForDrops()
             .friction(0.9F)
-            .hasPostProcess((bs, br, bp) -> true)
+            .postProcess((bs, br, bp) -> bp)
             .emissiveRendering((bs, br, bp) -> true)
       );
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 13;
    }
 }

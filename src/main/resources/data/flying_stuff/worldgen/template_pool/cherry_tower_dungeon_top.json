@@ -1,5 +1,5 @@
 {
-  "name": "flying_stuff:cherry_tower_dungeon_top" ,
+  "name": "flying_stuff:cherry_tower_dungeon_top",
   "fallback": "minecraft:empty",
   "elements": [
     {
@@ -11,6 +11,5 @@
         "processors": "minecraft:empty"
       }
     }
-   ]
-   
+  ]
 }

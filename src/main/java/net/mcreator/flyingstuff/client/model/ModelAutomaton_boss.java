@@ -11,13 +11,13 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
-public class ModelAutomaton_boss<T extends Entity> extends EntityModel<T> {
+public class ModelAutomaton_boss<T extends LivingEntityRenderState> extends EntityModel<T> {
    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
-      ResourceLocation.fromNamespaceAndPath("flying_stuff", "model_automaton_boss"), "main"
+      Identifier.fromNamespaceAndPath("flying_stuff", "model_automaton_boss"), "main"
    );
    public final ModelPart right_leg;
    public final ModelPart head;
@@ -28,6 +28,7 @@ public class ModelAutomaton_boss<T extends Entity> extends EntityModel<T> {
    public final ModelPart headwear;
 
    public ModelAutomaton_boss(ModelPart root) {
+      super(root);
       this.right_leg = root.getChild("right_leg");
       this.head = root.getChild("head");
       this.body = root.getChild("body");
@@ -137,17 +138,16 @@ public class ModelAutomaton_boss<T extends Entity> extends EntityModel<T> {
       return LayerDefinition.create(meshdefinition, 64, 64);
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-      this.right_leg.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
-      this.head.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
-      this.body.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
-      this.left_arm.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
-      this.right_arm.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
-      this.left_leg.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
-      this.headwear.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
-   }
 
-   public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+
+   @Override
+   public void setupAnim(T state) {
+      super.setupAnim(state);
+      float limbSwing = state.walkAnimationPos;
+      float limbSwingAmount = state.walkAnimationSpeed;
+      float ageInTicks = state.ageInTicks;
+      float netHeadYaw = state.yRot;
+      float headPitch = state.xRot;
       this.head.yRot = netHeadYaw / (180.0F / (float)Math.PI);
       this.head.xRot = headPitch / (180.0F / (float)Math.PI);
       this.headwear.yRot = netHeadYaw / (180.0F / (float)Math.PI);

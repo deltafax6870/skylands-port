@@ -11,7 +11,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.SynchedEntityData.Builder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
@@ -23,7 +23,7 @@ import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.TamableAnimal;
@@ -37,7 +37,7 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.ThrownPotion;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThrownPotion;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -47,15 +47,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.neoforged.neoforge.event.EventHooks;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.PlayState;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
-import software.bernie.geckolib.animation.AnimationController.State;
-import software.bernie.geckolib.util.GeckoLibUtil;
+import com.geckolib.animatable.GeoEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.state.AnimationTest;
+import com.geckolib.animation.object.PlayState;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import com.geckolib.util.GeckoLibUtil;
 
 public class HappySlobertEntity extends TamableAnimal implements GeoEntity {
    public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(HappySlobertEntity.class, EntityDataSerializers.BOOLEAN);
@@ -109,59 +108,59 @@ public class HappySlobertEntity extends TamableAnimal implements GeoEntity {
    }
 
    public void playStepSound(BlockPos pos, BlockState blockIn) {
-      this.playSound((SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("block.slime_block.step")), 0.15F, 1.0F);
+      this.playSound((SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("block.slime_block.step")), 0.15F, 1.0F);
    }
 
    public SoundEvent getHurtSound(DamageSource ds) {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.generic.hurt"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.generic.hurt"));
    }
 
    public SoundEvent getDeathSound() {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.generic.death"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.generic.death"));
    }
 
-   public boolean hurt(DamageSource source, float amount) {
-      if (source.getDirectEntity() instanceof ThrownPotion || source.getDirectEntity() instanceof AreaEffectCloud) {
+   public boolean hurtServer(net.minecraft.server.level.ServerLevel serverLevel, DamageSource source, float amount) {
+      if (source.getDirectEntity() instanceof AbstractThrownPotion || source.getDirectEntity() instanceof AreaEffectCloud) {
          return false;
       } else if (source.is(DamageTypes.FALL)) {
          return false;
       } else {
-         return source.is(DamageTypes.DROWN) ? false : super.hurt(source, amount);
+         return source.is(DamageTypes.DROWN) ? false : super.hurtServer(serverLevel, source, amount);
       }
    }
 
-   public void addAdditionalSaveData(CompoundTag compound) {
+   public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
       super.addAdditionalSaveData(compound);
       compound.putString("Texture", this.getTexture());
    }
 
-   public void readAdditionalSaveData(CompoundTag compound) {
+   public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
       super.readAdditionalSaveData(compound);
-      if (compound.contains("Texture")) {
-         this.setTexture(compound.getString("Texture"));
+      if (compound.getString("Texture").isPresent()) {
+         this.setTexture(compound.getStringOr("Texture", ""));
       }
    }
 
    public InteractionResult mobInteract(Player sourceentity, InteractionHand hand) {
       ItemStack itemstack = sourceentity.getItemInHand(hand);
-      InteractionResult retval = InteractionResult.sidedSuccess(this.level().isClientSide());
+      InteractionResult retval = InteractionResult.SUCCESS;
       Item item = itemstack.getItem();
       if (itemstack.getItem() instanceof SpawnEggItem) {
          retval = super.mobInteract(sourceentity, hand);
       } else if (this.level().isClientSide()) {
          retval = (!this.isTame() || !this.isOwnedBy(sourceentity)) && !this.isFood(itemstack)
             ? InteractionResult.PASS
-            : InteractionResult.sidedSuccess(this.level().isClientSide());
+            : InteractionResult.SUCCESS;
       } else if (this.isTame()) {
          if (this.isOwnedBy(sourceentity)) {
             if (item.components().has(DataComponents.FOOD) && this.isFood(itemstack) && this.getHealth() < this.getMaxHealth()) {
                this.usePlayerItem(sourceentity, hand, itemstack);
                this.heal((float)((FoodProperties)item.components().get(DataComponents.FOOD)).nutrition());
-               retval = InteractionResult.sidedSuccess(this.level().isClientSide());
+               retval = InteractionResult.SUCCESS;
             } else if (this.isFood(itemstack) && this.getHealth() < this.getMaxHealth()) {
                this.usePlayerItem(sourceentity, hand, itemstack);
                this.heal(4.0F);
-               retval = InteractionResult.sidedSuccess(this.level().isClientSide());
+               retval = InteractionResult.SUCCESS;
             } else {
                retval = super.mobInteract(sourceentity, hand);
             }
@@ -176,7 +175,7 @@ public class HappySlobertEntity extends TamableAnimal implements GeoEntity {
          }
 
          this.setPersistenceRequired();
-         retval = InteractionResult.sidedSuccess(this.level().isClientSide());
+         retval = InteractionResult.SUCCESS;
       } else {
          retval = super.mobInteract(sourceentity, hand);
          if (retval == InteractionResult.SUCCESS || retval == InteractionResult.CONSUME) {
@@ -193,8 +192,8 @@ public class HappySlobertEntity extends TamableAnimal implements GeoEntity {
    }
 
    public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-      HappySlobertEntity retval = (HappySlobertEntity)((EntityType)FlyingStuffModEntities.HAPPY_SLOBERT.get()).create(serverWorld);
-      retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null);
+      HappySlobertEntity retval = (HappySlobertEntity)((EntityType)FlyingStuffModEntities.HAPPY_SLOBERT.get()).create(serverWorld, net.minecraft.world.entity.EntitySpawnReason.BREEDING);
+      retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), EntitySpawnReason.BREEDING, null);
       return retval;
    }
 
@@ -233,27 +232,28 @@ public class HappySlobertEntity extends TamableAnimal implements GeoEntity {
       return builder.add(Attributes.ATTACK_KNOCKBACK, 0.1);
    }
 
-   private PlayState movementPredicate(AnimationState event) {
+   private PlayState movementPredicate(AnimationTest<HappySlobertEntity> event) {
       if (!this.animationprocedure.equals("empty")) {
          return PlayState.STOP;
       } else {
-         return !event.isMoving() && event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F
+         return !event.isMoving()
             ? event.setAndContinue(RawAnimation.begin().thenLoop("idle"))
             : event.setAndContinue(RawAnimation.begin().thenLoop("jump"));
       }
    }
 
-   private PlayState procedurePredicate(AnimationState event) {
-      if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == State.STOPPED) {
-         event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-         if (event.getController().getAnimationState() == State.STOPPED) {
-            this.animationprocedure = "empty";
-            event.getController().forceAnimationReset();
-         }
-      } else if (this.animationprocedure.equals("empty")) {
+   private PlayState procedurePredicate(AnimationTest<HappySlobertEntity> event) {
+      if (this.animationprocedure.equals("empty")) {
          return PlayState.STOP;
       }
-
+      RawAnimation requested = RawAnimation.begin().thenPlay(this.animationprocedure);
+      if (!event.isCurrentAnimation(requested)) {
+         event.setAnimation(requested);
+      } else if (event.controller().hasAnimationFinished()) {
+         this.animationprocedure = "empty";
+         event.controller().reset();
+         return PlayState.STOP;
+      }
       return PlayState.CONTINUE;
    }
 
@@ -261,7 +261,9 @@ public class HappySlobertEntity extends TamableAnimal implements GeoEntity {
       this.deathTime++;
       if (this.deathTime == 20) {
          this.remove(RemovalReason.KILLED);
-         this.dropExperience(this.getLastHurtByMob());
+         if (this.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.dropExperience(serverLevel, this.getLastHurtByMob());
+         }
       }
    }
 
@@ -274,8 +276,8 @@ public class HappySlobertEntity extends TamableAnimal implements GeoEntity {
    }
 
    public void registerControllers(ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "movement", 4, this::movementPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 4, this::procedurePredicate)});
+      data.add(new AnimationController[]{new AnimationController<HappySlobertEntity>( "movement", 4, this::movementPredicate)});
+      data.add(new AnimationController[]{new AnimationController<HappySlobertEntity>( "procedure", 4, this::procedurePredicate)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

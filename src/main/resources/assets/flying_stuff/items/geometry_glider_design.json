@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "flying_stuff:item/geometry_glider_design"
+  }
+}

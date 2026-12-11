@@ -8,7 +8,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.SynchedEntityData.Builder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -26,20 +26,19 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.ThrownPotion;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThrownPotion;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.PlayState;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
-import software.bernie.geckolib.animation.AnimationController.State;
-import software.bernie.geckolib.util.GeckoLibUtil;
+import com.geckolib.animatable.GeoEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.state.AnimationTest;
+import com.geckolib.animation.object.PlayState;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import com.geckolib.util.GeckoLibUtil;
 
 public class IceBlobEntity extends Monster implements GeoEntity {
    public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(IceBlobEntity.class, EntityDataSerializers.BOOLEAN);
@@ -93,34 +92,34 @@ public class IceBlobEntity extends Monster implements GeoEntity {
 
    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
       super.dropCustomDeathLoot(level, source, recentlyHit);
-      this.spawnAtLocation(new ItemStack((ItemLike)FlyingStuffModBlocks.CRISTALIZEDICE.get()));
+      this.spawnAtLocation(level, new ItemStack((ItemLike)FlyingStuffModBlocks.CRISTALIZEDICE.get()));
    }
 
    public void playStepSound(BlockPos pos, BlockState blockIn) {
-      this.playSound((SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("block.slime_block.step")), 0.15F, 1.0F);
+      this.playSound((SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("block.slime_block.step")), 0.15F, 1.0F);
    }
 
    public SoundEvent getHurtSound(DamageSource ds) {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.generic.hurt"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.generic.hurt"));
    }
 
    public SoundEvent getDeathSound() {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.generic.death"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.generic.death"));
    }
 
-   public boolean hurt(DamageSource source, float amount) {
-      return !(source.getDirectEntity() instanceof ThrownPotion) && !(source.getDirectEntity() instanceof AreaEffectCloud) ? super.hurt(source, amount) : false;
+   public boolean hurtServer(net.minecraft.server.level.ServerLevel serverLevel, DamageSource source, float amount) {
+      return !(source.getDirectEntity() instanceof AbstractThrownPotion) && !(source.getDirectEntity() instanceof AreaEffectCloud) ? super.hurtServer(serverLevel, source, amount) : false;
    }
 
-   public void addAdditionalSaveData(CompoundTag compound) {
+   public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
       super.addAdditionalSaveData(compound);
       compound.putString("Texture", this.getTexture());
    }
 
-   public void readAdditionalSaveData(CompoundTag compound) {
+   public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
       super.readAdditionalSaveData(compound);
-      if (compound.contains("Texture")) {
-         this.setTexture(compound.getString("Texture"));
+      if (compound.getString("Texture").isPresent()) {
+         this.setTexture(compound.getStringOr("Texture", ""));
       }
    }
 
@@ -144,27 +143,28 @@ public class IceBlobEntity extends Monster implements GeoEntity {
       return builder.add(Attributes.ATTACK_KNOCKBACK, 0.1);
    }
 
-   private PlayState movementPredicate(AnimationState event) {
+   private PlayState movementPredicate(AnimationTest<IceBlobEntity> event) {
       if (!this.animationprocedure.equals("empty")) {
          return PlayState.STOP;
       } else {
-         return !event.isMoving() && event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F
+         return !event.isMoving()
             ? event.setAndContinue(RawAnimation.begin().thenLoop("idle"))
             : event.setAndContinue(RawAnimation.begin().thenLoop("jump"));
       }
    }
 
-   private PlayState procedurePredicate(AnimationState event) {
-      if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == State.STOPPED) {
-         event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-         if (event.getController().getAnimationState() == State.STOPPED) {
-            this.animationprocedure = "empty";
-            event.getController().forceAnimationReset();
-         }
-      } else if (this.animationprocedure.equals("empty")) {
+   private PlayState procedurePredicate(AnimationTest<IceBlobEntity> event) {
+      if (this.animationprocedure.equals("empty")) {
          return PlayState.STOP;
       }
-
+      RawAnimation requested = RawAnimation.begin().thenPlay(this.animationprocedure);
+      if (!event.isCurrentAnimation(requested)) {
+         event.setAnimation(requested);
+      } else if (event.controller().hasAnimationFinished()) {
+         this.animationprocedure = "empty";
+         event.controller().reset();
+         return PlayState.STOP;
+      }
       return PlayState.CONTINUE;
    }
 
@@ -172,7 +172,9 @@ public class IceBlobEntity extends Monster implements GeoEntity {
       this.deathTime++;
       if (this.deathTime == 20) {
          this.remove(RemovalReason.KILLED);
-         this.dropExperience(this.getLastHurtByMob());
+         if (this.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.dropExperience(serverLevel, this.getLastHurtByMob());
+         }
       }
    }
 
@@ -185,8 +187,8 @@ public class IceBlobEntity extends Monster implements GeoEntity {
    }
 
    public void registerControllers(ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "movement", 4, this::movementPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 4, this::procedurePredicate)});
+      data.add(new AnimationController[]{new AnimationController<IceBlobEntity>( "movement", 4, this::movementPredicate)});
+      data.add(new AnimationController[]{new AnimationController<IceBlobEntity>( "procedure", 4, this::procedurePredicate)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

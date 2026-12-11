@@ -2,7 +2,7 @@ package net.mcreator.flyingstuff.entity;
 
 import net.mcreator.flyingstuff.init.FlyingStuffModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -54,15 +54,15 @@ public class SkyAutomatonBossEntity extends Monster {
    }
 
    public SoundEvent getHurtSound(DamageSource ds) {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.generic.hurt"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.generic.hurt"));
    }
 
    public SoundEvent getDeathSound() {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("flying_stuff:sky_automaton_boss_final_kill"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("flying_stuff:sky_automaton_boss_final_kill"));
    }
 
-   public boolean hurt(DamageSource damagesource, float amount) {
-      return damagesource.is(DamageTypes.DROWN) ? false : super.hurt(damagesource, amount);
+   public boolean hurtServer(net.minecraft.server.level.ServerLevel serverLevel, DamageSource damagesource, float amount) {
+      return damagesource.is(DamageTypes.DROWN) ? false : super.hurtServer(serverLevel, damagesource, amount);
    }
 
    public static void init() {

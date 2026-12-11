@@ -3,25 +3,9 @@
   "temperature": 0.7,
   "downfall": 0.1,
   "effects": {
-    "ambient_sound": "flying_stuff:sky_wind",
-    "music": {
-      "sound": "flying_stuff:golden_sky_music",
-      "min_delay": 12000,
-      "max_delay": 24000,
-      "replace_current_music": true
-    },
-    "particle": {
-      "options": {
-        "type": "flying_stuff:cloud"
-      },
-      "probability": 0.00001
-    },
-    "foliage_color": -23519,
-    "grass_color": -807923,
-    "sky_color": 7972607,
-    "fog_color": 12638463,
-    "water_color": -16467204,
-    "water_fog_color": -16752641
+    "foliage_color": "#ffa421",
+    "grass_color": "#f3ac0d",
+    "water_color": "#04bafc"
   },
   "spawners": {
     "monster": [],
@@ -34,13 +18,11 @@
     "misc": []
   },
   "spawn_costs": {},
-  "carvers": {
-    "air": [
-      "minecraft:cave",
-      "minecraft:cave_extra_underground",
-      "minecraft:canyon"
-    ]
-  },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
   "features": [
     [],
     [
@@ -78,9 +60,33 @@
       "minecraft:patch_tall_grass",
       "minecraft:patch_grass_forest",
       "minecraft:patch_grass_jungle",
-      "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft:patch_pumpkin",
+      "minecraft:patch_sugar_cane"
     ],
     []
-  ]
+  ],
+  "attributes": {
+    "minecraft:visual/sky_color": "#79a6ff",
+    "minecraft:visual/fog_color": "#c0d8ff",
+    "minecraft:visual/water_fog_color": "#005fff",
+    "minecraft:audio/ambient_sounds": {
+      "loop": "flying_stuff:sky_wind"
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "flying_stuff:golden_sky_music",
+        "min_delay": 12000,
+        "max_delay": 24000,
+        "replace_current_music": true
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "flying_stuff:cloud"
+        },
+        "probability": 1e-05
+      }
+    ]
+  }
 }

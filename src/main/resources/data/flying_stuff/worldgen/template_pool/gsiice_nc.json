@@ -1,5 +1,5 @@
 {
-  "name": "flying_stuff:gsiice_nc" ,
+  "name": "flying_stuff:gsiice_nc",
   "fallback": "minecraft:empty",
   "elements": [
     {
@@ -93,5 +93,4 @@
       }
     }
   ]
-   
 }

@@ -1,8 +1,5 @@
 package net.mcreator.flyingstuff.client.screens;
 
-import com.mojang.blaze3d.platform.GlStateManager.DestFactor;
-import com.mojang.blaze3d.platform.GlStateManager.SourceFactor;
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.mcreator.flyingstuff.procedures.GliderFirstStaminaProcedure;
 import net.mcreator.flyingstuff.procedures.GliderStamina2Procedure;
 import net.mcreator.flyingstuff.procedures.GliderStamina3Procedure;
@@ -10,8 +7,8 @@ import net.mcreator.flyingstuff.procedures.GliderStamina4Procedure;
 import net.mcreator.flyingstuff.procedures.GliderStamina5Procedure;
 import net.mcreator.flyingstuff.procedures.GliderStaminaDisplayOverlayIngameProcedure;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
@@ -40,45 +37,43 @@ public class GliderStaminaOverlay {
          z = entity.getZ();
       }
 
-      RenderSystem.disableDepthTest();
-      RenderSystem.depthMask(false);
-      RenderSystem.enableBlend();
-      RenderSystem.setShader(GameRenderer::getPositionTexShader);
-      RenderSystem.blendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO);
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+
+
+
+
+
       if (GliderStaminaDisplayOverlayIngameProcedure.execute(entity)) {
          event.getGuiGraphics()
-            .blit(ResourceLocation.parse("flying_stuff:textures/screens/stamina_under.png"), w / 2 + -47, h - 70, 0.0F, 0.0F, 96, 16, 96, 16);
+            .blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("flying_stuff:textures/screens/stamina_under.png"), w / 2 + -47, h - 70, 0.0F, 0.0F, 96, 16, 96, 16);
          if (GliderFirstStaminaProcedure.execute(entity)) {
             event.getGuiGraphics()
-               .blit(ResourceLocation.parse("flying_stuff:textures/screens/stamina_over.png"), w / 2 + -49, h - 70, 0.0F, 0.0F, 16, 16, 16, 16);
+               .blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("flying_stuff:textures/screens/stamina_over.png"), w / 2 + -49, h - 70, 0.0F, 0.0F, 16, 16, 16, 16);
          }
 
          if (GliderStamina2Procedure.execute(entity)) {
             event.getGuiGraphics()
-               .blit(ResourceLocation.parse("flying_stuff:textures/screens/stamina_over.png"), w / 2 + -28, h - 70, 0.0F, 0.0F, 16, 16, 16, 16);
+               .blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("flying_stuff:textures/screens/stamina_over.png"), w / 2 + -28, h - 70, 0.0F, 0.0F, 16, 16, 16, 16);
          }
 
          if (GliderStamina3Procedure.execute(entity)) {
             event.getGuiGraphics()
-               .blit(ResourceLocation.parse("flying_stuff:textures/screens/stamina_over.png"), w / 2 + -7, h - 70, 0.0F, 0.0F, 16, 16, 16, 16);
+               .blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("flying_stuff:textures/screens/stamina_over.png"), w / 2 + -7, h - 70, 0.0F, 0.0F, 16, 16, 16, 16);
          }
 
          if (GliderStamina4Procedure.execute(entity)) {
             event.getGuiGraphics()
-               .blit(ResourceLocation.parse("flying_stuff:textures/screens/stamina_over.png"), w / 2 + 14, h - 70, 0.0F, 0.0F, 16, 16, 16, 16);
+               .blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("flying_stuff:textures/screens/stamina_over.png"), w / 2 + 14, h - 70, 0.0F, 0.0F, 16, 16, 16, 16);
          }
 
          if (GliderStamina5Procedure.execute(entity)) {
             event.getGuiGraphics()
-               .blit(ResourceLocation.parse("flying_stuff:textures/screens/stamina_over.png"), w / 2 + 36, h - 70, 0.0F, 0.0F, 16, 16, 16, 16);
+               .blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("flying_stuff:textures/screens/stamina_over.png"), w / 2 + 36, h - 70, 0.0F, 0.0F, 16, 16, 16, 16);
          }
       }
 
-      RenderSystem.depthMask(true);
-      RenderSystem.defaultBlendFunc();
-      RenderSystem.enableDepthTest();
-      RenderSystem.disableBlend();
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+
+
+
+
    }
 }

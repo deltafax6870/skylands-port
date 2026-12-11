@@ -15,25 +15,27 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class TemporaryFireBlock extends Block {
-   public TemporaryFireBlock() {
+   public TemporaryFireBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .sound(SoundType.EMPTY)
             .strength(0.05F, 0.1F)
             .lightLevel(s -> 15)
-            .noCollission()
+            .noCollision()
             .noOcclusion()
-            .hasPostProcess((bs, br, bp) -> true)
+            .postProcess((bs, br, bp) -> bp)
             .emissiveRendering((bs, br, bp) -> true)
             .isRedstoneConductor((bs, br, bp) -> false)
       );
    }
 
-   public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+   @Override
+   public boolean propagatesSkylightDown(BlockState state) {
       return true;
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 0;
    }
 
@@ -46,13 +48,13 @@ public class TemporaryFireBlock extends Block {
       TemporaryFireBlockAddedProcedure.execute(world, (double)pos.getX(), (double)pos.getY(), (double)pos.getZ());
    }
 
-   public void neighborChanged(BlockState blockstate, Level world, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
-      super.neighborChanged(blockstate, world, pos, neighborBlock, fromPos, moving);
+   public void neighborChanged(BlockState blockstate, Level world, BlockPos pos, Block neighborBlock, net.minecraft.world.level.redstone.Orientation orientation, boolean moving) {
+      super.neighborChanged(blockstate, world, pos, neighborBlock, orientation, moving);
       TemporaryFireBlockAddedProcedure.execute(world, (double)pos.getX(), (double)pos.getY(), (double)pos.getZ());
    }
 
-   public void entityInside(BlockState blockstate, Level world, BlockPos pos, Entity entity) {
-      super.entityInside(blockstate, world, pos, entity);
+   public void entityInside(BlockState blockstate, Level world, BlockPos pos, Entity entity, net.minecraft.world.entity.InsideBlockEffectApplier effectApplier, boolean isPrecise) {
+      super.entityInside(blockstate, world, pos, entity, effectApplier, isPrecise);
       TemporaryFireEntityCollidesInTheBlockProcedure.execute(entity);
    }
 

@@ -9,20 +9,21 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class ChiseledGrimstoneBlock extends Block {
-   public ChiseledGrimstoneBlock() {
+   public ChiseledGrimstoneBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .instrument(NoteBlockInstrument.BASEDRUM)
             .sound(SoundType.STONE)
             .strength(1.3F, 10.0F)
             .lightLevel(s -> 1)
             .requiresCorrectToolForDrops()
-            .hasPostProcess((bs, br, bp) -> true)
+            .postProcess((bs, br, bp) -> bp)
             .emissiveRendering((bs, br, bp) -> true)
       );
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 15;
    }
 }

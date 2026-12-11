@@ -10,10 +10,10 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class FieryPlanksTrapdoorBlock extends TrapDoorBlock {
-   public FieryPlanksTrapdoorBlock() {
+   public FieryPlanksTrapdoorBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
          BlockSetType.OAK,
-         Properties.of()
+         properties
             .ignitedByLava()
             .instrument(NoteBlockInstrument.BASS)
             .sound(SoundType.WOOD)
@@ -24,7 +24,8 @@ public class FieryPlanksTrapdoorBlock extends TrapDoorBlock {
       );
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 0;
    }
 }

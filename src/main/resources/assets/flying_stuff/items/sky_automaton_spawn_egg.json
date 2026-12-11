@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "flying_stuff:item/sky_automaton_spawn_egg",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 7233613
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 3407769
+      }
+    ]
+  }
+}

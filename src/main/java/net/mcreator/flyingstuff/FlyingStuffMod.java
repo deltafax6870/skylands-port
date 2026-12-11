@@ -32,10 +32,11 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.util.thread.SidedThreadGroups;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
+import net.neoforged.neoforge.capabilities.Capabilities.Item;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.ServerTickEvent.Post;
-import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
+import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
+import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import org.apache.logging.log4j.LogManager;
@@ -50,6 +51,7 @@ public class FlyingStuffMod {
 
    public FlyingStuffMod(IEventBus bus) {
       NeoForge.EVENT_BUS.register(this);
+      net.mcreator.flyingstuff.world.biome.SkylandsBiomeSource.REGISTRY.register(bus);
       FlyingStuffModSounds.REGISTRY.register(bus);
       FlyingStuffModBlocks.REGISTRY.register(bus);
       FlyingStuffModBlockEntities.REGISTRY.register(bus);
@@ -86,81 +88,81 @@ public class FlyingStuffMod {
          FlyingStuffModVariables.PlayerVariablesSyncMessage::handle
       );
       registrar.playToClient(
-         SetupPlayerAnimationProcedure.FlyingStuffModAnimationMessage.TYPE,
-         SetupPlayerAnimationProcedure.FlyingStuffModAnimationMessage.STREAM_CODEC,
-         SetupPlayerAnimationProcedure.FlyingStuffModAnimationMessage::handle
+         net.mcreator.flyingstuff.network.PlayerAnimationMessage.TYPE,
+         net.mcreator.flyingstuff.network.PlayerAnimationMessage.STREAM_CODEC,
+         net.mcreator.flyingstuff.network.PlayerAnimationMessage::handle
       );
    }
 
    private static void registerCapabilities(RegisterCapabilitiesEvent event) {
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.GOLDEN_SKY_LEVEL_1_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.GOLDEN_SKY_LEVEL_1_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.OPEN_GOLDEN_SKY_LEVEL_1_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.OPEN_GOLDEN_SKY_LEVEL_1_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.GOLDEN_SKY_LEVEL_2_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.GOLDEN_SKY_LEVEL_2_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.OPEN_GOLDEN_SKY_LEVEL_2_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.OPEN_GOLDEN_SKY_LEVEL_2_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.GLACIATED_SKY_LEVEL_1_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.GLACIATED_SKY_LEVEL_1_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.OPEN_GLACIATED_SKY_LEVEL_1_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.OPEN_GLACIATED_SKY_LEVEL_1_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.GLACIATED_SKY_LEVEL_2_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.GLACIATED_SKY_LEVEL_2_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.OPEN_GLACIATED_SKY_LEVEL_2_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.OPEN_GLACIATED_SKY_LEVEL_2_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.LAVIC_SKY_LVL_1_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.LAVIC_SKY_LVL_1_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.OPEN_LAVIC_SKY_LVL_1_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.OPEN_LAVIC_SKY_LVL_1_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.LAVIC_SKY_LVL_2_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.LAVIC_SKY_LVL_2_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.OPEN_LAVIC_SKY_LVL_2_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.OPEN_LAVIC_SKY_LVL_2_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.ARID_SKY_LEVEL_0_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.ARID_SKY_LEVEL_0_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.OPEN_ARID_SKY_LEVEL_0_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.OPEN_ARID_SKY_LEVEL_0_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.ARID_SKY_LEVEL_2_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.ARID_SKY_LEVEL_2_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.OPEN_ARID_SKY_LEVEL_2_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.OPEN_ARID_SKY_LEVEL_2_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.GOLDEN_REWARD_DISPENCER.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.GOLDEN_REWARD_DISPENCER.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.GLACIATED_REWARD_DISPENSER.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.GLACIATED_REWARD_DISPENSER.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.LAVIC_REWARD_DISPENSER.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.LAVIC_REWARD_DISPENSER.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.ARID_REWARD_DISPENSER.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.ARID_REWARD_DISPENSER.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
-      event.registerBlockEntity(ItemHandler.BLOCK, FlyingStuffModBlockEntities.ABYSSAL_DOOR.get(), (be, side) -> new SidedInvWrapper(be, side));
+      event.registerBlockEntity(Item.BLOCK, FlyingStuffModBlockEntities.ABYSSAL_DOOR.get(), (be, side) -> new WorldlyContainerWrapper(be, side));
       event.registerBlockEntity(
-         ItemHandler.BLOCK, FlyingStuffModBlockEntities.WALKABLE_ABYSSAL_DOOR.get(), (be, side) -> new SidedInvWrapper(be, side)
+         Item.BLOCK, FlyingStuffModBlockEntities.WALKABLE_ABYSSAL_DOOR.get(), (be, side) -> new WorldlyContainerWrapper(be, side)
       );
-      event.registerBlockEntity(ItemHandler.BLOCK, FlyingStuffModBlockEntities.PROTO_CHEST.get(), (be, side) -> new SidedInvWrapper(be, side));
+      event.registerBlockEntity(Item.BLOCK, FlyingStuffModBlockEntities.PROTO_CHEST.get(), (be, side) -> new WorldlyContainerWrapper(be, side));
       event.registerItem(
-         ItemHandler.ITEM,
-         (stack, context) -> SkyLandsStarterGuideInventoryCapability.createItemHandler(),
+         Item.ITEM,
+         (stack, context) -> new ItemStacksResourceHandler(0),
          new ItemLike[]{(ItemLike)FlyingStuffModItems.SKY_LANDS_STARTER_GUIDE.get()}
       );
    }

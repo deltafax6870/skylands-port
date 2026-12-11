@@ -8,10 +8,10 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class ShrineTilesStaircaseBlock extends StairBlock {
-   public ShrineTilesStaircaseBlock() {
+   public ShrineTilesStaircaseBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
          Blocks.AIR.defaultBlockState(),
-         Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.DEEPSLATE_TILES).strength(-1.0F, 3600000.0F).dynamicShape()
+         properties.instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.DEEPSLATE_TILES).strength(-1.0F, 3600000.0F).dynamicShape()
       );
    }
 

@@ -1,0 +1,17 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 2
+  },
+  "gives": {
+    "id": "flying_stuff:island_glider_design",
+    "count": 1
+  },
+  "max_uses": 10,
+  "xp": 9,
+  "reputation_discount": 0.05,
+  "additional_wants": {
+    "id": "flying_stuff:celestium",
+    "count": 8
+  }
+}

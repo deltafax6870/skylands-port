@@ -5,7 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
@@ -41,7 +41,7 @@ public class UndergroundFogColorProcedure {
    public static void computeFogColor(ComputeFogColor event) {
       provider = event;
       ClientLevel level = Minecraft.getInstance().level;
-      Entity entity = provider.getCamera().getEntity();
+      Entity entity = provider.getCamera().entity();
       if (level != null && entity != null) {
          Vec3 entPos = entity.getPosition((float)provider.getPartialTick());
          execute(provider, level);
@@ -54,7 +54,7 @@ public class UndergroundFogColorProcedure {
 
    private static void execute(@Nullable Event event, LevelAccessor world) {
       if ((world instanceof Level _lvl ? _lvl.dimension() : (world instanceof WorldGenLevel _wgl ? _wgl.getLevel().dimension() : Level.OVERWORLD))
-         == ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("flying_stuff:under_ground"))) {
+         == ResourceKey.create(Registries.DIMENSION, Identifier.parse("flying_stuff:under_ground"))) {
          setColor(200.0F, -14144208);
       }
    }

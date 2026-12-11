@@ -6,7 +6,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class ShrineTilesSlabBlock extends SlabBlock {
-   public ShrineTilesSlabBlock() {
-      super(Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.DEEPSLATE_TILES).strength(-1.0F, 3600000.0F).dynamicShape());
+   public ShrineTilesSlabBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.DEEPSLATE_TILES).strength(-1.0F, 3600000.0F).dynamicShape());
    }
 }

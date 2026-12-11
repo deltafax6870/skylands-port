@@ -12,14 +12,14 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public class SwampyWaterPlantBlock extends SeagrassBlock {
-   public SwampyWaterPlantBlock() {
+   public SwampyWaterPlantBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .mapColor(MapColor.PLANT)
             .sound(SoundType.GRASS)
             .instabreak()
             .lightLevel(s -> 3)
-            .noCollission()
+            .noCollision()
             .replaceable()
             .offsetType(OffsetType.XZ)
             .pushReaction(PushReaction.DESTROY)

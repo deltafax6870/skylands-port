@@ -5,7 +5,7 @@ import net.mcreator.flyingstuff.init.FlyingStuffModBlocks;
 import net.mcreator.flyingstuff.init.FlyingStuffModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -27,11 +27,11 @@ public class StormBlockOnBlockRightClickedProcedure {
          BlockState _bs = ((Block)FlyingStuffModBlocks.DEACTIVATED_STORM_BLOCK.get()).defaultBlockState();
          BlockState _bso = world.getBlockState(_bp);
 
-         for (Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
-            Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+         for (var entry : _bso.getValues().toList()) {
+            Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.property().getName());
             if (_property != null && _bs.getValue(_property) != null) {
                try {
-                  _bs = (BlockState)_bs.setValue(_property, (Comparable) entry.getValue());
+                  _bs = (BlockState)_bs.setValue(_property, (Comparable) entry.value());
                } catch (Exception var16) {
                }
             }
@@ -43,7 +43,7 @@ public class StormBlockOnBlockRightClickedProcedure {
                _level.playSound(
                   null,
                   BlockPos.containing(x, y, z),
-                  (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("flying_stuff:mechanism_deactivation")),
+                  (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("flying_stuff:mechanism_deactivation")),
                   SoundSource.BLOCKS,
                   1.0F,
                   1.0F
@@ -53,7 +53,7 @@ public class StormBlockOnBlockRightClickedProcedure {
                   x,
                   y,
                   z,
-                  (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("flying_stuff:mechanism_deactivation")),
+                  (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("flying_stuff:mechanism_deactivation")),
                   SoundSource.BLOCKS,
                   1.0F,
                   1.0F,

@@ -3,30 +3,9 @@
   "temperature": 0.13,
   "downfall": 0.1,
   "effects": {
-    "mood_sound": {
-      "sound": "flying_stuff:glaciated_sky",
-      "tick_delay": 6000,
-      "offset": 8,
-      "block_search_extent": 2
-    },
-    "music": {
-      "sound": "flying_stuff:glaciated_sky",
-      "min_delay": 12000,
-      "max_delay": 24000,
-      "replace_current_music": true
-    },
-    "particle": {
-      "options": {
-        "type": "flying_stuff:snowfall_0"
-      },
-      "probability": 0.00301
-    },
-    "foliage_color": -10230273,
-    "grass_color": -12986113,
-    "sky_color": -3355444,
-    "fog_color": -3355444,
-    "water_color": -16750849,
-    "water_fog_color": -16763956
+    "foliage_color": "#63e5ff",
+    "grass_color": "#39d8ff",
+    "water_color": "#0066ff"
   },
   "spawners": {
     "monster": [],
@@ -39,13 +18,11 @@
     "misc": []
   },
   "spawn_costs": {},
-  "carvers": {
-    "air": [
-      "minecraft:cave",
-      "minecraft:cave_extra_underground",
-      "minecraft:canyon"
-    ]
-  },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
   "features": [
     [],
     [
@@ -94,5 +71,34 @@
     [
       "minecraft:freeze_top_layer"
     ]
-  ]
+  ],
+  "attributes": {
+    "minecraft:visual/sky_color": "#cccccc",
+    "minecraft:visual/fog_color": "#cccccc",
+    "minecraft:visual/water_fog_color": "#0033cc",
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "sound": "flying_stuff:glaciated_sky",
+        "tick_delay": 6000,
+        "offset": 8,
+        "block_search_extent": 2
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "flying_stuff:glaciated_sky",
+        "min_delay": 12000,
+        "max_delay": 24000,
+        "replace_current_music": true
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "flying_stuff:snowfall_0"
+        },
+        "probability": 0.00301
+      }
+    ]
+  }
 }

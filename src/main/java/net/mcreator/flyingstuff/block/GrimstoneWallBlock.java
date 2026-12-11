@@ -6,9 +6,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class GrimstoneWallBlock extends WallBlock {
-   public GrimstoneWallBlock() {
+   public GrimstoneWallBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .instrument(NoteBlockInstrument.BASEDRUM)
             .sound(SoundType.STONE)
             .strength(1.3F, 10.0F)

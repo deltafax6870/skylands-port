@@ -10,7 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
@@ -143,7 +143,7 @@ public class RewardDispenserProcedure {
                      43,
                      () -> {
                         if (entity instanceof ServerPlayer _playerx) {
-                           AdvancementHolder _adv = _playerx.server.getAdvancements().get(ResourceLocation.parse("flying_stuff:gambling"));
+                           AdvancementHolder _adv = _playerx.level().getServer().getAdvancements().get(Identifier.parse("flying_stuff:gambling"));
                            AdvancementProgress _ap = _playerx.getAdvancements().getOrStartProgress(_adv);
                            if (!_ap.isDone()) {
                               for (String criteria : _ap.getRemainingCriteria()) {
@@ -161,8 +161,8 @@ public class RewardDispenserProcedure {
                                  z,
                                  new ItemStack(
                                     BuiltInRegistries.ITEM
-                                       .getOrCreateTag(ItemTags.create(ResourceLocation.parse(RewardLootTable.toLowerCase(Locale.ENGLISH))))
-                                       .getRandomElement(RandomSource.create())
+                                       .get(ItemTags.create(Identifier.parse(RewardLootTable.toLowerCase(Locale.ENGLISH))))
+                                       .flatMap(holders -> holders.getRandomElement(RandomSource.create()))
                                        .<ItemLike>map(Holder::value)
                                        .orElse(Items.AIR)
                                  )
@@ -200,7 +200,7 @@ public class RewardDispenserProcedure {
                   43,
                   () -> {
                      if (entity instanceof ServerPlayer _playerx) {
-                        AdvancementHolder _adv = _playerx.server.getAdvancements().get(ResourceLocation.parse("flying_stuff:gambling"));
+                        AdvancementHolder _adv = _playerx.level().getServer().getAdvancements().get(Identifier.parse("flying_stuff:gambling"));
                         AdvancementProgress _ap = _playerx.getAdvancements().getOrStartProgress(_adv);
                         if (!_ap.isDone()) {
                            for (String criteria : _ap.getRemainingCriteria()) {
@@ -218,8 +218,7 @@ public class RewardDispenserProcedure {
                               z,
                               new ItemStack(
                                  BuiltInRegistries.ITEM
-                                    .getOrCreateTag(ItemTags.create(ResourceLocation.parse(RewardLootTable.toLowerCase(Locale.ENGLISH))))
-                                    .getRandomElement(RandomSource.create())
+                                    .get(ItemTags.create(Identifier.parse(RewardLootTable.toLowerCase(Locale.ENGLISH)))).flatMap(holders -> holders.getRandomElement(RandomSource.create()))
                                     .<ItemLike>map(Holder::value)
                                     .orElse(Items.AIR)
                               )
@@ -232,7 +231,7 @@ public class RewardDispenserProcedure {
                );
             }
          } else if (entity instanceof Player _player && !_player.level().isClientSide()) {
-            _player.displayClientMessage(Component.literal("Needs " + (32 - (new Object() {
+            _player.sendOverlayMessage(Component.literal("Needs " + (32 - (new Object() {
                public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
                   AtomicInteger _retval = new AtomicInteger(0);
                   BlockEntity _ent = world.getBlockEntity(pos);
@@ -242,7 +241,7 @@ public class RewardDispenserProcedure {
 
                   return _retval.get();
                }
-            }).getAmount(world, BlockPos.containing(x, y, z), 0)) + CelestiumPrefix + "Celestium To Dispense Rewards"), true);
+            }).getAmount(world, BlockPos.containing(x, y, z), 0)) + CelestiumPrefix + "Celestium To Dispense Rewards"));
          }
       }
    }

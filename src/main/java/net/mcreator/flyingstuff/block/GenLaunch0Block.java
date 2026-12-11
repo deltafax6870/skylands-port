@@ -12,11 +12,12 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class GenLaunch0Block extends Block {
-   public GenLaunch0Block() {
-      super(Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.GRAVEL).strength(1.0F, 10.0F));
+   public GenLaunch0Block(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.GRAVEL).strength(1.0F, 10.0F));
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 15;
    }
 

@@ -8,10 +8,10 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class GlaciatedPlanksStairsBlock extends StairBlock {
-   public GlaciatedPlanksStairsBlock() {
+   public GlaciatedPlanksStairsBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
          Blocks.AIR.defaultBlockState(),
-         Properties.of().ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(0.7F, 6.0F).dynamicShape()
+         properties.ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(0.7F, 6.0F).dynamicShape()
       );
    }
 

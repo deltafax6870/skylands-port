@@ -11,11 +11,12 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class CelestialTreeLeavesBlock extends Block {
-   public CelestialTreeLeavesBlock() {
-      super(Properties.of().ignitedByLava().sound(SoundType.GRASS).strength(1.0F, 10.0F).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
+   public CelestialTreeLeavesBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.ignitedByLava().sound(SoundType.GRASS).strength(1.0F, 10.0F).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 15;
    }
 

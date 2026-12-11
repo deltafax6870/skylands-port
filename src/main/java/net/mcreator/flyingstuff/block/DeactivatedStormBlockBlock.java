@@ -8,19 +8,20 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 
 public class DeactivatedStormBlockBlock extends Block {
-   public DeactivatedStormBlockBlock() {
+   public DeactivatedStormBlockBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .sound(SoundType.LODESTONE)
             .strength(-1.0F, 3600000.0F)
             .lightLevel(s -> 15)
             .requiresCorrectToolForDrops()
-            .hasPostProcess((bs, br, bp) -> true)
+            .postProcess((bs, br, bp) -> bp)
             .emissiveRendering((bs, br, bp) -> true)
       );
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 15;
    }
 }

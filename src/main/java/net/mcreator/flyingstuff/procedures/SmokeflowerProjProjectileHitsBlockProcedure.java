@@ -24,7 +24,7 @@ public class SmokeflowerProjProjectileHitsBlockProcedure {
          _level.getServer()
             .getCommands()
             .performPrefixedCommand(
-               new CommandSourceStack(CommandSource.NULL, new Vec3(x, y + 2.0, z), Vec2.ZERO, _level, 4, "", Component.literal(""), _level.getServer(), null)
+               new CommandSourceStack(CommandSource.NULL, new Vec3(x, y + 2.0, z), Vec2.ZERO, _level, net.minecraft.server.permissions.PermissionSet.ALL_PERMISSIONS, "", Component.literal(""), _level.getServer(), null)
                   .withSuppressedOutput(),
                "summon area_effect_cloud ~ ~ ~ {Particle:\"flying_stuff:empty\",Radius:4f,Duration:300,Color:16777215,Effects:[{Id:\"flying_stuff:hidden\",Amplifier:1b,Duration:20}]}"
             );
@@ -34,7 +34,7 @@ public class SmokeflowerProjProjectileHitsBlockProcedure {
          _level.getServer()
             .getCommands()
             .performPrefixedCommand(
-               new CommandSourceStack(CommandSource.NULL, new Vec3(x, y + 1.0, z), Vec2.ZERO, _level, 4, "", Component.literal(""), _level.getServer(), null)
+               new CommandSourceStack(CommandSource.NULL, new Vec3(x, y + 1.0, z), Vec2.ZERO, _level, net.minecraft.server.permissions.PermissionSet.ALL_PERMISSIONS, "", Component.literal(""), _level.getServer(), null)
                   .withSuppressedOutput(),
                "summon area_effect_cloud ~ ~ ~ {Particle:\"flying_stuff:empty\",Radius:4f,Duration:300,Color:16777215,Effects:[{Id:\"flying_stuff:hidden\",Amplifier:1b,Duration:20}]}"
             );
@@ -44,7 +44,7 @@ public class SmokeflowerProjProjectileHitsBlockProcedure {
          _level.getServer()
             .getCommands()
             .performPrefixedCommand(
-               new CommandSourceStack(CommandSource.NULL, new Vec3(x, y + 3.0, z), Vec2.ZERO, _level, 4, "", Component.literal(""), _level.getServer(), null)
+               new CommandSourceStack(CommandSource.NULL, new Vec3(x, y + 3.0, z), Vec2.ZERO, _level, net.minecraft.server.permissions.PermissionSet.ALL_PERMISSIONS, "", Component.literal(""), _level.getServer(), null)
                   .withSuppressedOutput(),
                "summon area_effect_cloud ~ ~ ~ {Particle:\"flying_stuff:empty\",Radius:4f,Duration:300,Color:16777215,Effects:[{Id:\"flying_stuff:hidden\",Amplifier:1b,Duration:20}]}"
             );

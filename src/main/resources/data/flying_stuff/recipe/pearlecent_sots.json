@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "flying_stuff:amber_celestium",
+  "base": "flying_stuff:sword_of_the_sky",
+  "addition": "flying_stuff:amber_celestium",
+  "result": {
+    "id": "flying_stuff:pearlecent_sword_of_the_sky"
+  }
+}

@@ -5,13 +5,10 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-
-@OnlyIn(Dist.CLIENT)
-public class IceParticle extends TextureSheetParticle {
+public class IceParticle extends SingleQuadParticle {
    private final SpriteSet spriteSet;
 
    public static IceParticle.IceParticleProvider provider(SpriteSet spriteSet) {
@@ -19,7 +16,7 @@ public class IceParticle extends TextureSheetParticle {
    }
 
    protected IceParticle(ClientLevel world, double x, double y, double z, double vx, double vy, double vz, SpriteSet spriteSet) {
-      super(world, x, y, z);
+      super(world, x, y, z, spriteSet.first());
       this.spriteSet = spriteSet;
       this.setSize(2.0F, 2.0F);
       this.quadSize *= 16.0F;
@@ -29,11 +26,11 @@ public class IceParticle extends TextureSheetParticle {
       this.xd = vx * 1.0;
       this.yd = vy * 1.0;
       this.zd = vz * 1.0;
-      this.pickSprite(spriteSet);
+      this.setSprite(spriteSet.get(this.random));
    }
 
-   public ParticleRenderType getRenderType() {
-      return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+   public SingleQuadParticle.Layer getLayer() {
+      return SingleQuadParticle.Layer.TRANSLUCENT;
    }
 
    public void tick() {
@@ -47,7 +44,7 @@ public class IceParticle extends TextureSheetParticle {
          this.spriteSet = spriteSet;
       }
 
-      public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+      public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, net.minecraft.util.RandomSource random) {
          return new IceParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, this.spriteSet);
       }
    }

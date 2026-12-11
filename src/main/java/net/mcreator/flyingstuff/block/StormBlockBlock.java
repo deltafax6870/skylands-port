@@ -9,7 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -23,23 +23,23 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 public class StormBlockBlock extends Block {
-   public StormBlockBlock() {
+   public StormBlockBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .sound(SoundType.LODESTONE)
             .strength(-1.0F, 3600000.0F)
             .lightLevel(s -> 15)
             .requiresCorrectToolForDrops()
             .randomTicks()
-            .hasPostProcess((bs, br, bp) -> true)
+            .postProcess((bs, br, bp) -> bp)
             .emissiveRendering((bs, br, bp) -> true)
       );
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 15;
    }
 
@@ -48,8 +48,8 @@ public class StormBlockBlock extends Block {
       StormBlockUpdateTickProcedure.execute(world, (double)pos.getX(), (double)pos.getY(), (double)pos.getZ());
    }
 
-   public void neighborChanged(BlockState blockstate, Level world, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
-      super.neighborChanged(blockstate, world, pos, neighborBlock, fromPos, moving);
+   public void neighborChanged(BlockState blockstate, Level world, BlockPos pos, Block neighborBlock, net.minecraft.world.level.redstone.Orientation orientation, boolean moving) {
+      super.neighborChanged(blockstate, world, pos, neighborBlock, orientation, moving);
       StormBlockUpdateTickProcedure.execute(world, (double)pos.getX(), (double)pos.getY(), (double)pos.getZ());
    }
 
@@ -60,8 +60,6 @@ public class StormBlockBlock extends Block {
       int z = pos.getZ();
       StormBlockUpdateTickProcedure.execute(world, (double)x, (double)y, (double)z);
    }
-
-   @OnlyIn(Dist.CLIENT)
    public void animateTick(BlockState blockstate, Level world, BlockPos pos, RandomSource random) {
       super.animateTick(blockstate, world, pos, random);
       Player entity = Minecraft.getInstance().player;
@@ -76,8 +74,8 @@ public class StormBlockBlock extends Block {
       StormBlockUpdateTickProcedure.execute(world, (double)pos.getX(), (double)pos.getY(), (double)pos.getZ());
    }
 
-   public void entityInside(BlockState blockstate, Level world, BlockPos pos, Entity entity) {
-      super.entityInside(blockstate, world, pos, entity);
+   public void entityInside(BlockState blockstate, Level world, BlockPos pos, Entity entity, net.minecraft.world.entity.InsideBlockEffectApplier effectApplier, boolean isPrecise) {
+      super.entityInside(blockstate, world, pos, entity, effectApplier, isPrecise);
       StormBlockUpdateTickProcedure.execute(world, (double)pos.getX(), (double)pos.getY(), (double)pos.getZ());
    }
 
@@ -108,7 +106,7 @@ public class StormBlockBlock extends Block {
       return InteractionResult.SUCCESS;
    }
 
-   public ItemInteractionResult useItemOn(
+   public InteractionResult useItemOn(
       ItemStack itemstack, BlockState blockstate, Level world, BlockPos pos, Player entity, InteractionHand hand, BlockHitResult hit
    ) {
       super.useItemOn(itemstack, blockstate, world, pos, entity, hand, hit);
@@ -120,6 +118,6 @@ public class StormBlockBlock extends Block {
       double hitZ = hit.getLocation().z;
       Direction direction = hit.getDirection();
       StormBlockOnBlockRightClickedProcedure.execute(world, (double)x, (double)y, (double)z, entity);
-      return ItemInteractionResult.SUCCESS;
+      return InteractionResult.SUCCESS;
    }
 }

@@ -4,7 +4,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
@@ -13,11 +13,9 @@ import net.minecraft.world.level.levelgen.feature.treedecorators.TrunkVineDecora
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator.Context;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 @EventBusSubscriber(
-   bus = Bus.MOD
 )
 public class AridFloatingIslandsTrunkDecorator extends TrunkVineDecorator {
    public static MapCodec<AridFloatingIslandsTrunkDecorator> CODEC = MapCodec.unit(AridFloatingIslandsTrunkDecorator::new);
@@ -28,7 +26,7 @@ public class AridFloatingIslandsTrunkDecorator extends TrunkVineDecorator {
       event.register(
          Registries.TREE_DECORATOR_TYPE,
          registerHelper -> registerHelper.register(
-               ResourceLocation.fromNamespaceAndPath("flying_stuff", "arid_floating_islands_tree_trunk_decorator"), DECORATOR_TYPE
+               Identifier.fromNamespaceAndPath("flying_stuff", "arid_floating_islands_tree_trunk_decorator"), DECORATOR_TYPE
             )
       );
    }

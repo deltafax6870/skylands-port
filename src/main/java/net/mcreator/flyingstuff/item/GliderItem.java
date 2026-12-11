@@ -10,15 +10,15 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
 
 public class GliderItem extends Item {
-   public GliderItem() {
-      super(new Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+   public GliderItem(net.minecraft.world.item.Item.Properties properties) {
+      super(properties.stacksTo(1).rarity(Rarity.UNCOMMON));
    }
 
-   public int getUseDuration(ItemStack itemstack) {
+   public int getUseDuration(ItemStack itemstack, net.minecraft.world.entity.LivingEntity user) {
       return 5000;
    }
 
-   public void appendHoverText(ItemStack itemstack, TooltipContext context, List<Component> list, TooltipFlag flag) {
-      super.appendHoverText(itemstack, context, list, flag);
+   public void appendHoverText(ItemStack itemstack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> list, TooltipFlag flag) {
+      super.appendHoverText(itemstack, context, display, list, flag);
    }
 }

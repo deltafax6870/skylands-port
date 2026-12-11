@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "flying_stuff:celestium",
+    "minecraft:iron_ingot",
+    "flying_stuff:celestium",
+    "flying_stuff:celestium",
+    "flying_stuff:brocken_sky_automaton_sword"
+  ],
+  "result": {
+    "count": 1,
+    "id": "flying_stuff:automaton_sword"
+  }
+}

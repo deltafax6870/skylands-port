@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "flying_stuff:glider",
+    "flying_stuff:eye_glider_design"
+  ],
+  "result": {
+    "count": 1,
+    "nbt": "{canvas:20}",
+    "id": "flying_stuff:glider"
+  }
+}

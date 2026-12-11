@@ -9,8 +9,8 @@ public class WarmthOnEffectActiveTickProcedure {
    public static void execute(Entity entity) {
       if (entity != null) {
          entity.setTicksFrozen(0);
-         if (!entity.level().isClientSide() && entity.getServer() != null) {
-            entity.getServer()
+         if (!entity.level().isClientSide() && entity.level().getServer() != null) {
+            entity.level().getServer()
                .getCommands()
                .performPrefixedCommand(
                   new CommandSourceStack(
@@ -18,7 +18,7 @@ public class WarmthOnEffectActiveTickProcedure {
                      entity.position(),
                      entity.getRotationVector(),
                      entity.level() instanceof ServerLevel ? (ServerLevel)entity.level() : null,
-                     4,
+                     net.minecraft.server.permissions.PermissionSet.ALL_PERMISSIONS,
                      entity.getName().getString(),
                      entity.getDisplayName(),
                      entity.level().getServer(),

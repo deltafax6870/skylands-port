@@ -7,9 +7,9 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class LavicButtonBlock extends ButtonBlock {
-   public LavicButtonBlock() {
+   public LavicButtonBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         BlockSetType.OAK, 30, Properties.of().ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(1.1F, 11.0F).dynamicShape()
+         BlockSetType.OAK, 30, properties.ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(1.1F, 11.0F).dynamicShape()
       );
    }
 }

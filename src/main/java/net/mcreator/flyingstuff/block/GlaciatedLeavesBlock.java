@@ -16,33 +16,40 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class GlaciatedLeavesBlock extends LeavesBlock {
-   public GlaciatedLeavesBlock() {
-      super(
-         Properties.of()
+   public GlaciatedLeavesBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(0.0F,
+         properties
             .ignitedByLava()
             .sound(SoundType.AMETHYST)
             .strength(0.3F, 4.0F)
             .lightLevel(s -> 1)
             .noOcclusion()
-            .hasPostProcess((bs, br, bp) -> true)
+            .postProcess((bs, br, bp) -> bp)
             .emissiveRendering((bs, br, bp) -> true)
             .isRedstoneConductor((bs, br, bp) -> false)
       );
    }
 
-   public void appendHoverText(ItemStack itemstack, TooltipContext context, List<Component> list, TooltipFlag flag) {
-      super.appendHoverText(itemstack, context, list, flag);
-   }
 
-   public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+
+   @Override
+   public boolean propagatesSkylightDown(BlockState state) {
       return true;
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 0;
    }
 
    public VoxelShape getVisualShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
       return Shapes.empty();
    }
+   @Override
+   protected void spawnFallingLeavesParticle(net.minecraft.world.level.Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
+      // Original leaves had no falling-leaf particle effect.
+   }
+   public static final com.mojang.serialization.MapCodec<GlaciatedLeavesBlock> CODEC = simpleCodec(GlaciatedLeavesBlock::new);
+   @Override
+   public com.mojang.serialization.MapCodec<GlaciatedLeavesBlock> codec() { return CODEC; }
 }

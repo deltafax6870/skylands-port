@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "a"
+  ],
+  "key": {
+    "a": "flying_stuff:lavic_planks"
+  },
+  "result": {
+    "count": 1,
+    "id": "flying_stuff:lavic_button"
+  }
+}

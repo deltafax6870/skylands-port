@@ -13,7 +13,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -35,7 +35,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
@@ -45,22 +45,22 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class GlaciatedRewardDispenserBlock extends BaseEntityBlock implements EntityBlock {
    public static final MapCodec<GlaciatedRewardDispenserBlock> CODEC = RecordCodecBuilder.mapCodec(
       instance -> instance.group(Properties.CODEC.fieldOf("properties").forGetter(BlockBehaviour::properties))
-            .apply(instance, props -> new GlaciatedRewardDispenserBlock())
+            .apply(instance, props -> new GlaciatedRewardDispenserBlock(props))
    );
    public static final IntegerProperty ANIMATION = IntegerProperty.create("animation", 0, 3);
-   public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+   public static final EnumProperty<net.minecraft.core.Direction> FACING = HorizontalDirectionalBlock.FACING;
 
    public MapCodec<GlaciatedRewardDispenserBlock> codec() {
       return CODEC;
    }
 
-   public GlaciatedRewardDispenserBlock() {
-      super(Properties.of().sound(SoundType.STONE).strength(1.55F, 19.0F).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
+   public GlaciatedRewardDispenserBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.sound(SoundType.STONE).strength(1.55F, 19.0F).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
       this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue(FACING, Direction.NORTH));
    }
 
    public RenderShape getRenderShape(BlockState state) {
-      return RenderShape.ENTITYBLOCK_ANIMATED;
+      return RenderShape.INVISIBLE;
    }
 
    @Nullable
@@ -68,11 +68,13 @@ public class GlaciatedRewardDispenserBlock extends BaseEntityBlock implements En
       return ((BlockEntityType)FlyingStuffModBlockEntities.GLACIATED_REWARD_DISPENSER.get()).create(blockPos, blockState);
    }
 
-   public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+   @Override
+   public boolean propagatesSkylightDown(BlockState state) {
       return true;
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 0;
    }
 
@@ -119,7 +121,7 @@ public class GlaciatedRewardDispenserBlock extends BaseEntityBlock implements En
       return InteractionResult.SUCCESS;
    }
 
-   public ItemInteractionResult useItemOn(
+   public InteractionResult useItemOn(
       ItemStack itemstack, BlockState blockstate, Level world, BlockPos pos, Player entity, InteractionHand hand, BlockHitResult hit
    ) {
       super.useItemOn(itemstack, blockstate, world, pos, entity, hand, hit);
@@ -131,7 +133,7 @@ public class GlaciatedRewardDispenserBlock extends BaseEntityBlock implements En
       double hitZ = hit.getLocation().z;
       Direction direction = hit.getDirection();
       GlaciatedRewardDispenseronblockrightclickedProcedure.execute(world, (double)x, (double)y, (double)z, entity);
-      return ItemInteractionResult.SUCCESS;
+      return InteractionResult.SUCCESS;
    }
 
    public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
@@ -144,16 +146,12 @@ public class GlaciatedRewardDispenserBlock extends BaseEntityBlock implements En
       return blockEntity == null ? false : blockEntity.triggerEvent(eventID, eventParam);
    }
 
-   public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving) {
-      if (state.getBlock() != newState.getBlock()) {
-         if (world.getBlockEntity(pos) instanceof GlaciatedRewardDispenserTileEntity be) {
-            Containers.dropContents(world, pos, be);
-            world.updateNeighbourForOutputSignal(pos, this);
-         }
-
-         super.onRemove(state, world, pos, newState, isMoving);
-      }
+   @Override
+   protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel world, BlockPos pos, boolean isMoving) {
+      super.affectNeighborsAfterRemoval(state, world, pos, isMoving);
+      world.updateNeighbourForOutputSignal(pos, this);
    }
+
 
    public boolean hasAnalogOutputSignal(BlockState state) {
       return true;

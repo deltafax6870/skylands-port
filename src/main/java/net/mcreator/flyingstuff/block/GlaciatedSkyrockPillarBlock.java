@@ -18,12 +18,13 @@ import net.minecraft.world.level.block.state.properties.Property;
 public class GlaciatedSkyrockPillarBlock extends Block {
    public static final EnumProperty<Axis> AXIS = BlockStateProperties.AXIS;
 
-   public GlaciatedSkyrockPillarBlock() {
-      super(Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE).strength(1.1F, 11.0F).requiresCorrectToolForDrops());
+   public GlaciatedSkyrockPillarBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE).strength(1.1F, 11.0F).requiresCorrectToolForDrops());
       this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue(AXIS, Axis.Y));
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 15;
    }
 

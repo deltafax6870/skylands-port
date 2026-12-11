@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aba",
+    "aaa"
+  ],
+  "key": {
+    "a": "flying_stuff:celestine_crystal",
+    "b": "minecraft:netherite_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "flying_stuff:ingot_of_the_sky"
+  }
+}

@@ -2,7 +2,7 @@ package net.mcreator.flyingstuff.procedures;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
@@ -31,7 +31,7 @@ public class ProtoChestGuiThisGUIIsOpenedProcedure {
             _level.playSound(
                null,
                BlockPos.containing(x, y, z),
-               (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("flying_stuff:sky_chest_open")),
+               (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("flying_stuff:sky_chest_open")),
                SoundSource.NEUTRAL,
                0.8F,
                0.85F
@@ -41,7 +41,7 @@ public class ProtoChestGuiThisGUIIsOpenedProcedure {
                x,
                y,
                z,
-               (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("flying_stuff:sky_chest_open")),
+               (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("flying_stuff:sky_chest_open")),
                SoundSource.NEUTRAL,
                0.8F,
                0.85F,

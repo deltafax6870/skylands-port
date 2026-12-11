@@ -1,19 +1,20 @@
 package net.mcreator.flyingstuff.block.model;
 
 import net.mcreator.flyingstuff.block.entity.AbyssalDoorTileEntity;
-import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.model.GeoModel;
+import net.minecraft.resources.Identifier;
+import com.geckolib.renderer.base.GeoRenderState;
+import com.geckolib.model.GeoModel;
 
 public class AbyssalDoorBlockModel extends GeoModel<AbyssalDoorTileEntity> {
-   public ResourceLocation getAnimationResource(AbyssalDoorTileEntity animatable) {
-      return ResourceLocation.fromNamespaceAndPath("flying_stuff", "animations/abyssal_door.animation.json");
+   public Identifier getAnimationResource(AbyssalDoorTileEntity animatable) {
+      return Identifier.fromNamespaceAndPath("flying_stuff", "abyssal_door");
    }
 
-   public ResourceLocation getModelResource(AbyssalDoorTileEntity animatable) {
-      return ResourceLocation.fromNamespaceAndPath("flying_stuff", "geo/abyssal_door.geo.json");
+   public Identifier getModelResource(GeoRenderState state) {
+      return Identifier.fromNamespaceAndPath("flying_stuff", "abyssal_door");
    }
 
-   public ResourceLocation getTextureResource(AbyssalDoorTileEntity animatable) {
-      return ResourceLocation.fromNamespaceAndPath("flying_stuff", "textures/block/abyssal_door.png");
+   public Identifier getTextureResource(GeoRenderState state) {
+      return Identifier.fromNamespaceAndPath("flying_stuff", "textures/block/abyssal_door.png");
    }
 }

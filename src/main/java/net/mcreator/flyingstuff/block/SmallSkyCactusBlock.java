@@ -17,15 +17,15 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public class SmallSkyCactusBlock extends FlowerBlock {
-   public SmallSkyCactusBlock() {
+   public SmallSkyCactusBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         MobEffects.MOVEMENT_SPEED,
+         MobEffects.SPEED,
          100.0F,
-         Properties.of()
+         properties
             .mapColor(MapColor.PLANT)
             .sound(SoundType.GRASS)
             .strength(0.2F, 0.5F)
-            .noCollission()
+            .noCollision()
             .replaceable()
             .offsetType(OffsetType.XZ)
             .pushReaction(PushReaction.DESTROY)

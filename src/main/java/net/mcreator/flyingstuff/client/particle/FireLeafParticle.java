@@ -5,13 +5,10 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-
-@OnlyIn(Dist.CLIENT)
-public class FireLeafParticle extends TextureSheetParticle {
+public class FireLeafParticle extends SingleQuadParticle {
    private final SpriteSet spriteSet;
    private float angularVelocity;
    private float angularAcceleration;
@@ -21,7 +18,7 @@ public class FireLeafParticle extends TextureSheetParticle {
    }
 
    protected FireLeafParticle(ClientLevel world, double x, double y, double z, double vx, double vy, double vz, SpriteSet spriteSet) {
-      super(world, x, y, z);
+      super(world, x, y, z, spriteSet.first());
       this.spriteSet = spriteSet;
       this.setSize(0.2F, 0.2F);
       this.lifetime = Math.max(1, 140 + (this.random.nextInt(240) - 120));
@@ -32,11 +29,11 @@ public class FireLeafParticle extends TextureSheetParticle {
       this.zd = vz * 0.12;
       this.angularVelocity = -0.015F;
       this.angularAcceleration = 0.0F;
-      this.pickSprite(spriteSet);
+      this.setSprite(spriteSet.get(this.random));
    }
 
-   public ParticleRenderType getRenderType() {
-      return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+   public SingleQuadParticle.Layer getLayer() {
+      return SingleQuadParticle.Layer.OPAQUE;
    }
 
    public void tick() {
@@ -53,7 +50,7 @@ public class FireLeafParticle extends TextureSheetParticle {
          this.spriteSet = spriteSet;
       }
 
-      public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+      public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, net.minecraft.util.RandomSource random) {
          return new FireLeafParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, this.spriteSet);
       }
    }

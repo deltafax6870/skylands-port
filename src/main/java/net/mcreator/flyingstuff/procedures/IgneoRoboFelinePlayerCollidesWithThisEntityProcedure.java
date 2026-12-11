@@ -14,7 +14,7 @@ public class IgneoRoboFelinePlayerCollidesWithThisEntityProcedure {
             ((IgneoRoboFelineEntity)entity).setAnimation("attack");
          }
 
-         sourceentity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC)), 3.0F);
+         sourceentity.hurtOrSimulate(new DamageSource(world.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DamageTypes.GENERIC)), 3.0F);
       }
    }
 }

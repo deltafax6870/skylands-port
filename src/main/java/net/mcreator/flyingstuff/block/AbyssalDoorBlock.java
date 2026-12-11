@@ -11,7 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -31,7 +31,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
@@ -40,22 +40,22 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class AbyssalDoorBlock extends BaseEntityBlock implements EntityBlock {
    public static final MapCodec<AbyssalDoorBlock> CODEC = RecordCodecBuilder.mapCodec(
-      instance -> instance.group(Properties.CODEC.fieldOf("properties").forGetter(BlockBehaviour::properties)).apply(instance, props -> new AbyssalDoorBlock())
+      instance -> instance.group(Properties.CODEC.fieldOf("properties").forGetter(BlockBehaviour::properties)).apply(instance, props -> new AbyssalDoorBlock(props))
    );
    public static final IntegerProperty ANIMATION = IntegerProperty.create("animation", 0, 2);
-   public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+   public static final EnumProperty<net.minecraft.core.Direction> FACING = HorizontalDirectionalBlock.FACING;
 
    public MapCodec<AbyssalDoorBlock> codec() {
       return CODEC;
    }
 
-   public AbyssalDoorBlock() {
-      super(Properties.of().sound(SoundType.METAL).strength(-1.0F, 3600000.0F).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
+   public AbyssalDoorBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.sound(SoundType.METAL).strength(-1.0F, 3600000.0F).noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
       this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue(FACING, Direction.NORTH));
    }
 
    public RenderShape getRenderShape(BlockState state) {
-      return RenderShape.ENTITYBLOCK_ANIMATED;
+      return RenderShape.INVISIBLE;
    }
 
    @Nullable
@@ -63,11 +63,13 @@ public class AbyssalDoorBlock extends BaseEntityBlock implements EntityBlock {
       return ((BlockEntityType)FlyingStuffModBlockEntities.ABYSSAL_DOOR.get()).create(blockPos, blockState);
    }
 
-   public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+   @Override
+   public boolean propagatesSkylightDown(BlockState state) {
       return true;
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 0;
    }
 
@@ -114,7 +116,7 @@ public class AbyssalDoorBlock extends BaseEntityBlock implements EntityBlock {
       return InteractionResult.SUCCESS;
    }
 
-   public ItemInteractionResult useItemOn(
+   public InteractionResult useItemOn(
       ItemStack itemstack, BlockState blockstate, Level world, BlockPos pos, Player entity, InteractionHand hand, BlockHitResult hit
    ) {
       super.useItemOn(itemstack, blockstate, world, pos, entity, hand, hit);
@@ -126,6 +128,6 @@ public class AbyssalDoorBlock extends BaseEntityBlock implements EntityBlock {
       double hitZ = hit.getLocation().z;
       Direction direction = hit.getDirection();
       AbyssalDoorOnBlockRightClickedProcedure.execute(world, (double)x, (double)y, (double)z, entity);
-      return ItemInteractionResult.SUCCESS;
+      return InteractionResult.SUCCESS;
    }
 }

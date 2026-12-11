@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 public class IgneusLaserBladeRangedItemUsedProcedure {
    public static void execute(Entity entity, ItemStack itemstack) {
       if (entity != null && entity instanceof Player _player) {
-         _player.getCooldowns().addCooldown(itemstack.getItem(), 20);
+         _player.getCooldowns().addCooldown(itemstack, 20);
       }
    }
 }

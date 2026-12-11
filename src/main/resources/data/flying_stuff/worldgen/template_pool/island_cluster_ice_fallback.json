@@ -1,5 +1,5 @@
 {
-  "name":"flying_stuff:island_cluster_ice_fallback",
+  "name": "flying_stuff:island_cluster_ice_fallback",
   "fallback": "minecraft:empty",
   "elements": [
     {
@@ -12,5 +12,4 @@
       }
     }
   ]
-   
 }

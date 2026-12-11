@@ -11,16 +11,17 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
-public class Modelhovering_automaton<T extends Entity> extends EntityModel<T> {
+public class Modelhovering_automaton<T extends LivingEntityRenderState> extends EntityModel<T> {
    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
-      ResourceLocation.fromNamespaceAndPath("flying_stuff", "modelhovering_automaton"), "main"
+      Identifier.fromNamespaceAndPath("flying_stuff", "modelhovering_automaton"), "main"
    );
    public final ModelPart bb_main;
 
    public Modelhovering_automaton(ModelPart root) {
+      super(root);
       this.bb_main = root.getChild("bb_main");
    }
 
@@ -56,10 +57,15 @@ public class Modelhovering_automaton<T extends Entity> extends EntityModel<T> {
       return LayerDefinition.create(meshdefinition, 128, 128);
    }
 
-   public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+   @Override
+   public void setupAnim(T state) {
+      super.setupAnim(state);
+      float limbSwing = state.walkAnimationPos;
+      float limbSwingAmount = state.walkAnimationSpeed;
+      float ageInTicks = state.ageInTicks;
+      float netHeadYaw = state.yRot;
+      float headPitch = state.xRot;
    }
 
-   public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-      this.bb_main.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
-   }
+
 }

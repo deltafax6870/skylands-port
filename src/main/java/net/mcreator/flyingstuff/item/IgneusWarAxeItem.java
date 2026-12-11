@@ -11,43 +11,18 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
-public class IgneusWarAxeItem extends SwordItem {
-   public IgneusWarAxeItem() {
+public class IgneusWarAxeItem extends Item {
+   public IgneusWarAxeItem(net.minecraft.world.item.Item.Properties properties) {
       super(
-         new Tier() {
-            public int getUses() {
-               return 250;
-            }
 
-            public float getSpeed() {
-               return 4.0F;
-            }
-
-            public float getAttackDamageBonus() {
-               return 2.5F;
-            }
-
-            public TagKey<Block> getIncorrectBlocksForDrops() {
-               return BlockTags.INCORRECT_FOR_STONE_TOOL;
-            }
-
-            public int getEnchantmentValue() {
-               return 8;
-            }
-
-            public Ingredient getRepairIngredient() {
-               return Ingredient.of(new ItemStack[]{new ItemStack((ItemLike)FlyingStuffModItems.PALE_CELESTIUM.get())});
-            }
-         },
-         new Properties()
+         properties.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_STONE_TOOL, 250, 4.0F, 2.5F, 8, net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("flying_stuff", "repairs/igneus_war_axe"))), 0.0F, 0.0F)
             .attributes(
                ItemAttributeModifiers.builder()
                   .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 5.5, Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
@@ -57,9 +32,8 @@ public class IgneusWarAxeItem extends SwordItem {
       );
    }
 
-   public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
-      boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
+   public void hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
+      super.hurtEnemy(itemstack, entity, sourceentity);
       IgneusWarAxeLivingEntityIsHitWithToolProcedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ(), entity);
-      return retval;
    }
 }

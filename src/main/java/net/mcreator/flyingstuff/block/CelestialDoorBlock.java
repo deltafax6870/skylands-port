@@ -10,10 +10,10 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class CelestialDoorBlock extends DoorBlock {
-   public CelestialDoorBlock() {
+   public CelestialDoorBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
          BlockSetType.OAK,
-         Properties.of()
+         properties
             .ignitedByLava()
             .instrument(NoteBlockInstrument.BASS)
             .sound(SoundType.WOOD)
@@ -24,7 +24,8 @@ public class CelestialDoorBlock extends DoorBlock {
       );
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 0;
    }
 }

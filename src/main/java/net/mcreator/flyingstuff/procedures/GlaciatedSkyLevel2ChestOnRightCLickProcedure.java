@@ -6,7 +6,7 @@ import net.mcreator.flyingstuff.init.FlyingStuffModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -29,11 +29,11 @@ public class GlaciatedSkyLevel2ChestOnRightCLickProcedure {
          BlockState _bs = ((Block)FlyingStuffModBlocks.OPEN_GLACIATED_SKY_LEVEL_2_CHEST.get()).defaultBlockState();
          BlockState _bso = world.getBlockState(_bp);
 
-         for (Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
-            Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+         for (var entry : _bso.getValues().toList()) {
+            Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.property().getName());
             if (_property != null && _bs.getValue(_property) != null) {
                try {
-                  _bs = (BlockState)_bs.setValue(_property, (Comparable) entry.getValue());
+                  _bs = (BlockState)_bs.setValue(_property, (Comparable) entry.value());
                } catch (Exception var18) {
                }
             }
@@ -51,7 +51,7 @@ public class GlaciatedSkyLevel2ChestOnRightCLickProcedure {
             BlockEntity var22 = world.getBlockEntity(_bp);
             if (var22 != null) {
                try {
-                  var22.loadWithComponents(_bnbt, var22.getLevel().registryAccess());
+                  var22.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, var22.getLevel().registryAccess(), _bnbt));
                } catch (Exception var17) {
                }
             }
@@ -62,7 +62,7 @@ public class GlaciatedSkyLevel2ChestOnRightCLickProcedure {
                _level.playSound(
                   null,
                   BlockPos.containing(x, y, z),
-                  (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("flying_stuff:chest_unlock")),
+                  (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("flying_stuff:chest_unlock")),
                   SoundSource.NEUTRAL,
                   0.8F,
                   1.0F
@@ -72,7 +72,7 @@ public class GlaciatedSkyLevel2ChestOnRightCLickProcedure {
                   x,
                   y,
                   z,
-                  (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("flying_stuff:chest_unlock")),
+                  (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("flying_stuff:chest_unlock")),
                   SoundSource.NEUTRAL,
                   0.8F,
                   1.0F,

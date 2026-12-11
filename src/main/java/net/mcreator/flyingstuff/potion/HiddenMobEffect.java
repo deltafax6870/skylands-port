@@ -12,13 +12,13 @@ public class HiddenMobEffect extends MobEffect {
       super(MobEffectCategory.BENEFICIAL, -1);
    }
 
-   public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+   public boolean applyEffectTick(net.minecraft.server.level.ServerLevel level, LivingEntity entity, int amplifier) {
       HiddenOnEffectActiveTickProcedure.execute(entity);
       return true;
    }
 
-   public void onMobRemoved(LivingEntity entity, int amplifier, RemovalReason reason) {
-      super.onMobRemoved(entity, amplifier, reason);
+   public void onMobRemoved(net.minecraft.server.level.ServerLevel level, LivingEntity entity, int amplifier, RemovalReason reason) {
+      super.onMobRemoved(level, entity, amplifier, reason);
       HiddenEffectExpiresProcedure.execute(entity);
    }
 

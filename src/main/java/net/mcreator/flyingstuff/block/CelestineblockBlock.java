@@ -8,11 +8,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 
 public class CelestineblockBlock extends Block {
-   public CelestineblockBlock() {
-      super(Properties.of().sound(SoundType.AMETHYST).strength(1.4F, 15.0F).lightLevel(s -> 1).requiresCorrectToolForDrops());
+   public CelestineblockBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.sound(SoundType.AMETHYST).strength(1.4F, 15.0F).lightLevel(s -> 1).requiresCorrectToolForDrops());
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 15;
    }
 }

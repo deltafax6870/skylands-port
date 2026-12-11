@@ -23,7 +23,7 @@ public class SkyPharaohOnEntityTickUpdateProcedure {
             _level.getServer()
                .getCommands()
                .performPrefixedCommand(
-                  new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, 4, "", Component.literal(""), _level.getServer(), null)
+                  new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, net.minecraft.server.permissions.PermissionSet.ALL_PERMISSIONS, "", Component.literal(""), _level.getServer(), null)
                      .withSuppressedOutput(),
                   "summon minecraft:husk"
                );

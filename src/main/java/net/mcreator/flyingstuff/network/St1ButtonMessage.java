@@ -9,13 +9,13 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record St1ButtonMessage(int buttonID, int x, int y, int z) implements CustomPacketPayload {
-   public static final Type<St1ButtonMessage> TYPE = new Type(ResourceLocation.fromNamespaceAndPath("flying_stuff", "st1_button"));
+   public static final Type<St1ButtonMessage> TYPE = new Type(Identifier.fromNamespaceAndPath("flying_stuff", "st1_button"));
    public static final StreamCodec<RegistryFriendlyByteBuf, St1ButtonMessage> STREAM_CODEC = StreamCodec.composite(
       ByteBufCodecs.INT,
       St1ButtonMessage::buttonID,

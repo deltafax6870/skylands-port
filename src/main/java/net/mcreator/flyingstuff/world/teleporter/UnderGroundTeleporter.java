@@ -4,8 +4,8 @@ import com.google.common.collect.ImmutableSet;
 import java.util.Comparator;
 import java.util.Optional;
 import net.mcreator.flyingstuff.init.FlyingStuffModBlocks;
-import net.minecraft.BlockUtil;
-import net.minecraft.BlockUtil.FoundRectangle;
+import net.minecraft.util.BlockUtil;
+import net.minecraft.util.BlockUtil.FoundRectangle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -16,7 +16,7 @@ import net.minecraft.core.Direction.AxisDirection;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
@@ -35,18 +35,16 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
-import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 @EventBusSubscriber(
-   bus = Bus.MOD
 )
 public class UnderGroundTeleporter {
-   public static final TicketType<BlockPos> CUSTOM_PORTAL = TicketType.create("under_ground_portal", Vec3i::compareTo, 300);
+   public static final TicketType CUSTOM_PORTAL = TicketType.PORTAL;
    public static Holder<PoiType> poi = null;
    private final ServerLevel level;
    private final BlockPos entityEnterPos;
@@ -59,9 +57,9 @@ public class UnderGroundTeleporter {
             PoiType poiType = new PoiType(
                ImmutableSet.copyOf(((Block)FlyingStuffModBlocks.UNDER_GROUND_PORTAL.get()).getStateDefinition().getPossibleStates()), 0, 1
             );
-            registerHelper.register(ResourceLocation.fromNamespaceAndPath("flying_stuff", "under_ground_portal"), poiType);
+            registerHelper.register(Identifier.fromNamespaceAndPath("flying_stuff", "under_ground_portal"), poiType);
             poi = (Holder<PoiType>)BuiltInRegistries.POINT_OF_INTEREST_TYPE
-               .getHolder(ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, ResourceLocation.fromNamespaceAndPath("flying_stuff", "under_ground_portal")))
+               .get(ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, Identifier.fromNamespaceAndPath("flying_stuff", "under_ground_portal")))
                .orElseThrow();
          }
       );
@@ -86,7 +84,7 @@ public class UnderGroundTeleporter {
       return optional.map(
          p_192975_ -> {
             BlockPos blockpos = p_192975_.getPos();
-            this.level.getChunkSource().addRegionTicket(CUSTOM_PORTAL, new ChunkPos(blockpos), 3, blockpos);
+            this.level.getChunkSource().addTicketWithRadius(CUSTOM_PORTAL, ChunkPos.containing(blockpos), 3);
             BlockState blockstate = this.level.getBlockState(blockpos);
             return BlockUtil.getLargestRectangleAround(
                blockpos,
@@ -107,7 +105,7 @@ public class UnderGroundTeleporter {
       double d1 = -1.0;
       BlockPos blockpos1 = null;
       WorldBorder worldborder = this.level.getWorldBorder();
-      int i = Math.min(this.level.getMaxBuildHeight(), this.level.getMinBuildHeight() + this.level.getLogicalHeight()) - 1;
+      int i = Math.min((this.level.getMaxY() + 1), this.level.getMinY() + this.level.getLogicalHeight()) - 1;
       MutableBlockPos blockpos$mutableblockpos = p_77667_.mutable();
 
       for (MutableBlockPos blockpos$mutableblockpos1 : BlockPos.spiralAround(p_77667_, 16, Direction.EAST, Direction.SOUTH)) {
@@ -116,12 +114,12 @@ public class UnderGroundTeleporter {
          if (worldborder.isWithinBounds(blockpos$mutableblockpos1) && worldborder.isWithinBounds(blockpos$mutableblockpos1.move(direction, 1))) {
             blockpos$mutableblockpos1.move(direction.getOpposite(), 1);
 
-            for (int l = j; l >= this.level.getMinBuildHeight(); l--) {
+            for (int l = j; l >= this.level.getMinY(); l--) {
                blockpos$mutableblockpos1.setY(l);
                if (this.canPortalReplaceBlock(blockpos$mutableblockpos1)) {
                   int i1 = l;
 
-                  while (l > this.level.getMinBuildHeight() && this.canPortalReplaceBlock(blockpos$mutableblockpos1.move(Direction.DOWN))) {
+                  while (l > this.level.getMinY() && this.canPortalReplaceBlock(blockpos$mutableblockpos1.move(Direction.DOWN))) {
                      l--;
                   }
 
@@ -156,7 +154,7 @@ public class UnderGroundTeleporter {
       }
 
       if (d0 == -1.0) {
-         int k1 = Math.max(this.level.getMinBuildHeight() - -1, 70);
+         int k1 = Math.max(this.level.getMinY() - -1, 70);
          int i2 = i - 9;
          if (i2 < k1) {
             return Optional.empty();
@@ -257,10 +255,10 @@ public class UnderGroundTeleporter {
          .orElse(new UnderGroundTeleporter.PortalInfo(entity.position(), Vec3.ZERO, entity.getYRot(), entity.getXRot()));
    }
 
-   public DimensionTransition getTransition(Entity entity) {
+   public TeleportTransition getTransition(Entity entity) {
       UnderGroundTeleporter.PortalInfo portalinfo = this.getPortalInfo(entity, this.level);
-      return new DimensionTransition(
-         this.level, portalinfo.pos(), portalinfo.speed(), portalinfo.yRot(), portalinfo.xRot(), DimensionTransition.PLAY_PORTAL_SOUND
+      return new TeleportTransition(
+         this.level, portalinfo.pos(), portalinfo.speed(), portalinfo.yRot(), portalinfo.xRot(), TeleportTransition.PLAY_PORTAL_SOUND
       );
    }
 

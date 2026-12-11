@@ -1,15 +1,17 @@
 package net.mcreator.flyingstuff.init;
 
 import net.mcreator.flyingstuff.fluid.MoltenMetalFluid;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.resources.Identifier;
+import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -22,14 +24,15 @@ public class FlyingStuffModFluids {
    );
 
    @EventBusSubscriber(
-      bus = Bus.MOD,
       value = {Dist.CLIENT}
    )
    public static class ClientSideHandler {
       @SubscribeEvent
-      public static void clientSetup(FMLClientSetupEvent event) {
-         ItemBlockRenderTypes.setRenderLayer((Fluid)FlyingStuffModFluids.MOLTEN_METAL.get(), RenderType.translucent());
-         ItemBlockRenderTypes.setRenderLayer((Fluid)FlyingStuffModFluids.FLOWING_MOLTEN_METAL.get(), RenderType.translucent());
+      public static void registerModels(RegisterFluidModelsEvent event) {
+         var model = new FluidModel.Unbaked(
+               new Material(Identifier.fromNamespaceAndPath("flying_stuff", "block/molten_metal_still")),
+               new Material(Identifier.fromNamespaceAndPath("flying_stuff", "block/molten_metal_flow")), null, null);
+         event.register(model, MOLTEN_METAL, FLOWING_MOLTEN_METAL);
       }
    }
 }

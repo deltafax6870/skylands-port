@@ -1,5 +1,5 @@
 {
-  "name": "flying_stuff:gsiswamp" ,
+  "name": "flying_stuff:gsiswamp",
   "fallback": "minecraft:empty",
   "elements": [
     {
@@ -93,5 +93,4 @@
       }
     }
   ]
-   
 }

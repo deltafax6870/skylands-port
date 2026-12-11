@@ -39,11 +39,11 @@ public class FieryLogOnBlockRightClickedProcedure {
             BlockState _bs = ((Block)FlyingStuffModBlocks.STRIPPED_FIERYLOG.get()).defaultBlockState();
             BlockState _bso = world.getBlockState(_bp);
 
-            for (Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
-               Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+            for (var entry : _bso.getValues().toList()) {
+               Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.property().getName());
                if (_property != null && _bs.getValue(_property) != null) {
                   try {
-                     _bs = (BlockState)_bs.setValue(_property, (Comparable) entry.getValue());
+                     _bs = (BlockState)_bs.setValue(_property, (Comparable) entry.value());
                   } catch (Exception var19) {
                   }
                }
@@ -62,11 +62,11 @@ public class FieryLogOnBlockRightClickedProcedure {
             BlockState _bs = ((Block)FlyingStuffModBlocks.STRIPPED_GLACIATEDLOG.get()).defaultBlockState();
             BlockState _bso = world.getBlockState(_bp);
 
-            for (Entry<Property<?>, Comparable<?>> entryx : _bso.getValues().entrySet()) {
-               Property _property = _bs.getBlock().getStateDefinition().getProperty(entryx.getKey().getName());
+            for (var entryx : _bso.getValues().toList()) {
+               Property _property = _bs.getBlock().getStateDefinition().getProperty(entryx.property().getName());
                if (_property != null && _bs.getValue(_property) != null) {
                   try {
-                     _bs = (BlockState)_bs.setValue(_property, (Comparable) entryx.getValue());
+                     _bs = (BlockState)_bs.setValue(_property, (Comparable) entryx.value());
                   } catch (Exception var18) {
                   }
                }
@@ -85,11 +85,11 @@ public class FieryLogOnBlockRightClickedProcedure {
             BlockState _bs = ((Block)FlyingStuffModBlocks.STRIPPED_LAVIC_STEM.get()).defaultBlockState();
             BlockState _bso = world.getBlockState(_bp);
 
-            for (Entry<Property<?>, Comparable<?>> entryxx : _bso.getValues().entrySet()) {
-               Property _property = _bs.getBlock().getStateDefinition().getProperty(entryxx.getKey().getName());
+            for (var entryxx : _bso.getValues().toList()) {
+               Property _property = _bs.getBlock().getStateDefinition().getProperty(entryxx.property().getName());
                if (_property != null && _bs.getValue(_property) != null) {
                   try {
-                     _bs = (BlockState)_bs.setValue(_property, (Comparable) entryxx.getValue());
+                     _bs = (BlockState)_bs.setValue(_property, (Comparable) entryxx.value());
                   } catch (Exception var17) {
                   }
                }

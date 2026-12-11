@@ -1,5 +1,5 @@
 {
-  "name":"flying_stuff:lavic_arcipelago",
+  "name": "flying_stuff:lavic_arcipelago",
   "fallback": "minecraft:empty",
   "elements": [
     {
@@ -57,5 +57,4 @@
       }
     }
   ]
-   
 }

@@ -8,7 +8,7 @@ import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
 import net.mcreator.flyingstuff.config.serializer.GsonSerializer;
 import net.mcreator.flyingstuff.network.FlyingStuffModVariables;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class FlyingStuffModConfig {
    public static final GsonSerializer serializer = new GsonSerializer("SkyLands-ClientConfig");
@@ -18,7 +18,7 @@ public class FlyingStuffModConfig {
       ConfigBuilder builder = ConfigBuilder.create().setTitle(Component.literal("FlyingStuffMod Config"));
       ConfigEntryBuilder entryBuilder = builder.entryBuilder();
       builder.setTitle(Component.literal("Sky Lands Configuration"));
-      builder.setDefaultBackgroundTexture(ResourceLocation.fromNamespaceAndPath("flying_stuff", "textures/block/skyrock.png"));
+      builder.setDefaultBackgroundTexture(Identifier.fromNamespaceAndPath("flying_stuff", "textures/block/skyrock.png"));
       builder.setShouldTabsSmoothScroll(true);
       builder.setShouldTabsSmoothScroll(true);
       ConfigCategory Clouds = builder.getOrCreateCategory(Component.literal("Clouds"));

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a",
+    "a",
+    "a"
+  ],
+  "key": {
+    "a": "flying_stuff:polished_lavic_skyrock"
+  },
+  "result": {
+    "count": 3,
+    "id": "flying_stuff:lavic_skyrock_pipe"
+  }
+}

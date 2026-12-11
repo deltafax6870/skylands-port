@@ -13,18 +13,23 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class SulfurSandBlock extends FallingBlock {
    public static final MapCodec<SulfurSandBlock> CODEC = RecordCodecBuilder.mapCodec(
-      instance -> instance.group(Properties.CODEC.fieldOf("properties").forGetter(BlockBehaviour::properties)).apply(instance, props -> new SulfurSandBlock())
+      instance -> instance.group(Properties.CODEC.fieldOf("properties").forGetter(BlockBehaviour::properties)).apply(instance, props -> new SulfurSandBlock(props))
    );
 
    public MapCodec<SulfurSandBlock> codec() {
       return CODEC;
    }
 
-   public SulfurSandBlock() {
-      super(Properties.of().instrument(NoteBlockInstrument.SNARE).sound(SoundType.SAND).strength(1.0F, 8.5F).requiresCorrectToolForDrops());
+   public SulfurSandBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.instrument(NoteBlockInstrument.SNARE).sound(SoundType.SAND).strength(1.0F, 8.5F).requiresCorrectToolForDrops());
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 15;
+   }
+   @Override
+   public int getDustColor(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos) {
+      return state.getMapColor(level, pos).col;
    }
 }

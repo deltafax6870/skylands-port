@@ -265,382 +265,383 @@ import net.mcreator.flyingstuff.block.WalkableAbyssalDoorBlock;
 import net.mcreator.flyingstuff.block.WarmthRadishPlantBlock;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class FlyingStuffModBlocks {
-   public static final DeferredRegister<Block> REGISTRY = DeferredRegister.create(BuiltInRegistries.BLOCK, "flying_stuff");
-   public static final DeferredHolder<Block, Block> FIERY_GRASS_BLOCK = REGISTRY.register("fiery_grass_block", () -> new FieryGrassBlockBlock());
-   public static final DeferredHolder<Block, Block> FIERY_GRASS = REGISTRY.register("fiery_grass", () -> new FieryGrassBlock());
-   public static final DeferredHolder<Block, Block> FIERY_SHORT_GRASS = REGISTRY.register("fiery_short_grass", () -> new FieryShortGrassBlock());
-   public static final DeferredHolder<Block, Block> FIERY_LEAVES = REGISTRY.register("fiery_leaves", () -> new FieryLeavesBlock());
-   public static final DeferredHolder<Block, Block> FIERY_LOG = REGISTRY.register("fiery_log", () -> new FieryLogBlock());
-   public static final DeferredHolder<Block, Block> CLOUD_BLOCK = REGISTRY.register("cloud_block", () -> new CloudBlockBlock());
-   public static final DeferredHolder<Block, Block> SKYROCK = REGISTRY.register("skyrock", () -> new SkyrockBlock());
-   public static final DeferredHolder<Block, Block> COBBLED_SKYROCK = REGISTRY.register("cobbled_skyrock", () -> new CobbledSkyrockBlock());
-   public static final DeferredHolder<Block, Block> TILED_SKYROCK = REGISTRY.register("tiled_skyrock", () -> new TiledSkyrockBlock());
-   public static final DeferredHolder<Block, Block> POLISHED_SKYROCK = REGISTRY.register("polished_skyrock", () -> new PolishedSkyrockBlock());
-   public static final DeferredHolder<Block, Block> MOSSY_TILED_SKYROCK = REGISTRY.register("mossy_tiled_skyrock", () -> new MossyTiledSkyrockBlock());
-   public static final DeferredHolder<Block, Block> MOSSY_SKYROCK = REGISTRY.register("mossy_skyrock", () -> new MossySkyrockBlock());
-   public static final DeferredHolder<Block, Block> SKYROCK_STAIRS = REGISTRY.register("skyrock_stairs", () -> new SkyrockStairsBlock());
-   public static final DeferredHolder<Block, Block> SKYROCK_SLAB = REGISTRY.register("skyrock_slab", () -> new SkyrockSlabBlock());
-   public static final DeferredHolder<Block, Block> SKYROCK_WALL = REGISTRY.register("skyrock_wall", () -> new SkyrockWallBlock());
-   public static final DeferredHolder<Block, Block> COBBLED_SKYROCK_STAIRS = REGISTRY.register("cobbled_skyrock_stairs", () -> new CobbledSkyrockStairsBlock());
-   public static final DeferredHolder<Block, Block> COBBLED_SKYROCK_SLAB = REGISTRY.register("cobbled_skyrock_slab", () -> new CobbledSkyrockSlabBlock());
-   public static final DeferredHolder<Block, Block> COBBLED_SKYROCK_WALL = REGISTRY.register("cobbled_skyrock_wall", () -> new CobbledSkyrockWallBlock());
-   public static final DeferredHolder<Block, Block> TILED_SKYROCK_STAIRS = REGISTRY.register("tiled_skyrock_stairs", () -> new TiledSkyrockStairsBlock());
-   public static final DeferredHolder<Block, Block> TILED_SKYROCK_SLAB = REGISTRY.register("tiled_skyrock_slab", () -> new TiledSkyrockSlabBlock());
-   public static final DeferredHolder<Block, Block> POLISHED_SKYROCK_STAIRS = REGISTRY.register(
-      "polished_skyrock_stairs", () -> new PolishedSkyrockStairsBlock()
-   );
-   public static final DeferredHolder<Block, Block> POLISHED_SKYROCK_SLAB = REGISTRY.register("polished_skyrock_slab", () -> new PolishedSkyrockSlabBlock());
-   public static final DeferredHolder<Block, Block> SKY_LAUNCHER = REGISTRY.register("sky_launcher", () -> new SkyLauncherBlock());
-   public static final DeferredHolder<Block, Block> ACTIVE_SKY_LAUNCHER = REGISTRY.register("active_sky_launcher", () -> new ActiveSkyLauncherBlock());
-   public static final DeferredHolder<Block, Block> F_IERY_PLANKS = REGISTRY.register("f_iery_planks", () -> new FIeryPlanksBlock());
-   public static final DeferredHolder<Block, Block> FIERY_PLANKS_STAIRS = REGISTRY.register("fiery_planks_stairs", () -> new FieryPlanksStairsBlock());
-   public static final DeferredHolder<Block, Block> FIERY_PLANKS_SLAB = REGISTRY.register("fiery_planks_slab", () -> new FieryPlanksSlabBlock());
-   public static final DeferredHolder<Block, Block> FIERY_PLANKS_FENCE = REGISTRY.register("fiery_planks_fence", () -> new FieryPlanksFenceBlock());
-   public static final DeferredHolder<Block, Block> GEN_LAUNCH_0 = REGISTRY.register("gen_launch_0", () -> new GenLaunch0Block());
-   public static final DeferredHolder<Block, Block> FIERY_PLANKS_DOOR = REGISTRY.register("fiery_planks_door", () -> new FieryPlanksDoorBlock());
-   public static final DeferredHolder<Block, Block> FIERY_PLANKS_TRAPDOOR = REGISTRY.register("fiery_planks_trapdoor", () -> new FieryPlanksTrapdoorBlock());
-   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCK = REGISTRY.register("glaciated_skyrock", () -> new GlaciatedSkyrockBlock());
-   public static final DeferredHolder<Block, Block> COBBLED_GLACIATED_SKYROCK = REGISTRY.register(
-      "cobbled_glaciated_skyrock", () -> new CobbledGlaciatedSkyrockBlock()
-   );
-   public static final DeferredHolder<Block, Block> GLACIATED_GRASS_BLOCK = REGISTRY.register("glaciated_grass_block", () -> new GlaciatedGrassBlock());
-   public static final DeferredHolder<Block, Block> SHORT_GLACIATED_GRASS = REGISTRY.register("short_glaciated_grass", () -> new ShortGlaciatedGrassBlock());
-   public static final DeferredHolder<Block, Block> TALL_GLACIATED_GRASS = REGISTRY.register("tall_glaciated_grass", () -> new TallGlaciatedGrassBlock());
-   public static final DeferredHolder<Block, Block> POLISHED_GLACITATED_SKYROCK = REGISTRY.register(
-      "polished_glacitated_skyrock", () -> new PolishedGlacitatedSkyrockBlock()
-   );
-   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCK_BRICKS = REGISTRY.register(
-      "glaciated_skyrock_bricks", () -> new GlaciatedSkyrockBricksBlock()
-   );
-   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCK_STAIRS = REGISTRY.register(
-      "glaciated_skyrock_stairs", () -> new GlaciatedSkyrockStairsBlock()
-   );
-   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCKSLAB = REGISTRY.register("glaciated_skyrockslab", () -> new GlaciatedSkyrockslabBlock());
-   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCK_WALL = REGISTRY.register("glaciated_skyrock_wall", () -> new GlaciatedSkyrockWallBlock());
-   public static final DeferredHolder<Block, Block> COBBLED_GLACIATED_SKYROCK_STAIRS = REGISTRY.register(
-      "cobbled_glaciated_skyrock_stairs", () -> new CobbledGlaciatedSkyrockStairBlock()
-   );
-   public static final DeferredHolder<Block, Block> COBBLED_GLACIATED_SKYROCK_SLAB = REGISTRY.register(
-      "cobbled_glaciated_skyrock_slab", () -> new CobbledGlaciatedSkyrockSlabBlock()
-   );
-   public static final DeferredHolder<Block, Block> COBBLED_GLACIATED_SKYROCKWALL = REGISTRY.register(
-      "cobbled_glaciated_skyrockwall", () -> new CobbledGlaciatedSkyrockwallBlock()
-   );
-   public static final DeferredHolder<Block, Block> POLISHED_GLACIATED_SKYROCK_STAIRS = REGISTRY.register(
-      "polished_glaciated_skyrock_stairs", () -> new PolishedGlaciatedSkyrockStairsBlock()
-   );
-   public static final DeferredHolder<Block, Block> POLISHED_GLACIATED_SKYROCK_SLAB = REGISTRY.register(
-      "polished_glaciated_skyrock_slab", () -> new PolishedGlaciatedSkyrockSlabBlock()
-   );
-   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCK_BRICKS_STAIRS = REGISTRY.register(
-      "glaciated_skyrock_bricks_stairs", () -> new GlaciatedSkyrockBricksStairsBlock()
-   );
-   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCK_BRICKS_SLAB = REGISTRY.register(
-      "glaciated_skyrock_bricks_slab", () -> new GlaciatedSkyrockBricksSlabBlock()
-   );
-   public static final DeferredHolder<Block, Block> MOSSY_GLACIATED_SKYROCK = REGISTRY.register(
-      "mossy_glaciated_skyrock", () -> new MossyGlaciatedSkyrockBlock()
-   );
-   public static final DeferredHolder<Block, Block> MOSSY_GLACIATED_SKYROCK_BRICKS = REGISTRY.register(
-      "mossy_glaciated_skyrock_bricks", () -> new MossyGlaciatedSkyrockBricksBlock()
-   );
-   public static final DeferredHolder<Block, Block> GLACIATED_LOG = REGISTRY.register("glaciated_log", () -> new GlaciatedLogBlock());
-   public static final DeferredHolder<Block, Block> GLACIATED_PLANKS = REGISTRY.register("glaciated_planks", () -> new GlaciatedPlanksBlock());
-   public static final DeferredHolder<Block, Block> GLACIATED_PLANKS_STAIRS = REGISTRY.register(
-      "glaciated_planks_stairs", () -> new GlaciatedPlanksStairsBlock()
-   );
-   public static final DeferredHolder<Block, Block> GLACIATED_PLANKS_SLAB = REGISTRY.register("glaciated_planks_slab", () -> new GlaciatedPlanksSlabBlock());
-   public static final DeferredHolder<Block, Block> GLACIATED_PLANKS_FENCE = REGISTRY.register("glaciated_planks_fence", () -> new GlaciatedPlanksFenceBlock());
-   public static final DeferredHolder<Block, Block> GLACIATED_LEAVES = REGISTRY.register("glaciated_leaves", () -> new GlaciatedLeavesBlock());
-   public static final DeferredHolder<Block, Block> GLACIATED_PLANKS_DOOR = REGISTRY.register("glaciated_planks_door", () -> new GlaciatedPlanksDoorBlock());
-   public static final DeferredHolder<Block, Block> GLACIATED_PLANKS_TRAPDOOR = REGISTRY.register(
-      "glaciated_planks_trapdoor", () -> new GlaciatedPlanksTrapdoorBlock()
-   );
-   public static final DeferredHolder<Block, Block> CHISELED_SKYROCK = REGISTRY.register("chiseled_skyrock", () -> new ChiseledSkyrockBlock());
-   public static final DeferredHolder<Block, Block> SKYROCKCOLUMN = REGISTRY.register("skyrockcolumn", () -> new SkyrockcolumnBlock());
-   public static final DeferredHolder<Block, Block> SKYROCK_COLUMN_BASE = REGISTRY.register("skyrock_column_base", () -> new SkyrockColumnBaseBlock());
-   public static final DeferredHolder<Block, Block> CELESTIUMORE = REGISTRY.register("celestiumore", () -> new CelestiumoreBlock());
-   public static final DeferredHolder<Block, Block> CELESTIUM_BLOCK = REGISTRY.register("celestium_block", () -> new CelestiumBlockBlock());
-   public static final DeferredHolder<Block, Block> CELESTIUM_SPIKE = REGISTRY.register("celestium_spike", () -> new CelestiumSpikeBlock());
-   public static final DeferredHolder<Block, Block> CELESTIUM_ANTENNA = REGISTRY.register("celestium_antenna", () -> new CelestiumAntennaBlock());
-   public static final DeferredHolder<Block, Block> FIREY_TREE_SAPLING = REGISTRY.register("firey_tree_sapling", () -> new FireyTreeSaplingBlock());
-   public static final DeferredHolder<Block, Block> BLOW_FLOWER = REGISTRY.register("blow_flower", () -> new BlowFlowerBlock());
-   public static final DeferredHolder<Block, Block> GOLDEN_SKY_LEVEL_1_CHEST = REGISTRY.register(
-      "golden_sky_level_1_chest", () -> new GoldenSkyLevel1ChestBlock()
-   );
-   public static final DeferredHolder<Block, Block> OPEN_GOLDEN_SKY_LEVEL_1_CHEST = REGISTRY.register(
-      "open_golden_sky_level_1_chest", () -> new OpenGoldenSkyLevel1ChestBlock()
-   );
-   public static final DeferredHolder<Block, Block> STRIPPED_FIERYLOG = REGISTRY.register("stripped_fierylog", () -> new StrippedFierylogBlock());
-   public static final DeferredHolder<Block, Block> STRIPPED_GLACIATEDLOG = REGISTRY.register("stripped_glaciatedlog", () -> new StrippedGlaciatedlogBlock());
-   public static final DeferredHolder<Block, Block> GOLDEN_SKY_LEVEL_2_CHEST = REGISTRY.register(
-      "golden_sky_level_2_chest", () -> new GoldenSkyLevel2ChestBlock()
-   );
-   public static final DeferredHolder<Block, Block> OPEN_GOLDEN_SKY_LEVEL_2_CHEST = REGISTRY.register(
-      "open_golden_sky_level_2_chest", () -> new OpenGoldenSkyLevel2ChestBlock()
-   );
-   public static final DeferredHolder<Block, Block> CRISTALIZEDICE = REGISTRY.register("cristalizedice", () -> new CristalizediceBlock());
-   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCK_PILLAR = REGISTRY.register(
-      "glaciated_skyrock_pillar", () -> new GlaciatedSkyrockPillarBlock()
-   );
-   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCK_PILLAR_BASE = REGISTRY.register(
-      "glaciated_skyrock_pillar_base", () -> new GlaciatedSkyrockPillarBaseBlock()
-   );
-   public static final DeferredHolder<Block, Block> CHISELED_GLACIATED_SKYROCK = REGISTRY.register(
-      "chiseled_glaciated_skyrock", () -> new ChiseledGlaciatedSkyrockBlock()
-   );
-   public static final DeferredHolder<Block, Block> AMBER_CELESTIUM_ORE = REGISTRY.register("amber_celestium_ore", () -> new AmberCelestiumOreBlock());
-   public static final DeferredHolder<Block, Block> AMBER_CELESTIUM_BLOCK = REGISTRY.register("amber_celestium_block", () -> new AmberCelestiumBlockBlock());
-   public static final DeferredHolder<Block, Block> AMBER_CELESTIUM_SPIKE = REGISTRY.register("amber_celestium_spike", () -> new AmberCelestiumSpikeBlock());
-   public static final DeferredHolder<Block, Block> AMBER_CELESTIUM_ANTENNA = REGISTRY.register(
-      "amber_celestium_antenna", () -> new AmberCelestiumAntennaBlock()
-   );
-   public static final DeferredHolder<Block, Block> ICE_SPIKES = REGISTRY.register("ice_spikes", () -> new IceSpikesBlock());
-   public static final DeferredHolder<Block, Block> SMOKE_FLOWER_PLANT = REGISTRY.register("smoke_flower_plant", () -> new SmokeFlowerPlantBlock());
-   public static final DeferredHolder<Block, Block> SMOKE_FLOWER_PLANT_GROW_STAGE = REGISTRY.register(
-      "smoke_flower_plant_grow_stage", () -> new SmokeFlowerPlantGrowStageBlock()
-   );
-   public static final DeferredHolder<Block, Block> FLOAT_GRAPE_PLANT = REGISTRY.register("float_grape_plant", () -> new FloatGrapePlantBlock());
-   public static final DeferredHolder<Block, Block> FIERY_WOOD = REGISTRY.register("fiery_wood", () -> new FieryWoodBlock());
-   public static final DeferredHolder<Block, Block> GLACIATED_WOOD = REGISTRY.register("glaciated_wood", () -> new GlaciatedWoodBlock());
-   public static final DeferredHolder<Block, Block> FIERY_BUTTON = REGISTRY.register("fiery_button", () -> new FieryButtonBlock());
-   public static final DeferredHolder<Block, Block> FIERY_PRESSURE_PLATE = REGISTRY.register("fiery_pressure_plate", () -> new FieryPressurePlateBlock());
-   public static final DeferredHolder<Block, Block> GLACIATED_WOOD_BUTTON = REGISTRY.register("glaciated_wood_button", () -> new GlaciatedWoodButtonBlock());
-   public static final DeferredHolder<Block, Block> GLACIATED_WOOD_PRESSURE_PLATE = REGISTRY.register(
-      "glaciated_wood_pressure_plate", () -> new GlaciatedWoodPressurePlateBlock()
-   );
-   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK = REGISTRY.register("lavic_skyrock", () -> new LavicSkyrockBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_STAIRCASE = REGISTRY.register(
-      "lavic_skyrock_staircase", () -> new LavicSkyrockStaircaseBlock()
-   );
-   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_SLAB = REGISTRY.register("lavic_skyrock_slab", () -> new LavicSkyrockSlabBlock());
-   public static final DeferredHolder<Block, Block> POLISHED_LAVIC_SKYROCK = REGISTRY.register("polished_lavic_skyrock", () -> new PolishedLavicSkyrockBlock());
-   public static final DeferredHolder<Block, Block> POLISHED_LAVIC_SKYROCK_STAIRCASE = REGISTRY.register(
-      "polished_lavic_skyrock_staircase", () -> new PolishedLavicSkyrockStaircaseBlock()
-   );
-   public static final DeferredHolder<Block, Block> POLISHED_LAVIC_SKYROCK_SLAB = REGISTRY.register(
-      "polished_lavic_skyrock_slab", () -> new PolishedLavicSkyrockSlabBlock()
-   );
-   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_BRICKS = REGISTRY.register("lavic_skyrock_bricks", () -> new LavicSkyrockBricksBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_BRICKS_STAIRCASE = REGISTRY.register(
-      "lavic_skyrock_bricks_staircase", () -> new LavicSkyrockBricksStaircaseBlock()
-   );
-   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_BRICKS_SLAB = REGISTRY.register(
-      "lavic_skyrock_bricks_slab", () -> new LavicSkyrockBricksSlabBlock()
-   );
-   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_TILES = REGISTRY.register("lavic_skyrock_tiles", () -> new LavicSkyrockTilesBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_WALLS = REGISTRY.register("lavic_skyrock_walls", () -> new LavicSkyrockWallsBlock());
-   public static final DeferredHolder<Block, Block> UNDER_GROUND_PORTAL = REGISTRY.register("under_ground_portal", () -> new UnderGroundPortalBlock());
-   public static final DeferredHolder<Block, Block> GRIMSTONE = REGISTRY.register("grimstone", () -> new GrimstoneBlock());
-   public static final DeferredHolder<Block, Block> POLISHED_GRIMSTONE = REGISTRY.register("polished_grimstone", () -> new PolishedGrimstoneBlock());
-   public static final DeferredHolder<Block, Block> GRIMSTONE_BRICKS = REGISTRY.register("grimstone_bricks", () -> new GrimstoneBricksBlock());
-   public static final DeferredHolder<Block, Block> CELESTIUM_ANVIL = REGISTRY.register("celestium_anvil", () -> new CelestiumAnvilBlock());
-   public static final DeferredHolder<Block, Block> GLACIATED_SKY_LEVEL_1_CHEST = REGISTRY.register(
-      "glaciated_sky_level_1_chest", () -> new GlaciatedSkyLevel1ChestBlock()
-   );
-   public static final DeferredHolder<Block, Block> OPEN_GLACIATED_SKY_LEVEL_1_CHEST = REGISTRY.register(
-      "open_glaciated_sky_level_1_chest", () -> new OpenGlaciatedSkyLevel1ChestBlock()
-   );
-   public static final DeferredHolder<Block, Block> GLACIATED_SKY_LEVEL_2_CHEST = REGISTRY.register(
-      "glaciated_sky_level_2_chest", () -> new GlaciatedSkyLevel2ChestBlock()
-   );
-   public static final DeferredHolder<Block, Block> OPEN_GLACIATED_SKY_LEVEL_2_CHEST = REGISTRY.register(
-      "open_glaciated_sky_level_2_chest", () -> new OpenGlaciatedSkyLevel2ChestBlock()
-   );
-   public static final DeferredHolder<Block, Block> GLACIATED_TREE_SAPLING = REGISTRY.register("glaciated_tree_sapling", () -> new GlaciatedTreeSaplingBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_SKYMETAL_GRASS = REGISTRY.register("lavic_skymetal_grass", () -> new LavicSkymetalGrassBlock());
-   public static final DeferredHolder<Block, Block> SHORT_LAVIC_GRASS = REGISTRY.register("short_lavic_grass", () -> new ShortLavicGrassBlock());
-   public static final DeferredHolder<Block, Block> METALLIC_SHORTER_GRASS = REGISTRY.register("metallic_shorter_grass", () -> new MetallicShorterGrassBlock());
-   public static final DeferredHolder<Block, Block> MOLTEN_METAL = REGISTRY.register("molten_metal", () -> new MoltenMetalBlock());
-   public static final DeferredHolder<Block, Block> BLUE_GRIMSTONE = REGISTRY.register("blue_grimstone", () -> new BlueGrimstoneBlock());
-   public static final DeferredHolder<Block, Block> GLOWING_GRIMSTONE = REGISTRY.register("glowing_grimstone", () -> new GlowingGrimstoneBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_STEM = REGISTRY.register("lavic_stem", () -> new LavicStemBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_PLANKS = REGISTRY.register("lavic_planks", () -> new LavicPlanksBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_PLANKS_STAIRCASE = REGISTRY.register("lavic_planks_staircase", () -> new LavicPlanksStaircaseBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_PLANKS_SLAB = REGISTRY.register("lavic_planks_slab", () -> new LavicPlanksSlabBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_PLANKS_DOOR = REGISTRY.register("lavic_planks_door", () -> new LavicPlanksDoorBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_PLANKS_TRAPDOOR = REGISTRY.register("lavic_planks_trapdoor", () -> new LavicPlanksTrapdoorBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_FUNGUS_BLOCK = REGISTRY.register("lavic_fungus_block", () -> new LavicFungusBlockBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_PLANKS_FENCE = REGISTRY.register("lavic_planks_fence", () -> new LavicPlanksFenceBlock());
-   public static final DeferredHolder<Block, Block> STRIPPED_LAVIC_STEM = REGISTRY.register("stripped_lavic_stem", () -> new StrippedLavicStemBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_WOOD = REGISTRY.register("lavic_wood", () -> new LavicWoodBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_PRESSURE_PLATE = REGISTRY.register("lavic_pressure_plate", () -> new LavicPressurePlateBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_BUTTON = REGISTRY.register("lavic_button", () -> new LavicButtonBlock());
-   public static final DeferredHolder<Block, Block> PALE_CELESTIUM_BLOCK = REGISTRY.register("pale_celestium_block", () -> new PaleCelestiumBlockBlock());
-   public static final DeferredHolder<Block, Block> PALE_CELESTIUM_ORE = REGISTRY.register("pale_celestium_ore", () -> new PaleCelestiumOreBlock());
-   public static final DeferredHolder<Block, Block> PALE_CELESTIUM_SPIKE = REGISTRY.register("pale_celestium_spike", () -> new PaleCelestiumSpikeBlock());
-   public static final DeferredHolder<Block, Block> PALE_CELESTIUM_ANTENNA = REGISTRY.register("pale_celestium_antenna", () -> new PaleCelestiumAntennaBlock());
-   public static final DeferredHolder<Block, Block> WARMTH_RADISH_PLANT = REGISTRY.register("warmth_radish_plant", () -> new WarmthRadishPlantBlock());
-   public static final DeferredHolder<Block, Block> STORM_BLOCK = REGISTRY.register("storm_block", () -> new StormBlockBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_GRATES = REGISTRY.register("lavic_skyrock_grates", () -> new LavicSkyrockGratesBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_PIPE = REGISTRY.register("lavic_skyrock_pipe", () -> new LavicSkyrockPipeBlock());
-   public static final DeferredHolder<Block, Block> DEACTIVATED_STORM_BLOCK = REGISTRY.register(
-      "deactivated_storm_block", () -> new DeactivatedStormBlockBlock()
-   );
-   public static final DeferredHolder<Block, Block> LAVIC_SKY_LVL_1_CHEST = REGISTRY.register("lavic_sky_lvl_1_chest", () -> new LavicSkyLvl1ChestBlock());
-   public static final DeferredHolder<Block, Block> OPEN_LAVIC_SKY_LVL_1_CHEST = REGISTRY.register(
-      "open_lavic_sky_lvl_1_chest", () -> new OpenLavicSkyLvl1ChestBlock()
-   );
-   public static final DeferredHolder<Block, Block> LAVIC_SKY_LVL_2_CHEST = REGISTRY.register("lavic_sky_lvl_2_chest", () -> new LavicSkyLvl2ChestBlock());
-   public static final DeferredHolder<Block, Block> OPEN_LAVIC_SKY_LVL_2_CHEST = REGISTRY.register(
-      "open_lavic_sky_lvl_2_chest", () -> new OpenGlaciatedSkyLvl2ChestBlock()
-   );
-   public static final DeferredHolder<Block, Block> SKY_SANDSTONE = REGISTRY.register("sky_sandstone", () -> new SkySandstoneBlock());
-   public static final DeferredHolder<Block, Block> SKY_SAND = REGISTRY.register("sky_sand", () -> new SkySandBlock());
-   public static final DeferredHolder<Block, Block> ARID_GRASS = REGISTRY.register("arid_grass", () -> new AridGrassBlock());
-   public static final DeferredHolder<Block, Block> TEMPORARY_FIRE = REGISTRY.register("temporary_fire", () -> new TemporaryFireBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_TREE_SAPLING = REGISTRY.register("lavic_tree_sapling", () -> new LavicTreeSaplingBlock());
-   public static final DeferredHolder<Block, Block> POLISHED_SKY_SANDSTONE = REGISTRY.register("polished_sky_sandstone", () -> new PolishedSkySandstoneBlock());
-   public static final DeferredHolder<Block, Block> SKY_SANDSTONE_BRICKS = REGISTRY.register("sky_sandstone_bricks", () -> new SkySandstoneBricksBlock());
-   public static final DeferredHolder<Block, Block> CHISELED_SKY_SANDSTONE = REGISTRY.register("chiseled_sky_sandstone", () -> new ChiseledSkySandstoneBlock());
-   public static final DeferredHolder<Block, Block> SKY_SANDSTONE_PILLAR_BASE = REGISTRY.register(
-      "sky_sandstone_pillar_base", () -> new SkySandstonePillarBaseBlock()
-   );
-   public static final DeferredHolder<Block, Block> MOSSY_SKY_SANDSTONE = REGISTRY.register("mossy_sky_sandstone", () -> new MossySkySandstoneBlock());
-   public static final DeferredHolder<Block, Block> MOSSY_SKY_SANDSTONE_BRICKS = REGISTRY.register(
-      "mossy_sky_sandstone_bricks", () -> new MossySkySandstoneBricksBlock()
-   );
-   public static final DeferredHolder<Block, Block> SKY_CACTUS = REGISTRY.register("sky_cactus", () -> new SkyCactusBlock());
-   public static final DeferredHolder<Block, Block> SKY_CACTUS_BRANCH = REGISTRY.register("sky_cactus_branch", () -> new SkyCactusBranchBlock());
-   public static final DeferredHolder<Block, Block> SMALL_ARID_BUSH = REGISTRY.register("small_arid_bush", () -> new SmallAridBushBlock());
-   public static final DeferredHolder<Block, Block> SMALL_SKY_CACTUS = REGISTRY.register("small_sky_cactus", () -> new SmallSkyCactusBlock());
-   public static final DeferredHolder<Block, Block> POLISHED_SKY_SANDSTONE_STAIRS = REGISTRY.register(
-      "polished_sky_sandstone_stairs", () -> new PolishedSkySandstoneStairsBlock()
-   );
-   public static final DeferredHolder<Block, Block> POLISHED_SKY_SANDSTONE_SLAB = REGISTRY.register(
-      "polished_sky_sandstone_slab", () -> new PolishedSkySandstoneSlabBlock()
-   );
-   public static final DeferredHolder<Block, Block> SKY_SANDSTONE_BRICK_STAIRS = REGISTRY.register(
-      "sky_sandstone_brick_stairs", () -> new SkySandstoneBrickStairsBlock()
-   );
-   public static final DeferredHolder<Block, Block> SKY_SANDSTONE_BRICK_SLAB = REGISTRY.register(
-      "sky_sandstone_brick_slab", () -> new SkySandstoneBrickSlabsBlock()
-   );
-   public static final DeferredHolder<Block, Block> SKY_SANDSTONE_STAIRS = REGISTRY.register("sky_sandstone_stairs", () -> new SkySandstoneStairsBlock());
-   public static final DeferredHolder<Block, Block> SKY_SANDSTONE_SLAB = REGISTRY.register("sky_sandstone_slab", () -> new SkySandstoneSlabBlock());
-   public static final DeferredHolder<Block, Block> SKY_SANDSTONE_WALL = REGISTRY.register("sky_sandstone_wall", () -> new SkySandstoneWallBlock());
-   public static final DeferredHolder<Block, Block> SKY_CACTUS_TOP = REGISTRY.register("sky_cactus_top", () -> new SkyCactusTopBlock());
-   public static final DeferredHolder<Block, Block> INKY_PLANKS = REGISTRY.register("inky_planks", () -> new InkyPlanksBlock());
-   public static final DeferredHolder<Block, Block> INKY_PLANKS_STAIRS = REGISTRY.register("inky_planks_stairs", () -> new InkyPlanksStairsBlock());
-   public static final DeferredHolder<Block, Block> INKY_PLANKS_SLAB = REGISTRY.register("inky_planks_slab", () -> new InkyPlanksSlabBlock());
-   public static final DeferredHolder<Block, Block> INKY_PLANKS_DOOR = REGISTRY.register("inky_planks_door", () -> new InkyPlanksDoorBlock());
-   public static final DeferredHolder<Block, Block> INKY_PLANKS_TRAPDOOR = REGISTRY.register("inky_planks_trapdoor", () -> new InkyPlanksTrapdoorBlock());
-   public static final DeferredHolder<Block, Block> INKY_PLANKS_FENCE = REGISTRY.register("inky_planks_fence", () -> new InkyPlanksFenceBlock());
-   public static final DeferredHolder<Block, Block> INKY_PRESSURE_PLATE = REGISTRY.register("inky_pressure_plate", () -> new InkyPressurePlateBlock());
-   public static final DeferredHolder<Block, Block> INKY_BUTTON = REGISTRY.register("inky_button", () -> new InkyButtonBlock());
-   public static final DeferredHolder<Block, Block> INKY_CELESTIUM_BLOCK = REGISTRY.register("inky_celestium_block", () -> new InkyCelestiumBlockBlock());
-   public static final DeferredHolder<Block, Block> INKY_CELESTIUM_ORE = REGISTRY.register("inky_celestium_ore", () -> new InkyCelestiumOreBlock());
-   public static final DeferredHolder<Block, Block> INKY_CELESTIUM_SPIKE = REGISTRY.register("inky_celestium_spike", () -> new InkyCelestiumSpikeBlock());
-   public static final DeferredHolder<Block, Block> INKY_CELESTIUM_ANTENNA = REGISTRY.register("inky_celestium_antenna", () -> new InkyCelestiumAntennaBlock());
-   public static final DeferredHolder<Block, Block> ARID_SKY_LEVEL_0_CHEST = REGISTRY.register("arid_sky_level_0_chest", () -> new AridSkyLevel0ChestBlock());
-   public static final DeferredHolder<Block, Block> OPEN_ARID_SKY_LEVEL_0_CHEST = REGISTRY.register(
-      "open_arid_sky_level_0_chest", () -> new OpenAridSkyLevel0ChestBlock()
-   );
-   public static final DeferredHolder<Block, Block> ARID_SKY_LEVEL_2_CHEST = REGISTRY.register("arid_sky_level_2_chest", () -> new AridSkyLevel2ChestBlock());
-   public static final DeferredHolder<Block, Block> OPEN_ARID_SKY_LEVEL_2_CHEST = REGISTRY.register(
-      "open_arid_sky_level_2_chest", () -> new OpenAridSkyLevel2ChestBlock()
-   );
-   public static final DeferredHolder<Block, Block> CLOUDSIUMM = REGISTRY.register("cloudsiumm", () -> new CloudsiummBlock());
-   public static final DeferredHolder<Block, Block> GRIMSTONE_MICELIUM = REGISTRY.register("grimstone_micelium", () -> new GrimstoneMiceliumBlock());
-   public static final DeferredHolder<Block, Block> ABYSS_GRASS = REGISTRY.register("abyss_grass", () -> new AbyssGrassBlock());
-   public static final DeferredHolder<Block, Block> CELESTINE_BLOCK = REGISTRY.register("celestine_block", () -> new CelestineblockBlock());
-   public static final DeferredHolder<Block, Block> SULFUR_BLOCK = REGISTRY.register("sulfur_block", () -> new SulfurBlockBlock());
-   public static final DeferredHolder<Block, Block> GRIMSTONE_IRON_ORE = REGISTRY.register("grimstone_iron_ore", () -> new GrimstoneIronBlock());
-   public static final DeferredHolder<Block, Block> GRIMSTONE_GOLD_ORE = REGISTRY.register("grimstone_gold_ore", () -> new GrimstoneGoldBlock());
-   public static final DeferredHolder<Block, Block> GRIMSTONE_DIAMOND_ORE = REGISTRY.register("grimstone_diamond_ore", () -> new GrimstoneDiamondsBlock());
-   public static final DeferredHolder<Block, Block> GRIMSTONE_REDSTONE_ORE = REGISTRY.register("grimstone_redstone_ore", () -> new GrimstoneRedstoneOreBlock());
-   public static final DeferredHolder<Block, Block> GRIMSTONE_LAPIS_ORE = REGISTRY.register("grimstone_lapis_ore", () -> new GrimstoneLapisOreBlock());
-   public static final DeferredHolder<Block, Block> GOLDEN_REWARD_DISPENCER = REGISTRY.register(
-      "golden_reward_dispencer", () -> new GoldenRewardDispencerBlock()
-   );
-   public static final DeferredHolder<Block, Block> GOLDEN_FERN = REGISTRY.register("golden_fern", () -> new GoldenFernBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_MUSHROOMS = REGISTRY.register("lavic_mushrooms", () -> new LavicMushroomsBlock());
-   public static final DeferredHolder<Block, Block> GLACIATED_FERN = REGISTRY.register("glaciated_fern", () -> new GlaciatedFernBlock());
-   public static final DeferredHolder<Block, Block> CHERRY_GRASS_BLOCK = REGISTRY.register("cherry_grass_block", () -> new CherryGrassBlockBlock());
-   public static final DeferredHolder<Block, Block> CHERRY_GRASS = REGISTRY.register("cherry_grass", () -> new CherryGrassBlock());
-   public static final DeferredHolder<Block, Block> CHERRY_SHORT_GRASS = REGISTRY.register("cherry_short_grass", () -> new CherryShortGrassBlock());
-   public static final DeferredHolder<Block, Block> CHERRY_MOSSY_SKYROCK = REGISTRY.register("cherry_mossy_skyrock", () -> new CherryMossySkyrockBlock());
-   public static final DeferredHolder<Block, Block> CHERRY_MOSSY_TILED_SKYROCK = REGISTRY.register(
-      "cherry_mossy_tiled_skyrock", () -> new CherryMossyTiledSkyrockBlock()
-   );
-   public static final DeferredHolder<Block, Block> STRIPPED_FIERY_WOOD = REGISTRY.register("stripped_fiery_wood", () -> new StrippedFieryWoodBlock());
-   public static final DeferredHolder<Block, Block> STRIPPED_GLACIATED_WOOD = REGISTRY.register(
-      "stripped_glaciated_wood", () -> new StrippedGlaciatedWoodBlock()
-   );
-   public static final DeferredHolder<Block, Block> STRIPPED_LAVIC_WOOD = REGISTRY.register("stripped_lavic_wood", () -> new StrippedLavicWoodBlock());
-   public static final DeferredHolder<Block, Block> INKY_MOSAIC = REGISTRY.register("inky_mosaic", () -> new InkyMosaicBlock());
-   public static final DeferredHolder<Block, Block> INKY_MOSAIC_STAIRS = REGISTRY.register("inky_mosaic_stairs", () -> new InkyMosaicStairsBlock());
-   public static final DeferredHolder<Block, Block> INKY_MOSAIC_SLAB = REGISTRY.register("inky_mosaic_slab", () -> new InkyMosaicSlabBlock());
-   public static final DeferredHolder<Block, Block> CELESTIAL_LOG = REGISTRY.register("celestial_log", () -> new CelestialLogBlock());
-   public static final DeferredHolder<Block, Block> CELESTIAL_PLANKS = REGISTRY.register("celestial_planks", () -> new CelestialPlanksBlock());
-   public static final DeferredHolder<Block, Block> CELESTIAL_STAIRS = REGISTRY.register("celestial_stairs", () -> new CelestialStairsBlock());
-   public static final DeferredHolder<Block, Block> CELESTIAL_SLAB = REGISTRY.register("celestial_slab", () -> new CelestialSlabBlock());
-   public static final DeferredHolder<Block, Block> CELESTIAL_FENCE = REGISTRY.register("celestial_fence", () -> new CelestialFenceBlock());
-   public static final DeferredHolder<Block, Block> CELESTIAL_DOOR = REGISTRY.register("celestial_door", () -> new CelestialDoorBlock());
-   public static final DeferredHolder<Block, Block> CELESTIAL_TRAPDOOR = REGISTRY.register("celestial_trapdoor", () -> new CelestialTrapdoorBlock());
-   public static final DeferredHolder<Block, Block> CELESTIAL_BUTTON = REGISTRY.register("celestial_button", () -> new CelestialButtonBlock());
-   public static final DeferredHolder<Block, Block> CELESTIAL_PRESSURE_PLATE = REGISTRY.register(
-      "celestial_pressure_plate", () -> new CelestialPressurePlatesBlock()
-   );
-   public static final DeferredHolder<Block, Block> CHISELED_GRIMSTONE = REGISTRY.register("chiseled_grimstone", () -> new ChiseledGrimstoneBlock());
-   public static final DeferredHolder<Block, Block> GRIMSTONE_TILES = REGISTRY.register("grimstone_tiles", () -> new GrimstoneTilesBlock());
-   public static final DeferredHolder<Block, Block> GRIMSTONE_STAIRS = REGISTRY.register("grimstone_stairs", () -> new GrimstoneStairsBlock());
-   public static final DeferredHolder<Block, Block> GRIMSTONE_SLAB = REGISTRY.register("grimstone_slab", () -> new GrimstoneSlabBlock());
-   public static final DeferredHolder<Block, Block> GRIMSTONE_WALL = REGISTRY.register("grimstone_wall", () -> new GrimstoneWallBlock());
-   public static final DeferredHolder<Block, Block> POLISHED_GRIMSTONE_STAIRS = REGISTRY.register(
-      "polished_grimstone_stairs", () -> new PolishedGrimstoneStairsBlock()
-   );
-   public static final DeferredHolder<Block, Block> POLISHED_GRIMSTONE_SLAB = REGISTRY.register(
-      "polished_grimstone_slab", () -> new PolishedGrimstoneSlabBlock()
-   );
-   public static final DeferredHolder<Block, Block> GRIMSTONE_BRICKS_STAIRS = REGISTRY.register(
-      "grimstone_bricks_stairs", () -> new GrimstoneBricksStairsBlock()
-   );
-   public static final DeferredHolder<Block, Block> GRIMSTONE_BRICKS_SLAB = REGISTRY.register("grimstone_bricks_slab", () -> new GrimstoneBricksSlabBlock());
-   public static final DeferredHolder<Block, Block> GRIMSTONE_TILES_STAIRS = REGISTRY.register("grimstone_tiles_stairs", () -> new GrimstoneTilesStairsBlock());
-   public static final DeferredHolder<Block, Block> GRIMSTONE_TILES_SLAB = REGISTRY.register("grimstone_tiles_slab", () -> new GrimstoneTilesSlabBlock());
-   public static final DeferredHolder<Block, Block> GRIMSTONE_PILLAR = REGISTRY.register("grimstone_pillar", () -> new GrimstonePillarBlock());
-   public static final DeferredHolder<Block, Block> CELESTIAL_TREE_LEAVES = REGISTRY.register("celestial_tree_leaves", () -> new CelestialTreeLeavesBlock());
-   public static final DeferredHolder<Block, Block> CELESTIAL_WOOD = REGISTRY.register("celestial_wood", () -> new CelestialWoodBlock());
-   public static final DeferredHolder<Block, Block> SHRINE_PLATE = REGISTRY.register("shrine_plate", () -> new ShrinePlateBlock());
-   public static final DeferredHolder<Block, Block> SHRINE_WALL = REGISTRY.register("shrine_wall", () -> new ShrineWallBlock());
-   public static final DeferredHolder<Block, Block> SHRINE_WALL_STAIRCASE = REGISTRY.register("shrine_wall_staircase", () -> new ShrineWallStaircaseBlock());
-   public static final DeferredHolder<Block, Block> SHRINE_WALL_SLAB = REGISTRY.register("shrine_wall_slab", () -> new ShrineWallSlabBlock());
-   public static final DeferredHolder<Block, Block> SHRINE_TILES = REGISTRY.register("shrine_tiles", () -> new ShrineTilesBlock());
-   public static final DeferredHolder<Block, Block> SHRINE_TILES_STAIRCASE = REGISTRY.register("shrine_tiles_staircase", () -> new ShrineTilesStaircaseBlock());
-   public static final DeferredHolder<Block, Block> SHRINE_TILES_SLAB = REGISTRY.register("shrine_tiles_slab", () -> new ShrineTilesSlabBlock());
-   public static final DeferredHolder<Block, Block> SHRINE_WALL_BASE = REGISTRY.register("shrine_wall_base", () -> new ShrineWallBaseBlock());
-   public static final DeferredHolder<Block, Block> SHRINE_SAND = REGISTRY.register("shrine_sand", () -> new ShrineSandBlock());
-   public static final DeferredHolder<Block, Block> SHRINE_FLOOR = REGISTRY.register("shrine_floor", () -> new ShrineFloorBlock());
-   public static final DeferredHolder<Block, Block> SHRINE_FLOOR_STAIRCASE = REGISTRY.register("shrine_floor_staircase", () -> new ShrineFloorStaircaseBlock());
-   public static final DeferredHolder<Block, Block> SHRINE_FLOOR_SLAB = REGISTRY.register("shrine_floor_slab", () -> new ShrineFloorSlabBlock());
-   public static final DeferredHolder<Block, Block> GLACIATED_REWARD_DISPENSER = REGISTRY.register(
-      "glaciated_reward_dispenser", () -> new GlaciatedRewardDispenserBlock()
-   );
-   public static final DeferredHolder<Block, Block> SWAMPY_GRASS_BLOCK = REGISTRY.register("swampy_grass_block", () -> new SwampGrassBlockBlock());
-   public static final DeferredHolder<Block, Block> MOSSY_SWAMPY_SKYROCK = REGISTRY.register("mossy_swampy_skyrock", () -> new MossySwampySkyrockBlock());
-   public static final DeferredHolder<Block, Block> MOSSY_SWAMPY_SKYROCK_BRICKS = REGISTRY.register(
-      "mossy_swampy_skyrock_bricks", () -> new MossySwampySkyrockBricksBlock()
-   );
-   public static final DeferredHolder<Block, Block> SWAMPY_GRASS = REGISTRY.register("swampy_grass", () -> new SwampyGrassBlock());
-   public static final DeferredHolder<Block, Block> SWAMPY_BUSH = REGISTRY.register("swampy_bush", () -> new SwampyBushBlock());
-   public static final DeferredHolder<Block, Block> SWAMPY_WATER_PLANT = REGISTRY.register("swampy_water_plant", () -> new SwampyWaterPlantBlock());
-   public static final DeferredHolder<Block, Block> LAVIC_REWARD_DISPENSER = REGISTRY.register("lavic_reward_dispenser", () -> new LavicRewardDispenserBlock());
-   public static final DeferredHolder<Block, Block> ARID_REWARD_DISPENSER = REGISTRY.register("arid_reward_dispenser", () -> new AridRewardDispenserBlock());
-   public static final DeferredHolder<Block, Block> MECHANICAL_GEYSER = REGISTRY.register("mechanical_geyser", () -> new MechanicalGeyserBlock());
-   public static final DeferredHolder<Block, Block> SULFUR_SPIKE = REGISTRY.register("sulfur_spike", () -> new SulfurSpikeBlock());
-   public static final DeferredHolder<Block, Block> SULFUR_SAND = REGISTRY.register("sulfur_sand", () -> new SulfurSandBlock());
-   public static final DeferredHolder<Block, Block> POLISHED_BEDROCK = REGISTRY.register("polished_bedrock", () -> new PolishedBedrockBlock());
-   public static final DeferredHolder<Block, Block> METALLIC_SILK_BLOCK = REGISTRY.register("metallic_silk_block", () -> new MetallicSilkBlockBlock());
-   public static final DeferredHolder<Block, Block> CELESTINE_SPIKE = REGISTRY.register("celestine_spike", () -> new CelestineSpikeBlock());
-   public static final DeferredHolder<Block, Block> SMALL_CELESTINE_SPIKE = REGISTRY.register("small_celestine_spike", () -> new SmallCelestineSpikeBlock());
-   public static final DeferredHolder<Block, Block> ABYSSAL_DOOR = REGISTRY.register("abyssal_door", () -> new AbyssalDoorBlock());
-   public static final DeferredHolder<Block, Block> WALKABLE_ABYSSAL_DOOR = REGISTRY.register("walkable_abyssal_door", () -> new WalkableAbyssalDoorBlock());
-   public static final DeferredHolder<Block, Block> PROTO_CHEST = REGISTRY.register("proto_chest", () -> new ProtoChestBlock());
-   public static final DeferredHolder<Block, Block> SHORT_ABYSS_GRASS = REGISTRY.register("short_abyss_grass", () -> new ShortAbyssGrassBlock());
-   public static final DeferredHolder<Block, Block> LIGHTHOUSE_BLOCK = REGISTRY.register("lighthouse_block", () -> new LighthouseBlockBlock());
+   public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks("flying_stuff");
+   public static final DeferredHolder<Block, Block> FIERY_GRASS_BLOCK = REGISTRY.registerBlock("fiery_grass_block", properties -> new FieryGrassBlockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> FIERY_GRASS = REGISTRY.registerBlock("fiery_grass", properties -> new FieryGrassBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> FIERY_SHORT_GRASS = REGISTRY.registerBlock("fiery_short_grass", properties -> new FieryShortGrassBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> FIERY_LEAVES = REGISTRY.registerBlock("fiery_leaves", properties -> new FieryLeavesBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES));
+   public static final DeferredHolder<Block, Block> FIERY_LOG = REGISTRY.registerBlock("fiery_log", properties -> new FieryLogBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CLOUD_BLOCK = REGISTRY.registerBlock("cloud_block", properties -> new CloudBlockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKYROCK = REGISTRY.registerBlock("skyrock", properties -> new SkyrockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> COBBLED_SKYROCK = REGISTRY.registerBlock("cobbled_skyrock", properties -> new CobbledSkyrockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> TILED_SKYROCK = REGISTRY.registerBlock("tiled_skyrock", properties -> new TiledSkyrockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> POLISHED_SKYROCK = REGISTRY.registerBlock("polished_skyrock", properties -> new PolishedSkyrockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> MOSSY_TILED_SKYROCK = REGISTRY.registerBlock("mossy_tiled_skyrock", properties -> new MossyTiledSkyrockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> MOSSY_SKYROCK = REGISTRY.registerBlock("mossy_skyrock", properties -> new MossySkyrockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKYROCK_STAIRS = REGISTRY.registerBlock("skyrock_stairs", properties -> new SkyrockStairsBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKYROCK_SLAB = REGISTRY.registerBlock("skyrock_slab", properties -> new SkyrockSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKYROCK_WALL = REGISTRY.registerBlock("skyrock_wall", properties -> new SkyrockWallBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> COBBLED_SKYROCK_STAIRS = REGISTRY.registerBlock("cobbled_skyrock_stairs", properties -> new CobbledSkyrockStairsBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> COBBLED_SKYROCK_SLAB = REGISTRY.registerBlock("cobbled_skyrock_slab", properties -> new CobbledSkyrockSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> COBBLED_SKYROCK_WALL = REGISTRY.registerBlock("cobbled_skyrock_wall", properties -> new CobbledSkyrockWallBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> TILED_SKYROCK_STAIRS = REGISTRY.registerBlock("tiled_skyrock_stairs", properties -> new TiledSkyrockStairsBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> TILED_SKYROCK_SLAB = REGISTRY.registerBlock("tiled_skyrock_slab", properties -> new TiledSkyrockSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> POLISHED_SKYROCK_STAIRS = REGISTRY.registerBlock(
+      "polished_skyrock_stairs", properties -> new PolishedSkyrockStairsBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> POLISHED_SKYROCK_SLAB = REGISTRY.registerBlock("polished_skyrock_slab", properties -> new PolishedSkyrockSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKY_LAUNCHER = REGISTRY.registerBlock("sky_launcher", properties -> new SkyLauncherBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> ACTIVE_SKY_LAUNCHER = REGISTRY.registerBlock("active_sky_launcher", properties -> new ActiveSkyLauncherBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> F_IERY_PLANKS = REGISTRY.registerBlock("f_iery_planks", properties -> new FIeryPlanksBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> FIERY_PLANKS_STAIRS = REGISTRY.registerBlock("fiery_planks_stairs", properties -> new FieryPlanksStairsBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> FIERY_PLANKS_SLAB = REGISTRY.registerBlock("fiery_planks_slab", properties -> new FieryPlanksSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> FIERY_PLANKS_FENCE = REGISTRY.registerBlock("fiery_planks_fence", properties -> new FieryPlanksFenceBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GEN_LAUNCH_0 = REGISTRY.registerBlock("gen_launch_0", properties -> new GenLaunch0Block(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> FIERY_PLANKS_DOOR = REGISTRY.registerBlock("fiery_planks_door", properties -> new FieryPlanksDoorBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> FIERY_PLANKS_TRAPDOOR = REGISTRY.registerBlock("fiery_planks_trapdoor", properties -> new FieryPlanksTrapdoorBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCK = REGISTRY.registerBlock("glaciated_skyrock", properties -> new GlaciatedSkyrockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> COBBLED_GLACIATED_SKYROCK = REGISTRY.registerBlock(
+      "cobbled_glaciated_skyrock", properties -> new CobbledGlaciatedSkyrockBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_GRASS_BLOCK = REGISTRY.registerBlock("glaciated_grass_block", properties -> new GlaciatedGrassBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SHORT_GLACIATED_GRASS = REGISTRY.registerBlock("short_glaciated_grass", properties -> new ShortGlaciatedGrassBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> TALL_GLACIATED_GRASS = REGISTRY.registerBlock("tall_glaciated_grass", properties -> new TallGlaciatedGrassBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> POLISHED_GLACITATED_SKYROCK = REGISTRY.registerBlock(
+      "polished_glacitated_skyrock", properties -> new PolishedGlacitatedSkyrockBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCK_BRICKS = REGISTRY.registerBlock(
+      "glaciated_skyrock_bricks", properties -> new GlaciatedSkyrockBricksBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCK_STAIRS = REGISTRY.registerBlock(
+      "glaciated_skyrock_stairs", properties -> new GlaciatedSkyrockStairsBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCKSLAB = REGISTRY.registerBlock("glaciated_skyrockslab", properties -> new GlaciatedSkyrockslabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCK_WALL = REGISTRY.registerBlock("glaciated_skyrock_wall", properties -> new GlaciatedSkyrockWallBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> COBBLED_GLACIATED_SKYROCK_STAIRS = REGISTRY.registerBlock(
+      "cobbled_glaciated_skyrock_stairs", properties -> new CobbledGlaciatedSkyrockStairBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> COBBLED_GLACIATED_SKYROCK_SLAB = REGISTRY.registerBlock(
+      "cobbled_glaciated_skyrock_slab", properties -> new CobbledGlaciatedSkyrockSlabBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> COBBLED_GLACIATED_SKYROCKWALL = REGISTRY.registerBlock(
+      "cobbled_glaciated_skyrockwall", properties -> new CobbledGlaciatedSkyrockwallBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> POLISHED_GLACIATED_SKYROCK_STAIRS = REGISTRY.registerBlock(
+      "polished_glaciated_skyrock_stairs", properties -> new PolishedGlaciatedSkyrockStairsBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> POLISHED_GLACIATED_SKYROCK_SLAB = REGISTRY.registerBlock(
+      "polished_glaciated_skyrock_slab", properties -> new PolishedGlaciatedSkyrockSlabBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCK_BRICKS_STAIRS = REGISTRY.registerBlock(
+      "glaciated_skyrock_bricks_stairs", properties -> new GlaciatedSkyrockBricksStairsBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCK_BRICKS_SLAB = REGISTRY.registerBlock(
+      "glaciated_skyrock_bricks_slab", properties -> new GlaciatedSkyrockBricksSlabBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> MOSSY_GLACIATED_SKYROCK = REGISTRY.registerBlock(
+      "mossy_glaciated_skyrock", properties -> new MossyGlaciatedSkyrockBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> MOSSY_GLACIATED_SKYROCK_BRICKS = REGISTRY.registerBlock(
+      "mossy_glaciated_skyrock_bricks", properties -> new MossyGlaciatedSkyrockBricksBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_LOG = REGISTRY.registerBlock("glaciated_log", properties -> new GlaciatedLogBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_PLANKS = REGISTRY.registerBlock("glaciated_planks", properties -> new GlaciatedPlanksBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_PLANKS_STAIRS = REGISTRY.registerBlock(
+      "glaciated_planks_stairs", properties -> new GlaciatedPlanksStairsBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_PLANKS_SLAB = REGISTRY.registerBlock("glaciated_planks_slab", properties -> new GlaciatedPlanksSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_PLANKS_FENCE = REGISTRY.registerBlock("glaciated_planks_fence", properties -> new GlaciatedPlanksFenceBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_LEAVES = REGISTRY.registerBlock("glaciated_leaves", properties -> new GlaciatedLeavesBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_PLANKS_DOOR = REGISTRY.registerBlock("glaciated_planks_door", properties -> new GlaciatedPlanksDoorBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_PLANKS_TRAPDOOR = REGISTRY.registerBlock(
+      "glaciated_planks_trapdoor", properties -> new GlaciatedPlanksTrapdoorBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CHISELED_SKYROCK = REGISTRY.registerBlock("chiseled_skyrock", properties -> new ChiseledSkyrockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKYROCKCOLUMN = REGISTRY.registerBlock("skyrockcolumn", properties -> new SkyrockcolumnBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKYROCK_COLUMN_BASE = REGISTRY.registerBlock("skyrock_column_base", properties -> new SkyrockColumnBaseBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTIUMORE = REGISTRY.registerBlock("celestiumore", properties -> new CelestiumoreBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTIUM_BLOCK = REGISTRY.registerBlock("celestium_block", properties -> new CelestiumBlockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTIUM_SPIKE = REGISTRY.registerBlock("celestium_spike", properties -> new CelestiumSpikeBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTIUM_ANTENNA = REGISTRY.registerBlock("celestium_antenna", properties -> new CelestiumAntennaBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> FIREY_TREE_SAPLING = REGISTRY.registerBlock("firey_tree_sapling", properties -> new FireyTreeSaplingBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> BLOW_FLOWER = REGISTRY.registerBlock("blow_flower", properties -> new BlowFlowerBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GOLDEN_SKY_LEVEL_1_CHEST = REGISTRY.registerBlock(
+      "golden_sky_level_1_chest", properties -> new GoldenSkyLevel1ChestBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> OPEN_GOLDEN_SKY_LEVEL_1_CHEST = REGISTRY.registerBlock(
+      "open_golden_sky_level_1_chest", properties -> new OpenGoldenSkyLevel1ChestBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> STRIPPED_FIERYLOG = REGISTRY.registerBlock("stripped_fierylog", properties -> new StrippedFierylogBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> STRIPPED_GLACIATEDLOG = REGISTRY.registerBlock("stripped_glaciatedlog", properties -> new StrippedGlaciatedlogBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GOLDEN_SKY_LEVEL_2_CHEST = REGISTRY.registerBlock(
+      "golden_sky_level_2_chest", properties -> new GoldenSkyLevel2ChestBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> OPEN_GOLDEN_SKY_LEVEL_2_CHEST = REGISTRY.registerBlock(
+      "open_golden_sky_level_2_chest", properties -> new OpenGoldenSkyLevel2ChestBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CRISTALIZEDICE = REGISTRY.registerBlock("cristalizedice", properties -> new CristalizediceBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCK_PILLAR = REGISTRY.registerBlock(
+      "glaciated_skyrock_pillar", properties -> new GlaciatedSkyrockPillarBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_SKYROCK_PILLAR_BASE = REGISTRY.registerBlock(
+      "glaciated_skyrock_pillar_base", properties -> new GlaciatedSkyrockPillarBaseBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CHISELED_GLACIATED_SKYROCK = REGISTRY.registerBlock(
+      "chiseled_glaciated_skyrock", properties -> new ChiseledGlaciatedSkyrockBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> AMBER_CELESTIUM_ORE = REGISTRY.registerBlock("amber_celestium_ore", properties -> new AmberCelestiumOreBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> AMBER_CELESTIUM_BLOCK = REGISTRY.registerBlock("amber_celestium_block", properties -> new AmberCelestiumBlockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> AMBER_CELESTIUM_SPIKE = REGISTRY.registerBlock("amber_celestium_spike", properties -> new AmberCelestiumSpikeBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> AMBER_CELESTIUM_ANTENNA = REGISTRY.registerBlock(
+      "amber_celestium_antenna", properties -> new AmberCelestiumAntennaBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> ICE_SPIKES = REGISTRY.registerBlock("ice_spikes", properties -> new IceSpikesBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SMOKE_FLOWER_PLANT = REGISTRY.registerBlock("smoke_flower_plant", properties -> new SmokeFlowerPlantBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SMOKE_FLOWER_PLANT_GROW_STAGE = REGISTRY.registerBlock(
+      "smoke_flower_plant_grow_stage", properties -> new SmokeFlowerPlantGrowStageBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> FLOAT_GRAPE_PLANT = REGISTRY.registerBlock("float_grape_plant", properties -> new FloatGrapePlantBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> FIERY_WOOD = REGISTRY.registerBlock("fiery_wood", properties -> new FieryWoodBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_WOOD = REGISTRY.registerBlock("glaciated_wood", properties -> new GlaciatedWoodBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> FIERY_BUTTON = REGISTRY.registerBlock("fiery_button", properties -> new FieryButtonBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> FIERY_PRESSURE_PLATE = REGISTRY.registerBlock("fiery_pressure_plate", properties -> new FieryPressurePlateBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_WOOD_BUTTON = REGISTRY.registerBlock("glaciated_wood_button", properties -> new GlaciatedWoodButtonBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_WOOD_PRESSURE_PLATE = REGISTRY.registerBlock(
+      "glaciated_wood_pressure_plate", properties -> new GlaciatedWoodPressurePlateBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK = REGISTRY.registerBlock("lavic_skyrock", properties -> new LavicSkyrockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_STAIRCASE = REGISTRY.registerBlock(
+      "lavic_skyrock_staircase", properties -> new LavicSkyrockStaircaseBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_SLAB = REGISTRY.registerBlock("lavic_skyrock_slab", properties -> new LavicSkyrockSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> POLISHED_LAVIC_SKYROCK = REGISTRY.registerBlock("polished_lavic_skyrock", properties -> new PolishedLavicSkyrockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> POLISHED_LAVIC_SKYROCK_STAIRCASE = REGISTRY.registerBlock(
+      "polished_lavic_skyrock_staircase", properties -> new PolishedLavicSkyrockStaircaseBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> POLISHED_LAVIC_SKYROCK_SLAB = REGISTRY.registerBlock(
+      "polished_lavic_skyrock_slab", properties -> new PolishedLavicSkyrockSlabBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_BRICKS = REGISTRY.registerBlock("lavic_skyrock_bricks", properties -> new LavicSkyrockBricksBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_BRICKS_STAIRCASE = REGISTRY.registerBlock(
+      "lavic_skyrock_bricks_staircase", properties -> new LavicSkyrockBricksStaircaseBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_BRICKS_SLAB = REGISTRY.registerBlock(
+      "lavic_skyrock_bricks_slab", properties -> new LavicSkyrockBricksSlabBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_TILES = REGISTRY.registerBlock("lavic_skyrock_tiles", properties -> new LavicSkyrockTilesBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_WALLS = REGISTRY.registerBlock("lavic_skyrock_walls", properties -> new LavicSkyrockWallsBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> UNDER_GROUND_PORTAL = REGISTRY.registerBlock("under_ground_portal", properties -> new UnderGroundPortalBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE = REGISTRY.registerBlock("grimstone", properties -> new GrimstoneBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> POLISHED_GRIMSTONE = REGISTRY.registerBlock("polished_grimstone", properties -> new PolishedGrimstoneBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE_BRICKS = REGISTRY.registerBlock("grimstone_bricks", properties -> new GrimstoneBricksBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTIUM_ANVIL = REGISTRY.registerBlock("celestium_anvil", properties -> new CelestiumAnvilBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_SKY_LEVEL_1_CHEST = REGISTRY.registerBlock(
+      "glaciated_sky_level_1_chest", properties -> new GlaciatedSkyLevel1ChestBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> OPEN_GLACIATED_SKY_LEVEL_1_CHEST = REGISTRY.registerBlock(
+      "open_glaciated_sky_level_1_chest", properties -> new OpenGlaciatedSkyLevel1ChestBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_SKY_LEVEL_2_CHEST = REGISTRY.registerBlock(
+      "glaciated_sky_level_2_chest", properties -> new GlaciatedSkyLevel2ChestBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> OPEN_GLACIATED_SKY_LEVEL_2_CHEST = REGISTRY.registerBlock(
+      "open_glaciated_sky_level_2_chest", properties -> new OpenGlaciatedSkyLevel2ChestBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_TREE_SAPLING = REGISTRY.registerBlock("glaciated_tree_sapling", properties -> new GlaciatedTreeSaplingBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_SKYMETAL_GRASS = REGISTRY.registerBlock("lavic_skymetal_grass", properties -> new LavicSkymetalGrassBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SHORT_LAVIC_GRASS = REGISTRY.registerBlock("short_lavic_grass", properties -> new ShortLavicGrassBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> METALLIC_SHORTER_GRASS = REGISTRY.registerBlock("metallic_shorter_grass", properties -> new MetallicShorterGrassBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> MOLTEN_METAL = REGISTRY.registerBlock("molten_metal", properties -> new MoltenMetalBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> BLUE_GRIMSTONE = REGISTRY.registerBlock("blue_grimstone", properties -> new BlueGrimstoneBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLOWING_GRIMSTONE = REGISTRY.registerBlock("glowing_grimstone", properties -> new GlowingGrimstoneBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_STEM = REGISTRY.registerBlock("lavic_stem", properties -> new LavicStemBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_PLANKS = REGISTRY.registerBlock("lavic_planks", properties -> new LavicPlanksBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_PLANKS_STAIRCASE = REGISTRY.registerBlock("lavic_planks_staircase", properties -> new LavicPlanksStaircaseBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_PLANKS_SLAB = REGISTRY.registerBlock("lavic_planks_slab", properties -> new LavicPlanksSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_PLANKS_DOOR = REGISTRY.registerBlock("lavic_planks_door", properties -> new LavicPlanksDoorBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_PLANKS_TRAPDOOR = REGISTRY.registerBlock("lavic_planks_trapdoor", properties -> new LavicPlanksTrapdoorBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_FUNGUS_BLOCK = REGISTRY.registerBlock("lavic_fungus_block", properties -> new LavicFungusBlockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_PLANKS_FENCE = REGISTRY.registerBlock("lavic_planks_fence", properties -> new LavicPlanksFenceBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> STRIPPED_LAVIC_STEM = REGISTRY.registerBlock("stripped_lavic_stem", properties -> new StrippedLavicStemBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_WOOD = REGISTRY.registerBlock("lavic_wood", properties -> new LavicWoodBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_PRESSURE_PLATE = REGISTRY.registerBlock("lavic_pressure_plate", properties -> new LavicPressurePlateBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_BUTTON = REGISTRY.registerBlock("lavic_button", properties -> new LavicButtonBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> PALE_CELESTIUM_BLOCK = REGISTRY.registerBlock("pale_celestium_block", properties -> new PaleCelestiumBlockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> PALE_CELESTIUM_ORE = REGISTRY.registerBlock("pale_celestium_ore", properties -> new PaleCelestiumOreBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> PALE_CELESTIUM_SPIKE = REGISTRY.registerBlock("pale_celestium_spike", properties -> new PaleCelestiumSpikeBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> PALE_CELESTIUM_ANTENNA = REGISTRY.registerBlock("pale_celestium_antenna", properties -> new PaleCelestiumAntennaBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> WARMTH_RADISH_PLANT = REGISTRY.registerBlock("warmth_radish_plant", properties -> new WarmthRadishPlantBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> STORM_BLOCK = REGISTRY.registerBlock("storm_block", properties -> new StormBlockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_GRATES = REGISTRY.registerBlock("lavic_skyrock_grates", properties -> new LavicSkyrockGratesBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_SKYROCK_PIPE = REGISTRY.registerBlock("lavic_skyrock_pipe", properties -> new LavicSkyrockPipeBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> DEACTIVATED_STORM_BLOCK = REGISTRY.registerBlock(
+      "deactivated_storm_block", properties -> new DeactivatedStormBlockBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_SKY_LVL_1_CHEST = REGISTRY.registerBlock("lavic_sky_lvl_1_chest", properties -> new LavicSkyLvl1ChestBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> OPEN_LAVIC_SKY_LVL_1_CHEST = REGISTRY.registerBlock(
+      "open_lavic_sky_lvl_1_chest", properties -> new OpenLavicSkyLvl1ChestBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_SKY_LVL_2_CHEST = REGISTRY.registerBlock("lavic_sky_lvl_2_chest", properties -> new LavicSkyLvl2ChestBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> OPEN_LAVIC_SKY_LVL_2_CHEST = REGISTRY.registerBlock(
+      "open_lavic_sky_lvl_2_chest", properties -> new OpenGlaciatedSkyLvl2ChestBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKY_SANDSTONE = REGISTRY.registerBlock("sky_sandstone", properties -> new SkySandstoneBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKY_SAND = REGISTRY.registerBlock("sky_sand", properties -> new SkySandBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> ARID_GRASS = REGISTRY.registerBlock("arid_grass", properties -> new AridGrassBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> TEMPORARY_FIRE = REGISTRY.registerBlock("temporary_fire", properties -> new TemporaryFireBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_TREE_SAPLING = REGISTRY.registerBlock("lavic_tree_sapling", properties -> new LavicTreeSaplingBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> POLISHED_SKY_SANDSTONE = REGISTRY.registerBlock("polished_sky_sandstone", properties -> new PolishedSkySandstoneBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKY_SANDSTONE_BRICKS = REGISTRY.registerBlock("sky_sandstone_bricks", properties -> new SkySandstoneBricksBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CHISELED_SKY_SANDSTONE = REGISTRY.registerBlock("chiseled_sky_sandstone", properties -> new ChiseledSkySandstoneBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKY_SANDSTONE_PILLAR_BASE = REGISTRY.registerBlock(
+      "sky_sandstone_pillar_base", properties -> new SkySandstonePillarBaseBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> MOSSY_SKY_SANDSTONE = REGISTRY.registerBlock("mossy_sky_sandstone", properties -> new MossySkySandstoneBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> MOSSY_SKY_SANDSTONE_BRICKS = REGISTRY.registerBlock(
+      "mossy_sky_sandstone_bricks", properties -> new MossySkySandstoneBricksBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKY_CACTUS = REGISTRY.registerBlock("sky_cactus", properties -> new SkyCactusBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKY_CACTUS_BRANCH = REGISTRY.registerBlock("sky_cactus_branch", properties -> new SkyCactusBranchBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SMALL_ARID_BUSH = REGISTRY.registerBlock("small_arid_bush", properties -> new SmallAridBushBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SMALL_SKY_CACTUS = REGISTRY.registerBlock("small_sky_cactus", properties -> new SmallSkyCactusBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> POLISHED_SKY_SANDSTONE_STAIRS = REGISTRY.registerBlock(
+      "polished_sky_sandstone_stairs", properties -> new PolishedSkySandstoneStairsBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> POLISHED_SKY_SANDSTONE_SLAB = REGISTRY.registerBlock(
+      "polished_sky_sandstone_slab", properties -> new PolishedSkySandstoneSlabBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKY_SANDSTONE_BRICK_STAIRS = REGISTRY.registerBlock(
+      "sky_sandstone_brick_stairs", properties -> new SkySandstoneBrickStairsBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKY_SANDSTONE_BRICK_SLAB = REGISTRY.registerBlock(
+      "sky_sandstone_brick_slab", properties -> new SkySandstoneBrickSlabsBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKY_SANDSTONE_STAIRS = REGISTRY.registerBlock("sky_sandstone_stairs", properties -> new SkySandstoneStairsBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKY_SANDSTONE_SLAB = REGISTRY.registerBlock("sky_sandstone_slab", properties -> new SkySandstoneSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKY_SANDSTONE_WALL = REGISTRY.registerBlock("sky_sandstone_wall", properties -> new SkySandstoneWallBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SKY_CACTUS_TOP = REGISTRY.registerBlock("sky_cactus_top", properties -> new SkyCactusTopBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> INKY_PLANKS = REGISTRY.registerBlock("inky_planks", properties -> new InkyPlanksBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> INKY_PLANKS_STAIRS = REGISTRY.registerBlock("inky_planks_stairs", properties -> new InkyPlanksStairsBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> INKY_PLANKS_SLAB = REGISTRY.registerBlock("inky_planks_slab", properties -> new InkyPlanksSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> INKY_PLANKS_DOOR = REGISTRY.registerBlock("inky_planks_door", properties -> new InkyPlanksDoorBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> INKY_PLANKS_TRAPDOOR = REGISTRY.registerBlock("inky_planks_trapdoor", properties -> new InkyPlanksTrapdoorBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> INKY_PLANKS_FENCE = REGISTRY.registerBlock("inky_planks_fence", properties -> new InkyPlanksFenceBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> INKY_PRESSURE_PLATE = REGISTRY.registerBlock("inky_pressure_plate", properties -> new InkyPressurePlateBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> INKY_BUTTON = REGISTRY.registerBlock("inky_button", properties -> new InkyButtonBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> INKY_CELESTIUM_BLOCK = REGISTRY.registerBlock("inky_celestium_block", properties -> new InkyCelestiumBlockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> INKY_CELESTIUM_ORE = REGISTRY.registerBlock("inky_celestium_ore", properties -> new InkyCelestiumOreBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> INKY_CELESTIUM_SPIKE = REGISTRY.registerBlock("inky_celestium_spike", properties -> new InkyCelestiumSpikeBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> INKY_CELESTIUM_ANTENNA = REGISTRY.registerBlock("inky_celestium_antenna", properties -> new InkyCelestiumAntennaBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> ARID_SKY_LEVEL_0_CHEST = REGISTRY.registerBlock("arid_sky_level_0_chest", properties -> new AridSkyLevel0ChestBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> OPEN_ARID_SKY_LEVEL_0_CHEST = REGISTRY.registerBlock(
+      "open_arid_sky_level_0_chest", properties -> new OpenAridSkyLevel0ChestBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> ARID_SKY_LEVEL_2_CHEST = REGISTRY.registerBlock("arid_sky_level_2_chest", properties -> new AridSkyLevel2ChestBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> OPEN_ARID_SKY_LEVEL_2_CHEST = REGISTRY.registerBlock(
+      "open_arid_sky_level_2_chest", properties -> new OpenAridSkyLevel2ChestBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CLOUDSIUMM = REGISTRY.registerBlock("cloudsiumm", properties -> new CloudsiummBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE_MICELIUM = REGISTRY.registerBlock("grimstone_micelium", properties -> new GrimstoneMiceliumBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> ABYSS_GRASS = REGISTRY.registerBlock("abyss_grass", properties -> new AbyssGrassBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTINE_BLOCK = REGISTRY.registerBlock("celestine_block", properties -> new CelestineblockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SULFUR_BLOCK = REGISTRY.registerBlock("sulfur_block", properties -> new SulfurBlockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE_IRON_ORE = REGISTRY.registerBlock("grimstone_iron_ore", properties -> new GrimstoneIronBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE_GOLD_ORE = REGISTRY.registerBlock("grimstone_gold_ore", properties -> new GrimstoneGoldBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE_DIAMOND_ORE = REGISTRY.registerBlock("grimstone_diamond_ore", properties -> new GrimstoneDiamondsBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE_REDSTONE_ORE = REGISTRY.registerBlock("grimstone_redstone_ore", properties -> new GrimstoneRedstoneOreBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE_LAPIS_ORE = REGISTRY.registerBlock("grimstone_lapis_ore", properties -> new GrimstoneLapisOreBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GOLDEN_REWARD_DISPENCER = REGISTRY.registerBlock(
+      "golden_reward_dispencer", properties -> new GoldenRewardDispencerBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GOLDEN_FERN = REGISTRY.registerBlock("golden_fern", properties -> new GoldenFernBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_MUSHROOMS = REGISTRY.registerBlock("lavic_mushrooms", properties -> new LavicMushroomsBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_FERN = REGISTRY.registerBlock("glaciated_fern", properties -> new GlaciatedFernBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CHERRY_GRASS_BLOCK = REGISTRY.registerBlock("cherry_grass_block", properties -> new CherryGrassBlockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CHERRY_GRASS = REGISTRY.registerBlock("cherry_grass", properties -> new CherryGrassBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CHERRY_SHORT_GRASS = REGISTRY.registerBlock("cherry_short_grass", properties -> new CherryShortGrassBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CHERRY_MOSSY_SKYROCK = REGISTRY.registerBlock("cherry_mossy_skyrock", properties -> new CherryMossySkyrockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CHERRY_MOSSY_TILED_SKYROCK = REGISTRY.registerBlock(
+      "cherry_mossy_tiled_skyrock", properties -> new CherryMossyTiledSkyrockBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> STRIPPED_FIERY_WOOD = REGISTRY.registerBlock("stripped_fiery_wood", properties -> new StrippedFieryWoodBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> STRIPPED_GLACIATED_WOOD = REGISTRY.registerBlock(
+      "stripped_glaciated_wood", properties -> new StrippedGlaciatedWoodBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> STRIPPED_LAVIC_WOOD = REGISTRY.registerBlock("stripped_lavic_wood", properties -> new StrippedLavicWoodBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> INKY_MOSAIC = REGISTRY.registerBlock("inky_mosaic", properties -> new InkyMosaicBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> INKY_MOSAIC_STAIRS = REGISTRY.registerBlock("inky_mosaic_stairs", properties -> new InkyMosaicStairsBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> INKY_MOSAIC_SLAB = REGISTRY.registerBlock("inky_mosaic_slab", properties -> new InkyMosaicSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTIAL_LOG = REGISTRY.registerBlock("celestial_log", properties -> new CelestialLogBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTIAL_PLANKS = REGISTRY.registerBlock("celestial_planks", properties -> new CelestialPlanksBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTIAL_STAIRS = REGISTRY.registerBlock("celestial_stairs", properties -> new CelestialStairsBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTIAL_SLAB = REGISTRY.registerBlock("celestial_slab", properties -> new CelestialSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTIAL_FENCE = REGISTRY.registerBlock("celestial_fence", properties -> new CelestialFenceBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTIAL_DOOR = REGISTRY.registerBlock("celestial_door", properties -> new CelestialDoorBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTIAL_TRAPDOOR = REGISTRY.registerBlock("celestial_trapdoor", properties -> new CelestialTrapdoorBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTIAL_BUTTON = REGISTRY.registerBlock("celestial_button", properties -> new CelestialButtonBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTIAL_PRESSURE_PLATE = REGISTRY.registerBlock(
+      "celestial_pressure_plate", properties -> new CelestialPressurePlatesBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CHISELED_GRIMSTONE = REGISTRY.registerBlock("chiseled_grimstone", properties -> new ChiseledGrimstoneBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE_TILES = REGISTRY.registerBlock("grimstone_tiles", properties -> new GrimstoneTilesBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE_STAIRS = REGISTRY.registerBlock("grimstone_stairs", properties -> new GrimstoneStairsBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE_SLAB = REGISTRY.registerBlock("grimstone_slab", properties -> new GrimstoneSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE_WALL = REGISTRY.registerBlock("grimstone_wall", properties -> new GrimstoneWallBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> POLISHED_GRIMSTONE_STAIRS = REGISTRY.registerBlock(
+      "polished_grimstone_stairs", properties -> new PolishedGrimstoneStairsBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> POLISHED_GRIMSTONE_SLAB = REGISTRY.registerBlock(
+      "polished_grimstone_slab", properties -> new PolishedGrimstoneSlabBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE_BRICKS_STAIRS = REGISTRY.registerBlock(
+      "grimstone_bricks_stairs", properties -> new GrimstoneBricksStairsBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE_BRICKS_SLAB = REGISTRY.registerBlock("grimstone_bricks_slab", properties -> new GrimstoneBricksSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE_TILES_STAIRS = REGISTRY.registerBlock("grimstone_tiles_stairs", properties -> new GrimstoneTilesStairsBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE_TILES_SLAB = REGISTRY.registerBlock("grimstone_tiles_slab", properties -> new GrimstoneTilesSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GRIMSTONE_PILLAR = REGISTRY.registerBlock("grimstone_pillar", properties -> new GrimstonePillarBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTIAL_TREE_LEAVES = REGISTRY.registerBlock("celestial_tree_leaves", properties -> new CelestialTreeLeavesBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTIAL_WOOD = REGISTRY.registerBlock("celestial_wood", properties -> new CelestialWoodBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SHRINE_PLATE = REGISTRY.registerBlock("shrine_plate", properties -> new ShrinePlateBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SHRINE_WALL = REGISTRY.registerBlock("shrine_wall", properties -> new ShrineWallBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SHRINE_WALL_STAIRCASE = REGISTRY.registerBlock("shrine_wall_staircase", properties -> new ShrineWallStaircaseBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SHRINE_WALL_SLAB = REGISTRY.registerBlock("shrine_wall_slab", properties -> new ShrineWallSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SHRINE_TILES = REGISTRY.registerBlock("shrine_tiles", properties -> new ShrineTilesBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SHRINE_TILES_STAIRCASE = REGISTRY.registerBlock("shrine_tiles_staircase", properties -> new ShrineTilesStaircaseBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SHRINE_TILES_SLAB = REGISTRY.registerBlock("shrine_tiles_slab", properties -> new ShrineTilesSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SHRINE_WALL_BASE = REGISTRY.registerBlock("shrine_wall_base", properties -> new ShrineWallBaseBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SHRINE_SAND = REGISTRY.registerBlock("shrine_sand", properties -> new ShrineSandBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SHRINE_FLOOR = REGISTRY.registerBlock("shrine_floor", properties -> new ShrineFloorBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SHRINE_FLOOR_STAIRCASE = REGISTRY.registerBlock("shrine_floor_staircase", properties -> new ShrineFloorStaircaseBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SHRINE_FLOOR_SLAB = REGISTRY.registerBlock("shrine_floor_slab", properties -> new ShrineFloorSlabBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> GLACIATED_REWARD_DISPENSER = REGISTRY.registerBlock(
+      "glaciated_reward_dispenser", properties -> new GlaciatedRewardDispenserBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SWAMPY_GRASS_BLOCK = REGISTRY.registerBlock("swampy_grass_block", properties -> new SwampGrassBlockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> MOSSY_SWAMPY_SKYROCK = REGISTRY.registerBlock("mossy_swampy_skyrock", properties -> new MossySwampySkyrockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> MOSSY_SWAMPY_SKYROCK_BRICKS = REGISTRY.registerBlock(
+      "mossy_swampy_skyrock_bricks", properties -> new MossySwampySkyrockBricksBlock(properties)
+   , () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SWAMPY_GRASS = REGISTRY.registerBlock("swampy_grass", properties -> new SwampyGrassBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SWAMPY_BUSH = REGISTRY.registerBlock("swampy_bush", properties -> new SwampyBushBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SWAMPY_WATER_PLANT = REGISTRY.registerBlock("swampy_water_plant", properties -> new SwampyWaterPlantBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LAVIC_REWARD_DISPENSER = REGISTRY.registerBlock("lavic_reward_dispenser", properties -> new LavicRewardDispenserBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> ARID_REWARD_DISPENSER = REGISTRY.registerBlock("arid_reward_dispenser", properties -> new AridRewardDispenserBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> MECHANICAL_GEYSER = REGISTRY.registerBlock("mechanical_geyser", properties -> new MechanicalGeyserBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SULFUR_SPIKE = REGISTRY.registerBlock("sulfur_spike", properties -> new SulfurSpikeBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SULFUR_SAND = REGISTRY.registerBlock("sulfur_sand", properties -> new SulfurSandBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> POLISHED_BEDROCK = REGISTRY.registerBlock("polished_bedrock", properties -> new PolishedBedrockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> METALLIC_SILK_BLOCK = REGISTRY.registerBlock("metallic_silk_block", properties -> new MetallicSilkBlockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> CELESTINE_SPIKE = REGISTRY.registerBlock("celestine_spike", properties -> new CelestineSpikeBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SMALL_CELESTINE_SPIKE = REGISTRY.registerBlock("small_celestine_spike", properties -> new SmallCelestineSpikeBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> ABYSSAL_DOOR = REGISTRY.registerBlock("abyssal_door", properties -> new AbyssalDoorBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> WALKABLE_ABYSSAL_DOOR = REGISTRY.registerBlock("walkable_abyssal_door", properties -> new WalkableAbyssalDoorBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> PROTO_CHEST = REGISTRY.registerBlock("proto_chest", properties -> new ProtoChestBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> SHORT_ABYSS_GRASS = REGISTRY.registerBlock("short_abyss_grass", properties -> new ShortAbyssGrassBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
+   public static final DeferredHolder<Block, Block> LIGHTHOUSE_BLOCK = REGISTRY.registerBlock("lighthouse_block", properties -> new LighthouseBlockBlock(properties), () -> net.minecraft.world.level.block.state.BlockBehaviour.Properties.of());
 }

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "aaa"
+  ],
+  "key": {
+    "a": "flying_stuff:grimstone"
+  },
+  "result": {
+    "count": 6,
+    "id": "flying_stuff:grimstone_slab"
+  }
+}

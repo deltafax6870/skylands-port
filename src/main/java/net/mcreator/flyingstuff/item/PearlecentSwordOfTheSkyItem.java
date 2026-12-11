@@ -12,43 +12,18 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 
-public class PearlecentSwordOfTheSkyItem extends SwordItem {
-   public PearlecentSwordOfTheSkyItem() {
+public class PearlecentSwordOfTheSkyItem extends Item {
+   public PearlecentSwordOfTheSkyItem(net.minecraft.world.item.Item.Properties properties) {
       super(
-         new Tier() {
-            public int getUses() {
-               return 169;
-            }
 
-            public float getSpeed() {
-               return 2.0F;
-            }
-
-            public float getAttackDamageBonus() {
-               return 6.0F;
-            }
-
-            public TagKey<Block> getIncorrectBlocksForDrops() {
-               return BlockTags.INCORRECT_FOR_STONE_TOOL;
-            }
-
-            public int getEnchantmentValue() {
-               return 21;
-            }
-
-            public Ingredient getRepairIngredient() {
-               return Ingredient.of();
-            }
-         },
-         new Properties()
+         properties.sword(new ToolMaterial(BlockTags.INCORRECT_FOR_STONE_TOOL, 169, 2.0F, 6.0F, 21, net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("flying_stuff", "repairs/pearlecent_sword_of_the_sky"))), 0.0F, 0.0F)
             .fireResistant()
             .attributes(
                ItemAttributeModifiers.builder()
@@ -59,10 +34,9 @@ public class PearlecentSwordOfTheSkyItem extends SwordItem {
       );
    }
 
-   public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
-      boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
+   public void hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
+      super.hurtEnemy(itemstack, entity, sourceentity);
       PearlecentSwordOfTheSkyLivingEntityIsHitWithToolProcedure.execute(entity);
-      return retval;
    }
 
    public InteractionResult useOn(UseOnContext context) {

@@ -14,16 +14,16 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public class MoltenMetalBlock extends LiquidBlock {
-   public MoltenMetalBlock() {
+   public MoltenMetalBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
          (FlowingFluid)FlyingStuffModFluids.MOLTEN_METAL.get(),
-         Properties.of()
+         properties
             .mapColor(MapColor.FIRE)
             .strength(100.0F)
-            .hasPostProcess((bs, br, bp) -> true)
+            .postProcess((bs, br, bp) -> bp)
             .emissiveRendering((bs, br, bp) -> true)
             .lightLevel(s -> 15)
-            .noCollission()
+            .noCollision()
             .noLootTable()
             .liquid()
             .pushReaction(PushReaction.DESTROY)
@@ -32,8 +32,8 @@ public class MoltenMetalBlock extends LiquidBlock {
       );
    }
 
-   public void entityInside(BlockState blockstate, Level world, BlockPos pos, Entity entity) {
-      super.entityInside(blockstate, world, pos, entity);
+   public void entityInside(BlockState blockstate, Level world, BlockPos pos, Entity entity, net.minecraft.world.entity.InsideBlockEffectApplier effectApplier, boolean isPrecise) {
+      super.entityInside(blockstate, world, pos, entity, effectApplier, isPrecise);
       MoltenMetalMobplayerCollidesBlockProcedure.execute(entity);
    }
 }

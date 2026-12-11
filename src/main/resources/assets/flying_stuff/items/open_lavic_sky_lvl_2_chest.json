@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "flying_stuff:item/open_lavic_sky_lvl_2_chest",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Plane;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
@@ -16,11 +16,9 @@ import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorTy
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator.Context;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.EventBusSubscriber.Bus;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 @EventBusSubscriber(
-   bus = Bus.MOD
 )
 public class FlyingIslandsFruitDecorator extends CocoaDecorator {
    public static MapCodec<FlyingIslandsFruitDecorator> CODEC = MapCodec.unit(FlyingIslandsFruitDecorator::new);
@@ -30,7 +28,7 @@ public class FlyingIslandsFruitDecorator extends CocoaDecorator {
    public static void registerTreeDecorator(RegisterEvent event) {
       event.register(
          Registries.TREE_DECORATOR_TYPE,
-         registerHelper -> registerHelper.register(ResourceLocation.fromNamespaceAndPath("flying_stuff", "flying_islands_tree_fruit_decorator"), DECORATOR_TYPE)
+         registerHelper -> registerHelper.register(Identifier.fromNamespaceAndPath("flying_stuff", "flying_islands_tree_fruit_decorator"), DECORATOR_TYPE)
       );
    }
 

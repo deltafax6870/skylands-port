@@ -6,9 +6,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class CobbledGlaciatedSkyrockwallBlock extends WallBlock {
-   public CobbledGlaciatedSkyrockwallBlock() {
+   public CobbledGlaciatedSkyrockwallBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .instrument(NoteBlockInstrument.BASEDRUM)
             .sound(SoundType.STONE)
             .strength(1.05F, 10.5F)

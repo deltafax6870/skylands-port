@@ -1,10 +1,4 @@
 {
-  "ultrawarm": false,
-  "natural": false,
-  "piglin_safe": true,
-  "respawn_anchor_works": false,
-  "bed_works": true,
-  "has_raids": false,
   "has_skylight": false,
   "has_ceiling": true,
   "coordinate_scale": 1,
@@ -15,5 +9,20 @@
   "height": 384,
   "monster_spawn_light_level": 11,
   "monster_spawn_block_light_limit": 15,
-  "effects": "flying_stuff:under_ground"
+  "attributes": {
+    "minecraft:gameplay/water_evaporates": false,
+    "minecraft:gameplay/fast_lava": false,
+    "minecraft:gameplay/snow_golem_melts": false,
+    "minecraft:gameplay/piglins_zombify": false,
+    "minecraft:gameplay/can_start_raid": false,
+    "minecraft:gameplay/respawn_anchor_works": false,
+    "minecraft:gameplay/bed_rule": {
+      "can_set_spawn": "always",
+      "can_sleep": "when_dark",
+      "explodes": false
+    },
+    "minecraft:visual/cloud_height": -3000.0
+  },
+  "has_ender_dragon_fight": false,
+  "skybox": "none"
 }

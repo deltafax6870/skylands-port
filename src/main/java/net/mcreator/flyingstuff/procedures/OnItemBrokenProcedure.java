@@ -7,7 +7,7 @@ import net.mcreator.flyingstuff.init.FlyingStuffModParticleTypes;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -36,7 +36,7 @@ public class OnItemBrokenProcedure {
 
    private static void execute(@Nullable Event event, ItemStack itemstack, Player player, InteractionHand hand) {
       ItemStack sword = ItemStack.EMPTY;
-      if (itemstack.is(ItemTags.create(ResourceLocation.parse("flying_stuff:breaks_in_sword")))) {
+      if (itemstack.is(ItemTags.create(Identifier.parse("flying_stuff:breaks_in_sword")))) {
          sword = new ItemStack((ItemLike)FlyingStuffModItems.SWORD_OF_THE_SKY.get());
          sword.setCount(1);
          ItemEnchantments enchMap = itemstack.getAllEnchantments(player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT));
@@ -46,7 +46,7 @@ public class OnItemBrokenProcedure {
          }
 
          Level lvl = player.level();
-         RandomSource rand = lvl.random;
+         RandomSource rand = lvl.getRandom();
          lvl.addParticle(
             (ParticleOptions)FlyingStuffModParticleTypes.ITEM_BREAK.get(),
             player.getX(),

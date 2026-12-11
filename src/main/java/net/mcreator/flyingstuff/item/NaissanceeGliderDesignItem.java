@@ -10,12 +10,12 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
 
 public class NaissanceeGliderDesignItem extends Item {
-   public NaissanceeGliderDesignItem() {
-      super(new Properties().stacksTo(64).rarity(Rarity.UNCOMMON));
+   public NaissanceeGliderDesignItem(net.minecraft.world.item.Item.Properties properties) {
+      super(properties.stacksTo(64).rarity(Rarity.UNCOMMON));
    }
 
-   public void appendHoverText(ItemStack itemstack, TooltipContext context, List<Component> list, TooltipFlag flag) {
-      super.appendHoverText(itemstack, context, list, flag);
-      list.add(Component.literal("Naissancee Design By DeepCanionStudio"));
+   public void appendHoverText(ItemStack itemstack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> list, TooltipFlag flag) {
+      super.appendHoverText(itemstack, context, display, list, flag);
+      list.accept(Component.literal("Naissancee Design By DeepCanionStudio"));
    }
 }

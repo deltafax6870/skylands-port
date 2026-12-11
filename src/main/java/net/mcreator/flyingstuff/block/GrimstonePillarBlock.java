@@ -18,14 +18,15 @@ import net.minecraft.world.level.block.state.properties.Property;
 public class GrimstonePillarBlock extends Block {
    public static final EnumProperty<Axis> AXIS = BlockStateProperties.AXIS;
 
-   public GrimstonePillarBlock() {
+   public GrimstonePillarBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE).strength(1.3F, 10.0F).lightLevel(s -> 1).requiresCorrectToolForDrops()
+         properties.instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE).strength(1.3F, 10.0F).lightLevel(s -> 1).requiresCorrectToolForDrops()
       );
       this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue(AXIS, Axis.Y));
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 15;
    }
 

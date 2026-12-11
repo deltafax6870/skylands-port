@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "flying_stuff:glaciated_log",
+    "flying_stuff:glaciated_log",
+    "flying_stuff:glaciated_log",
+    "flying_stuff:glaciated_log"
+  ],
+  "result": {
+    "count": 3,
+    "id": "flying_stuff:glaciated_wood"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smithing_trim",
+  "addition": "#minecraft:trim_materials",
+  "base": "#minecraft:trimmable_armor",
+  "template": "flying_stuff:chain_armor_trim_smithing_template",
+  "pattern": "flying_stuff:chain"
+}

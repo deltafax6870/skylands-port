@@ -1,5 +1,5 @@
 {
-  "name": "flying_stuff:golden_village/center" ,
+  "name": "flying_stuff:golden_village/center",
   "fallback": "minecraft:empty",
   "elements": [
     {
@@ -11,6 +11,5 @@
         "processors": "minecraft:empty"
       }
     }
-   ]
-   
+  ]
 }

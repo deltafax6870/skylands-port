@@ -6,9 +6,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class LavicSkyrockWallsBlock extends WallBlock {
-   public LavicSkyrockWallsBlock() {
+   public LavicSkyrockWallsBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .instrument(NoteBlockInstrument.BASEDRUM)
             .sound(SoundType.STONE)
             .strength(1.1F, 12.0F)

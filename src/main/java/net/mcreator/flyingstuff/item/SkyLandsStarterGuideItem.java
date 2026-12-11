@@ -6,7 +6,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -18,12 +18,12 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.Level;
 
 public class SkyLandsStarterGuideItem extends Item {
-   public SkyLandsStarterGuideItem() {
-      super(new Properties().stacksTo(1).rarity(Rarity.COMMON));
+   public SkyLandsStarterGuideItem(net.minecraft.world.item.Item.Properties properties) {
+      super(properties.stacksTo(1).rarity(Rarity.COMMON));
    }
 
-   public InteractionResultHolder<ItemStack> use(Level world, final Player entity, final InteractionHand hand) {
-      InteractionResultHolder<ItemStack> ar = super.use(world, entity, hand);
+   public InteractionResult use(Level world, final Player entity, final InteractionHand hand) {
+      InteractionResult ar = super.use(world, entity, hand);
       if (entity instanceof ServerPlayer serverPlayer) {
          serverPlayer.openMenu(new MenuProvider() {
             public Component getDisplayName() {

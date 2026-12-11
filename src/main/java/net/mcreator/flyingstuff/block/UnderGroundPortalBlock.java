@@ -8,7 +8,7 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -19,12 +19,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 public class UnderGroundPortalBlock extends NetherPortalBlock {
-   public UnderGroundPortalBlock() {
+   public UnderGroundPortalBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of().noCollission().randomTicks().pushReaction(PushReaction.BLOCK).strength(-1.0F).sound(SoundType.GLASS).lightLevel(s -> 0).noLootTable()
+         properties.noCollision().randomTicks().pushReaction(PushReaction.BLOCK).strength(-1.0F).sound(SoundType.GLASS).lightLevel(s -> 0).noLootTable()
       );
    }
 
@@ -37,8 +36,6 @@ public class UnderGroundPortalBlock extends NetherPortalBlock {
          optional.get().createPortalBlocks();
       }
    }
-
-   @OnlyIn(Dist.CLIENT)
    public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
       for (int i = 0; i < 4; i++) {
          double px = (double)((float)pos.getX() + random.nextFloat());
@@ -64,9 +61,9 @@ public class UnderGroundPortalBlock extends NetherPortalBlock {
       if (!entity.level().isClientSide()) {
          if (entity.isOnPortalCooldown()) {
             entity.setPortalCooldown();
-         } else if (entity.level().dimension() != ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("flying_stuff:under_ground"))) {
+         } else if (entity.level().dimension() != ResourceKey.create(Registries.DIMENSION, Identifier.parse("flying_stuff:under_ground"))) {
             entity.setPortalCooldown();
-            this.teleportToDimension(entity, pos, ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("flying_stuff:under_ground")));
+            this.teleportToDimension(entity, pos, ResourceKey.create(Registries.DIMENSION, Identifier.parse("flying_stuff:under_ground")));
          } else {
             entity.setPortalCooldown();
             this.teleportToDimension(entity, pos, Level.OVERWORLD);
@@ -75,9 +72,9 @@ public class UnderGroundPortalBlock extends NetherPortalBlock {
    }
 
    private void teleportToDimension(Entity entity, BlockPos pos, ResourceKey<Level> destinationType) {
-      ServerLevel server = entity.getServer().getLevel(destinationType);
-      if (entity.canChangeDimensions(entity.level(), server)) {
-         entity.changeDimension(new UnderGroundTeleporter(server, pos).getTransition(entity));
+      ServerLevel server = entity.level().getServer().getLevel(destinationType);
+      if (entity.canTeleport(entity.level(), server)) {
+         entity.teleport(new UnderGroundTeleporter(server, pos).getTransition(entity));
       }
    }
 }

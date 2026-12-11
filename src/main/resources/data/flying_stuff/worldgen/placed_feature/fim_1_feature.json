@@ -1,35 +1,35 @@
 {
- "feature": "flying_stuff:fim_1_feature",
- "placement": [
-  {
-   "type": "minecraft:rarity_filter",
-   "chance": 130
-  },
-  {
-   "type": "minecraft:count",
-   "count": {
-    "type": "minecraft:uniform",
-    "max_inclusive": 3,
-    "min_inclusive": 1
-   }
-  },
-  {
-   "type": "minecraft:in_square"
-  },
-  {
-   "type": "minecraft:height_range",
-   "height": {
-    "type": "minecraft:uniform",
-    "min_inclusive": {
-     "absolute": 250
+  "feature": "flying_stuff:fim_1_feature",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 130
     },
-    "max_inclusive": {
-     "below_top": 170
+    {
+      "type": "minecraft:count",
+      "count": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 3,
+        "min_inclusive": 1
+      }
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": {
+          "absolute": 250
+        },
+        "max_inclusive": {
+          "below_top": 170
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
     }
-   }
-  },
-  {
-   "type": "minecraft:biome"
-  }
- ]
+  ]
 }

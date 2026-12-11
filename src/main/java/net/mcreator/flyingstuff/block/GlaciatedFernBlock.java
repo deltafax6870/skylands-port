@@ -12,14 +12,14 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public class GlaciatedFernBlock extends DoublePlantBlock {
-   public GlaciatedFernBlock() {
+   public GlaciatedFernBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .mapColor(MapColor.PLANT)
             .sound(SoundType.LARGE_AMETHYST_BUD)
             .instabreak()
             .lightLevel(s -> 10)
-            .noCollission()
+            .noCollision()
             .replaceable()
             .offsetType(OffsetType.XZ)
             .pushReaction(PushReaction.DESTROY)

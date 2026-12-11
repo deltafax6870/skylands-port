@@ -1,5 +1,5 @@
 {
-  "name": "flying_stuff:tower" ,
+  "name": "flying_stuff:tower",
   "fallback": "minecraft:empty",
   "elements": [
     {
@@ -39,5 +39,4 @@
       }
     }
   ]
-   
 }

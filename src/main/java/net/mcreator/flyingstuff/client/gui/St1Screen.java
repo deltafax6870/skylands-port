@@ -1,16 +1,17 @@
 package net.mcreator.flyingstuff.client.gui;
 
-import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.input.KeyEvent;
 import java.util.HashMap;
 import net.mcreator.flyingstuff.network.St1ButtonMessage;
 import net.mcreator.flyingstuff.world.inventory.St1Menu;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -27,36 +28,31 @@ public class St1Screen extends AbstractContainerScreen<St1Menu> {
    ImageButton imagebutton_arrowl;
 
    public St1Screen(St1Menu container, Inventory inventory, Component text) {
-      super(container, inventory, text);
+      super(container, inventory, text, 128, 196);
       this.world = container.world;
       this.x = container.x;
       this.y = container.y;
       this.z = container.z;
       this.entity = container.entity;
-      this.imageWidth = 128;
-      this.imageHeight = 196;
    }
 
-   public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
-      this.renderBackground(guiGraphics, mouseX, mouseY, partialTicks);
-      super.render(guiGraphics, mouseX, mouseY, partialTicks);
-      this.renderTooltip(guiGraphics, mouseX, mouseY);
+
+
+   public void extractBackground(GuiGraphicsExtractor guiGraphics, int gx, int gy, float partialTicks) {
+      super.extractBackground(guiGraphics, gx, gy, partialTicks);
+
+
+
+      guiGraphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("flying_stuff:textures/screens/page.png"), this.leftPos + 0, this.topPos + 0, 0.0F, 0.0F, 128, 196, 128, 196);
+
    }
 
-   protected void renderBg(GuiGraphics guiGraphics, float partialTicks, int gx, int gy) {
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-      RenderSystem.enableBlend();
-      RenderSystem.defaultBlendFunc();
-      guiGraphics.blit(ResourceLocation.parse("flying_stuff:textures/screens/page.png"), this.leftPos + 0, this.topPos + 0, 0.0F, 0.0F, 128, 196, 128, 196);
-      RenderSystem.disableBlend();
-   }
-
-   public boolean keyPressed(int key, int b, int c) {
-      if (key == 256) {
+   public boolean keyPressed(KeyEvent event) {
+      if (event.key() == 256) {
          this.minecraft.player.closeContainer();
          return true;
       } else {
-         return super.keyPressed(key, b, c);
+         return super.keyPressed(event);
       }
    }
 
@@ -64,7 +60,7 @@ public class St1Screen extends AbstractContainerScreen<St1Menu> {
       super.containerTick();
    }
 
-   protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+   protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
    }
 
    public void init() {
@@ -75,8 +71,8 @@ public class St1Screen extends AbstractContainerScreen<St1Menu> {
          22,
          18,
          new WidgetSprites(
-            ResourceLocation.parse("flying_stuff:textures/screens/atlas/imagebutton_arrowr.png"),
-            ResourceLocation.parse("flying_stuff:textures/screens/atlas/imagebutton_arrowr.png")
+            Identifier.parse("flying_stuff:textures/screens/atlas/imagebutton_arrowr.png"),
+            Identifier.parse("flying_stuff:textures/screens/atlas/imagebutton_arrowr.png")
          ),
          e -> {
          }
@@ -89,11 +85,11 @@ public class St1Screen extends AbstractContainerScreen<St1Menu> {
          22,
          18,
          new WidgetSprites(
-            ResourceLocation.parse("flying_stuff:textures/screens/atlas/imagebutton_arrowl.png"),
-            ResourceLocation.parse("flying_stuff:textures/screens/atlas/imagebutton_arrowl.png")
+            Identifier.parse("flying_stuff:textures/screens/atlas/imagebutton_arrowl.png"),
+            Identifier.parse("flying_stuff:textures/screens/atlas/imagebutton_arrowl.png")
          ),
          e -> {
-            PacketDistributor.sendToServer(new St1ButtonMessage(1, this.x, this.y, this.z), new CustomPacketPayload[0]);
+            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new St1ButtonMessage(1, this.x, this.y, this.z), new CustomPacketPayload[0]);
             St1ButtonMessage.handleButtonAction(this.entity, 1, this.x, this.y, this.z);
          }
       );

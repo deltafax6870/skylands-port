@@ -9,11 +9,12 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class SkySandstoneBrickSlabsBlock extends SlabBlock {
-   public SkySandstoneBrickSlabsBlock() {
-      super(Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE).strength(0.8F, 7.0F).requiresCorrectToolForDrops().dynamicShape());
+   public SkySandstoneBrickSlabsBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE).strength(0.8F, 7.0F).requiresCorrectToolForDrops().dynamicShape());
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 0;
    }
 }

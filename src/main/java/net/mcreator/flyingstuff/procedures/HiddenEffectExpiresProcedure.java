@@ -8,8 +8,8 @@ import net.minecraft.world.entity.player.Player;
 
 public class HiddenEffectExpiresProcedure {
    public static void execute(Entity entity) {
-      if (entity != null && entity instanceof Player && !entity.level().isClientSide() && entity.getServer() != null) {
-         entity.getServer()
+      if (entity != null && entity instanceof Player && !entity.level().isClientSide() && entity.level().getServer() != null) {
+         entity.level().getServer()
             .getCommands()
             .performPrefixedCommand(
                new CommandSourceStack(
@@ -17,7 +17,7 @@ public class HiddenEffectExpiresProcedure {
                   entity.position(),
                   entity.getRotationVector(),
                   entity.level() instanceof ServerLevel ? (ServerLevel)entity.level() : null,
-                  4,
+                  net.minecraft.server.permissions.PermissionSet.ALL_PERMISSIONS,
                   entity.getName().getString(),
                   entity.getDisplayName(),
                   entity.level().getServer(),

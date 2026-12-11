@@ -11,15 +11,17 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class FloatGrapePlantBlock extends Block {
-   public FloatGrapePlantBlock() {
-      super(Properties.of().sound(SoundType.GRASS).strength(0.15F, 1.0F).noCollission().noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
+   public FloatGrapePlantBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.sound(SoundType.GRASS).strength(0.15F, 1.0F).noCollision().noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
    }
 
-   public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+   @Override
+   public boolean propagatesSkylightDown(BlockState state) {
       return true;
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 0;
    }
 

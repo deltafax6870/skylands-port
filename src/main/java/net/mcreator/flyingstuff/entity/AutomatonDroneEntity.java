@@ -3,7 +3,7 @@ package net.mcreator.flyingstuff.entity;
 import net.mcreator.flyingstuff.init.FlyingStuffModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
@@ -29,7 +29,7 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.ThrownPotion;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThrownPotion;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
@@ -78,24 +78,24 @@ public class AutomatonDroneEntity extends Monster implements RangedAttackMob {
 
    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
       super.dropCustomDeathLoot(level, source, recentlyHit);
-      this.spawnAtLocation(new ItemStack((ItemLike)FlyingStuffModItems.CELESTIUM.get()));
+      this.spawnAtLocation(level, new ItemStack((ItemLike)FlyingStuffModItems.CELESTIUM.get()));
    }
 
    public SoundEvent getHurtSound(DamageSource ds) {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.generic.hurt"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.generic.hurt"));
    }
 
    public SoundEvent getDeathSound() {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.generic.death"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.generic.death"));
    }
 
    public boolean causeFallDamage(float l, float d, DamageSource source) {
       return false;
    }
 
-   public boolean hurt(DamageSource damagesource, float amount) {
-      if (!(damagesource.getDirectEntity() instanceof ThrownPotion) && !(damagesource.getDirectEntity() instanceof AreaEffectCloud)) {
-         return damagesource.is(DamageTypes.FALL) ? false : super.hurt(damagesource, amount);
+   public boolean hurtServer(net.minecraft.server.level.ServerLevel serverLevel, DamageSource damagesource, float amount) {
+      if (!(damagesource.getDirectEntity() instanceof AbstractThrownPotion) && !(damagesource.getDirectEntity() instanceof AreaEffectCloud)) {
+         return damagesource.is(DamageTypes.FALL) ? false : super.hurtServer(serverLevel, damagesource, amount);
       } else {
          return false;
       }

@@ -1,19 +1,14 @@
 package net.mcreator.flyingstuff.procedures;
 
-import dev.kosmx.playerAnim.api.layered.IAnimation;
-import dev.kosmx.playerAnim.api.layered.ModifierLayer;
-import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationAccess;
-import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationRegistry;
 import javax.annotation.Nullable;
 import net.mcreator.flyingstuff.init.FlyingStuffModBlocks;
 import net.mcreator.flyingstuff.init.FlyingStuffModEnchantments;
 import net.mcreator.flyingstuff.init.FlyingStuffModItems;
 import net.mcreator.flyingstuff.network.FlyingStuffModVariables;
-import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -45,19 +40,13 @@ public class GliderItemInHandTickProcedure {
             || (entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() != FlyingStuffModItems.GLIDER.get()) {
             entity.setNoGravity(false);
             if (((FlyingStuffModVariables.PlayerVariables)entity.getData(FlyingStuffModVariables.PLAYER_VARIABLES.get())).is_gliding) {
-               if (world.isClientSide() && entity instanceof AbstractClientPlayer player) {
-                  ModifierLayer<IAnimation> animation = (ModifierLayer<IAnimation>)PlayerAnimationAccess.getPlayerAssociatedData(player)
-                     .get(ResourceLocation.fromNamespaceAndPath("flying_stuff", "player_animation"));
-                  if (animation != null) {
-                     animation.setAnimation(
-                        PlayerAnimationRegistry.getAnimation(ResourceLocation.fromNamespaceAndPath("flying_stuff", "freefalltransition")).playAnimation()
-                     );
-                  }
+               if (world.isClientSide() && entity instanceof Player player) {
+                  net.mcreator.flyingstuff.client.animation.SkyPlayerAnimations.play(player, Identifier.fromNamespaceAndPath("flying_stuff", "freefalltransition"), true);
                }
 
                if (!world.isClientSide() && entity instanceof Player) {
                   PacketDistributor.sendToAllPlayers(
-                     new SetupPlayerAnimationProcedure.FlyingStuffModAnimationMessage(Component.literal("freefalltransition"), entity.getId(), true),
+                     new net.mcreator.flyingstuff.network.PlayerAnimationMessage(Component.literal("freefalltransition"), entity.getId(), true),
                      new CustomPacketPayload[0]
                   );
                }
@@ -90,19 +79,13 @@ public class GliderItemInHandTickProcedure {
             );
             capability.is_freefall = _setval;
             capability.syncPlayerVariables(entity);
-            if (world.isClientSide() && entity instanceof AbstractClientPlayer playerx) {
-               ModifierLayer<IAnimation> animation = (ModifierLayer<IAnimation>)PlayerAnimationAccess.getPlayerAssociatedData(playerx)
-                  .get(ResourceLocation.fromNamespaceAndPath("flying_stuff", "player_animation"));
-               if (animation != null) {
-                  animation.setAnimation(
-                     PlayerAnimationRegistry.getAnimation(ResourceLocation.fromNamespaceAndPath("flying_stuff", "animation.player.glide")).playAnimation()
-                  );
+            if (world.isClientSide() && entity instanceof Player playerx) {
+                  net.mcreator.flyingstuff.client.animation.SkyPlayerAnimations.play(playerx, Identifier.fromNamespaceAndPath("flying_stuff", "animation.player.glide"), true);
                }
-            }
 
             if (!world.isClientSide() && entity instanceof Player) {
                PacketDistributor.sendToAllPlayers(
-                  new SetupPlayerAnimationProcedure.FlyingStuffModAnimationMessage(Component.literal("animation.player.glide"), entity.getId(), true),
+                  new net.mcreator.flyingstuff.network.PlayerAnimationMessage(Component.literal("animation.player.glide"), entity.getId(), true),
                   new CustomPacketPayload[0]
                );
             }

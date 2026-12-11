@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "flying_stuff:celestium",
+  "base": "flying_stuff:sword_of_the_sky",
+  "addition": "flying_stuff:celestium",
+  "result": {
+    "id": "flying_stuff:verdant_sword_of_the_sky"
+  }
+}

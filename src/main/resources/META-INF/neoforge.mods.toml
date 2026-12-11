@@ -1,24 +1,52 @@
 modLoader="javafml"
-loaderVersion="[4,)"
+loaderVersion="[11,)"
 license="MIT License"
 
 [[mods]]
 modId="flying_stuff"
-version="0.6.1-port-1.21.1-source-worldgen1"
+version="0.6.1-port-26.1.2-SNAPSHOT"
 displayName="Sky Lands"
 authors="DeepCanionStudio"
-description='''Sky Lands ported to NeoForge 1.21.1.'''
+description='''Sky Lands ported to NeoForge 26.1.2.'''
 
 [[dependencies.flying_stuff]]
 modId="neoforge"
 type="required"
-versionRange="[21.1.0,)"
+versionRange="[26.1.2.122,)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.flying_stuff]]
 modId="minecraft"
 type="required"
-versionRange="[1.21.1,1.22)"
+versionRange="[26.1.2]"
 ordering="NONE"
+side="BOTH"
+
+[[dependencies.flying_stuff]]
+modId="geckolib"
+type="required"
+versionRange="[5.5.2,6)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.flying_stuff]]
+modId="terrablender"
+type="required"
+versionRange="[26.1.2.0.3,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.flying_stuff]]
+modId="cloth_config"
+type="required"
+versionRange="[26.1.154,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.flying_stuff]]
+modId="player_animation_library"
+type="required"
+versionRange="[1.2.8,)"
+ordering="AFTER"
 side="BOTH"

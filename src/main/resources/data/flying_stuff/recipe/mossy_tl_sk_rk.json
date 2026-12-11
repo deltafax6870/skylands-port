@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "flying_stuff:fiery_leaves",
+    "flying_stuff:tiled_skyrock"
+  ],
+  "result": {
+    "count": 1,
+    "id": "flying_stuff:mossy_tiled_skyrock"
+  }
+}

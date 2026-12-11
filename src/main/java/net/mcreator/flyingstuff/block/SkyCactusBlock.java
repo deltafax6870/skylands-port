@@ -14,15 +14,17 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class SkyCactusBlock extends Block {
-   public SkyCactusBlock() {
-      super(Properties.of().sound(SoundType.BAMBOO).strength(0.9F, 5.0F).noOcclusion().randomTicks().isRedstoneConductor((bs, br, bp) -> false));
+   public SkyCactusBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.sound(SoundType.BAMBOO).strength(0.9F, 5.0F).noOcclusion().randomTicks().isRedstoneConductor((bs, br, bp) -> false));
    }
 
-   public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+   @Override
+   public boolean propagatesSkylightDown(BlockState state) {
       return true;
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 0;
    }
 

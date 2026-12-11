@@ -1,14 +1,9 @@
 package net.mcreator.flyingstuff.procedures;
 
-import dev.kosmx.playerAnim.api.layered.IAnimation;
-import dev.kosmx.playerAnim.api.layered.ModifierLayer;
-import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationAccess;
-import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationRegistry;
 import net.mcreator.flyingstuff.network.FlyingStuffModVariables;
-import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.LevelAccessor;
@@ -29,19 +24,13 @@ public class FreefallOnKeyPressedProcedure {
                capability = (FlyingStuffModVariables.PlayerVariables)entity.getData(FlyingStuffModVariables.PLAYER_VARIABLES.get());
                capability.was_freefall = _setval;
                capability.syncPlayerVariables(entity);
-               if (world.isClientSide() && entity instanceof AbstractClientPlayer player) {
-                  ModifierLayer<IAnimation> animation = (ModifierLayer<IAnimation>)PlayerAnimationAccess.getPlayerAssociatedData(player)
-                     .get(ResourceLocation.fromNamespaceAndPath("flying_stuff", "player_animation"));
-                  if (animation != null) {
-                     animation.setAnimation(
-                        PlayerAnimationRegistry.getAnimation(ResourceLocation.fromNamespaceAndPath("flying_stuff", "freefall")).playAnimation()
-                     );
-                  }
+               if (world.isClientSide() && entity instanceof Player player) {
+                  net.mcreator.flyingstuff.client.animation.SkyPlayerAnimations.play(player, Identifier.fromNamespaceAndPath("flying_stuff", "freefall"), true);
                }
 
                if (!world.isClientSide() && entity instanceof Player) {
                   PacketDistributor.sendToAllPlayers(
-                     new SetupPlayerAnimationProcedure.FlyingStuffModAnimationMessage(Component.literal("freefall"), entity.getId(), true),
+                     new net.mcreator.flyingstuff.network.PlayerAnimationMessage(Component.literal("freefall"), entity.getId(), true),
                      new CustomPacketPayload[0]
                   );
                }
@@ -52,19 +41,13 @@ public class FreefallOnKeyPressedProcedure {
                }
             }
          } else {
-            if (world.isClientSide() && entity instanceof AbstractClientPlayer playerx) {
-               ModifierLayer<IAnimation> animation = (ModifierLayer<IAnimation>)PlayerAnimationAccess.getPlayerAssociatedData(playerx)
-                  .get(ResourceLocation.fromNamespaceAndPath("flying_stuff", "player_animation"));
-               if (animation != null) {
-                  animation.setAnimation(
-                     PlayerAnimationRegistry.getAnimation(ResourceLocation.fromNamespaceAndPath("flying_stuff", "freefalltransition")).playAnimation()
-                  );
+            if (world.isClientSide() && entity instanceof Player playerx) {
+                  net.mcreator.flyingstuff.client.animation.SkyPlayerAnimations.play(playerx, Identifier.fromNamespaceAndPath("flying_stuff", "freefalltransition"), true);
                }
-            }
 
             if (!world.isClientSide() && entity instanceof Player) {
                PacketDistributor.sendToAllPlayers(
-                  new SetupPlayerAnimationProcedure.FlyingStuffModAnimationMessage(Component.literal("freefalltransition"), entity.getId(), true),
+                  new net.mcreator.flyingstuff.network.PlayerAnimationMessage(Component.literal("freefalltransition"), entity.getId(), true),
                   new CustomPacketPayload[0]
                );
             }

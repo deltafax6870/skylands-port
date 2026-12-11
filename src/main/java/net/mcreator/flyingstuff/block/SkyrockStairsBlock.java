@@ -10,10 +10,10 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class SkyrockStairsBlock extends StairBlock {
-   public SkyrockStairsBlock() {
+   public SkyrockStairsBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
          Blocks.AIR.defaultBlockState(),
-         Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE).strength(1.35F, 12.0F).requiresCorrectToolForDrops().dynamicShape()
+         properties.instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE).strength(1.35F, 12.0F).requiresCorrectToolForDrops().dynamicShape()
       );
    }
 
@@ -25,7 +25,8 @@ public class SkyrockStairsBlock extends StairBlock {
       return false;
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 2;
    }
 }

@@ -10,13 +10,15 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.common.util.INBTSerializable;
+import net.neoforged.neoforge.common.util.ValueIOSerializable;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.Clone;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent;
@@ -65,7 +67,6 @@ public class FlyingStuffModVariables {
 
       @SubscribeEvent
       public static void clonePlayer(Clone event) {
-         event.getOriginal().revive();
          FlyingStuffModVariables.PlayerVariables original = (FlyingStuffModVariables.PlayerVariables)event.getOriginal()
             .getData(FlyingStuffModVariables.PLAYER_VARIABLES.get());
          FlyingStuffModVariables.PlayerVariables clone = (FlyingStuffModVariables.PlayerVariables)event.getEntity()
@@ -81,7 +82,7 @@ public class FlyingStuffModVariables {
       }
    }
 
-   public static class PlayerVariables implements INBTSerializable<CompoundTag> {
+   public static class PlayerVariables implements ValueIOSerializable {
       public boolean is_freefall = false;
       public boolean is_gliding = false;
       public boolean was_freefall = false;
@@ -101,24 +102,22 @@ public class FlyingStuffModVariables {
          }
       }
 
-      public CompoundTag serializeNBT(Provider provider) {
-         CompoundTag nbt = new CompoundTag();
+      public void serialize(ValueOutput nbt) {
          nbt.putBoolean("is_freefall", this.is_freefall);
          nbt.putBoolean("is_gliding", this.is_gliding);
          nbt.putBoolean("was_freefall", this.was_freefall);
          nbt.putBoolean("is_fast_freefalling", this.is_fast_freefalling);
          nbt.putDouble("gliding_stamina", this.gliding_stamina);
          nbt.putBoolean("is_on_stamina_cooldown", this.is_on_stamina_cooldown);
-         return nbt;
       }
 
-      public void deserializeNBT(Provider provider, CompoundTag nbt) {
-         this.is_freefall = nbt.getBoolean("is_freefall");
-         this.is_gliding = nbt.getBoolean("is_gliding");
-         this.was_freefall = nbt.getBoolean("was_freefall");
-         this.is_fast_freefalling = nbt.getBoolean("is_fast_freefalling");
-         this.gliding_stamina = nbt.getDouble("gliding_stamina");
-         this.is_on_stamina_cooldown = nbt.getBoolean("is_on_stamina_cooldown");
+      public void deserialize(ValueInput nbt) {
+         this.is_freefall = nbt.getBooleanOr("is_freefall", false);
+         this.is_gliding = nbt.getBooleanOr("is_gliding", false);
+         this.was_freefall = nbt.getBooleanOr("was_freefall", false);
+         this.is_fast_freefalling = nbt.getBooleanOr("is_fast_freefalling", false);
+         this.gliding_stamina = nbt.getDoubleOr("gliding_stamina", 5.0);
+         this.is_on_stamina_cooldown = nbt.getBooleanOr("is_on_stamina_cooldown", false);
       }
    }
 
@@ -126,7 +125,7 @@ public class FlyingStuffModVariables {
       boolean is_freefall, boolean is_gliding, boolean was_freefall, boolean is_fast_freefalling, double gliding_stamina, boolean is_on_stamina_cooldown
    ) implements CustomPacketPayload {
       public static final Type<FlyingStuffModVariables.PlayerVariablesSyncMessage> TYPE = new Type(
-         ResourceLocation.fromNamespaceAndPath("flying_stuff", "player_variables")
+         Identifier.fromNamespaceAndPath("flying_stuff", "player_variables")
       );
       public static final StreamCodec<RegistryFriendlyByteBuf, FlyingStuffModVariables.PlayerVariablesSyncMessage> STREAM_CODEC = StreamCodec.composite(
          ByteBufCodecs.BOOL,

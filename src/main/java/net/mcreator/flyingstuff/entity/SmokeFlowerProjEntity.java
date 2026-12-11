@@ -4,25 +4,20 @@ import net.mcreator.flyingstuff.init.FlyingStuffModEntities;
 import net.mcreator.flyingstuff.init.FlyingStuffModItems;
 import net.mcreator.flyingstuff.procedures.SmokeflowerProjProjectileHitsBlockProcedure;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
-@OnlyIn(
-   value = Dist.CLIENT,
-   _interface = ItemSupplier.class
-)
 public class SmokeFlowerProjEntity extends AbstractArrow implements ItemSupplier {
    public static final ItemStack PROJECTILE_ITEM = new ItemStack((ItemLike)FlyingStuffModItems.SMOKE_FLOWER.get());
 
@@ -37,8 +32,6 @@ public class SmokeFlowerProjEntity extends AbstractArrow implements ItemSupplier
    public SmokeFlowerProjEntity(EntityType<? extends SmokeFlowerProjEntity> type, LivingEntity entity, Level world) {
       super(type, entity, world, PROJECTILE_ITEM, PROJECTILE_ITEM);
    }
-
-   @OnlyIn(Dist.CLIENT)
    public ItemStack getItem() {
       return PROJECTILE_ITEM;
    }
@@ -61,7 +54,7 @@ public class SmokeFlowerProjEntity extends AbstractArrow implements ItemSupplier
 
    public void tick() {
       super.tick();
-      if (this.inGround) {
+      if (this.isInGround()) {
          this.discard();
       }
    }
@@ -84,7 +77,7 @@ public class SmokeFlowerProjEntity extends AbstractArrow implements ItemSupplier
          entity.getX(),
          entity.getY(),
          entity.getZ(),
-         (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.arrow.shoot")),
+         (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.arrow.shoot")),
          SoundSource.PLAYERS,
          1.0F,
          1.0F / (random.nextFloat() * 0.5F + 1.0F) + power / 2.0F
@@ -110,7 +103,7 @@ public class SmokeFlowerProjEntity extends AbstractArrow implements ItemSupplier
             entity.getX(),
             entity.getY(),
             entity.getZ(),
-            (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.arrow.shoot")),
+            (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.arrow.shoot")),
             SoundSource.PLAYERS,
             1.0F,
             1.0F / (RandomSource.create().nextFloat() * 0.5F + 1.0F)

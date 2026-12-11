@@ -10,8 +10,8 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
 
 public class DragonArmorTrimSmithingTemplateItem extends Item {
-   public DragonArmorTrimSmithingTemplateItem() {
-      super(new Properties().stacksTo(64).rarity(Rarity.UNCOMMON));
+   public DragonArmorTrimSmithingTemplateItem(net.minecraft.world.item.Item.Properties properties) {
+      super(properties.stacksTo(64).rarity(Rarity.UNCOMMON));
    }
 
    public boolean hasCraftingRemainingItem() {
@@ -22,8 +22,8 @@ public class DragonArmorTrimSmithingTemplateItem extends Item {
       return new ItemStack(this);
    }
 
-   public void appendHoverText(ItemStack itemstack, TooltipContext context, List<Component> list, TooltipFlag flag) {
-      super.appendHoverText(itemstack, context, list, flag);
-      list.add(Component.literal("Dragon Armor Trim"));
+   public void appendHoverText(ItemStack itemstack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> list, TooltipFlag flag) {
+      super.appendHoverText(itemstack, context, display, list, flag);
+      list.accept(Component.literal("Dragon Armor Trim"));
    }
 }

@@ -9,11 +9,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 
 public class MetallicSilkBlockBlock extends Block {
-   public MetallicSilkBlockBlock() {
-      super(Properties.of().ignitedByLava().sound(SoundType.SHROOMLIGHT).strength(1.8F, 16.0F).noCollission().speedFactor(0.3F));
+   public MetallicSilkBlockBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.ignitedByLava().sound(SoundType.SHROOMLIGHT).strength(1.8F, 16.0F).noCollision().speedFactor(0.3F));
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 10;
    }
 

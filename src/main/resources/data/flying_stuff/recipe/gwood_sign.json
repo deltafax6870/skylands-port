@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "aaa",
+    "aaa",
+    " b "
+  ],
+  "key": {
+    "a": "flying_stuff:glaciated_planks",
+    "b": "minecraft:stick"
+  },
+  "result": {
+    "count": 3,
+    "id": "flying_stuff:glaciated_sign"
+  }
+}

@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 public class SmokeFlowerPlayerFinishesUsingItemProcedure {
    public static void execute(Entity entity, ItemStack itemstack) {
       if (entity != null && entity instanceof Player _player) {
-         _player.getCooldowns().addCooldown(itemstack.getItem(), 60);
+         _player.getCooldowns().addCooldown(itemstack, 60);
       }
    }
 }

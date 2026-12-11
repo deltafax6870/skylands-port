@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "flying_stuff:item/abyssal_door",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

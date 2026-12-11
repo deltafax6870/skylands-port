@@ -7,7 +7,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.SynchedEntityData.Builder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
@@ -27,18 +27,17 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.PlayState;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
-import software.bernie.geckolib.animation.AnimationController.State;
-import software.bernie.geckolib.util.GeckoLibUtil;
+import com.geckolib.animatable.GeoEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.state.AnimationTest;
+import com.geckolib.animation.object.PlayState;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import com.geckolib.util.GeckoLibUtil;
 
 public class ArtificialAracnidEntity extends Monster implements GeoEntity {
    public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(ArtificialAracnidEntity.class, EntityDataSerializers.BOOLEAN);
@@ -86,14 +85,14 @@ public class ArtificialAracnidEntity extends Monster implements GeoEntity {
    }
 
    public SoundEvent getHurtSound(DamageSource ds) {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.generic.hurt"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.generic.hurt"));
    }
 
    public SoundEvent getDeathSound() {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.generic.death"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.generic.death"));
    }
 
-   public boolean hurt(DamageSource source, float amount) {
+   public boolean hurtServer(net.minecraft.server.level.ServerLevel serverLevel, DamageSource source, float amount) {
       if (source.getDirectEntity() instanceof AbstractArrow) {
          return false;
       } else if (source.is(DamageTypes.DROWN)) {
@@ -101,19 +100,19 @@ public class ArtificialAracnidEntity extends Monster implements GeoEntity {
       } else if (source.is(DamageTypes.WITHER)) {
          return false;
       } else {
-         return source.is(DamageTypes.WITHER_SKULL) ? false : super.hurt(source, amount);
+         return source.is(DamageTypes.WITHER_SKULL) ? false : super.hurtServer(serverLevel, source, amount);
       }
    }
 
-   public void addAdditionalSaveData(CompoundTag compound) {
+   public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
       super.addAdditionalSaveData(compound);
       compound.putString("Texture", this.getTexture());
    }
 
-   public void readAdditionalSaveData(CompoundTag compound) {
+   public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
       super.readAdditionalSaveData(compound);
-      if (compound.contains("Texture")) {
-         this.setTexture(compound.getString("Texture"));
+      if (compound.getString("Texture").isPresent()) {
+         this.setTexture(compound.getStringOr("Texture", ""));
       }
    }
 
@@ -144,27 +143,28 @@ public class ArtificialAracnidEntity extends Monster implements GeoEntity {
       return builder.add(Attributes.KNOCKBACK_RESISTANCE, 0.4);
    }
 
-   private PlayState movementPredicate(AnimationState event) {
+   private PlayState movementPredicate(AnimationTest<ArtificialAracnidEntity> event) {
       if (!this.animationprocedure.equals("empty")) {
          return PlayState.STOP;
       } else {
-         return !event.isMoving() && event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F
+         return !event.isMoving()
             ? event.setAndContinue(RawAnimation.begin().thenLoop("idle"))
             : event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
       }
    }
 
-   private PlayState procedurePredicate(AnimationState event) {
-      if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == State.STOPPED) {
-         event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-         if (event.getController().getAnimationState() == State.STOPPED) {
-            this.animationprocedure = "empty";
-            event.getController().forceAnimationReset();
-         }
-      } else if (this.animationprocedure.equals("empty")) {
+   private PlayState procedurePredicate(AnimationTest<ArtificialAracnidEntity> event) {
+      if (this.animationprocedure.equals("empty")) {
          return PlayState.STOP;
       }
-
+      RawAnimation requested = RawAnimation.begin().thenPlay(this.animationprocedure);
+      if (!event.isCurrentAnimation(requested)) {
+         event.setAnimation(requested);
+      } else if (event.controller().hasAnimationFinished()) {
+         this.animationprocedure = "empty";
+         event.controller().reset();
+         return PlayState.STOP;
+      }
       return PlayState.CONTINUE;
    }
 
@@ -172,7 +172,9 @@ public class ArtificialAracnidEntity extends Monster implements GeoEntity {
       this.deathTime++;
       if (this.deathTime == 20) {
          this.remove(RemovalReason.KILLED);
-         this.dropExperience(this.getLastHurtByMob());
+         if (this.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.dropExperience(serverLevel, this.getLastHurtByMob());
+         }
       }
    }
 
@@ -185,8 +187,8 @@ public class ArtificialAracnidEntity extends Monster implements GeoEntity {
    }
 
    public void registerControllers(ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "movement", 4, this::movementPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 4, this::procedurePredicate)});
+      data.add(new AnimationController[]{new AnimationController<ArtificialAracnidEntity>( "movement", 4, this::movementPredicate)});
+      data.add(new AnimationController[]{new AnimationController<ArtificialAracnidEntity>( "procedure", 4, this::procedurePredicate)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

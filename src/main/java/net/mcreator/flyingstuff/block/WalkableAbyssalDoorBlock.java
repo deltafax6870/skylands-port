@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -34,22 +34,22 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class WalkableAbyssalDoorBlock extends BaseEntityBlock implements EntityBlock {
    public static final MapCodec<WalkableAbyssalDoorBlock> CODEC = RecordCodecBuilder.mapCodec(
       instance -> instance.group(Properties.CODEC.fieldOf("properties").forGetter(BlockBehaviour::properties))
-            .apply(instance, props -> new WalkableAbyssalDoorBlock())
+            .apply(instance, props -> new WalkableAbyssalDoorBlock(props))
    );
    public static final IntegerProperty ANIMATION = IntegerProperty.create("animation", 0, 2);
-   public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+   public static final EnumProperty<net.minecraft.core.Direction> FACING = HorizontalDirectionalBlock.FACING;
 
    public MapCodec<WalkableAbyssalDoorBlock> codec() {
       return CODEC;
    }
 
-   public WalkableAbyssalDoorBlock() {
-      super(Properties.of().sound(SoundType.METAL).strength(-1.0F, 3600000.0F).noCollission().noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
+   public WalkableAbyssalDoorBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.sound(SoundType.METAL).strength(-1.0F, 3600000.0F).noCollision().noOcclusion().isRedstoneConductor((bs, br, bp) -> false));
       this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue(FACING, Direction.NORTH));
    }
 
    public RenderShape getRenderShape(BlockState state) {
-      return RenderShape.ENTITYBLOCK_ANIMATED;
+      return RenderShape.INVISIBLE;
    }
 
    @Nullable
@@ -57,11 +57,13 @@ public class WalkableAbyssalDoorBlock extends BaseEntityBlock implements EntityB
       return ((BlockEntityType)FlyingStuffModBlockEntities.WALKABLE_ABYSSAL_DOOR.get()).create(blockPos, blockState);
    }
 
-   public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+   @Override
+   public boolean propagatesSkylightDown(BlockState state) {
       return true;
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 0;
    }
 

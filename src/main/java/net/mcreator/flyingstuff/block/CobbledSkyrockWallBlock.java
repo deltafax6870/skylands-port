@@ -9,9 +9,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class CobbledSkyrockWallBlock extends WallBlock {
-   public CobbledSkyrockWallBlock() {
+   public CobbledSkyrockWallBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .instrument(NoteBlockInstrument.BASEDRUM)
             .sound(SoundType.STONE)
             .strength(1.2F, 11.0F)
@@ -21,7 +21,8 @@ public class CobbledSkyrockWallBlock extends WallBlock {
       );
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 2;
    }
 }

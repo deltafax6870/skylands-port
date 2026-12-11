@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "flying_stuff:inky_mosaic",
+    "flying_stuff:inky_mosaic",
+    "flying_stuff:inky_mosaic"
+  ],
+  "result": {
+    "count": 6,
+    "id": "flying_stuff:inky_mosaic_slab"
+  }
+}

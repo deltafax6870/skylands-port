@@ -10,8 +10,8 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
 
 public class SmithingTemplateUpgradeOfTheSkyItem extends Item {
-   public SmithingTemplateUpgradeOfTheSkyItem() {
-      super(new Properties().stacksTo(64).fireResistant().rarity(Rarity.EPIC));
+   public SmithingTemplateUpgradeOfTheSkyItem(net.minecraft.world.item.Item.Properties properties) {
+      super(properties.stacksTo(64).fireResistant().rarity(Rarity.EPIC));
    }
 
    public boolean hasCraftingRemainingItem() {
@@ -22,9 +22,9 @@ public class SmithingTemplateUpgradeOfTheSkyItem extends Item {
       return new ItemStack(this);
    }
 
-   public void appendHoverText(ItemStack itemstack, TooltipContext context, List<Component> list, TooltipFlag flag) {
-      super.appendHoverText(itemstack, context, list, flag);
-      list.add(Component.literal("Made with ancient materials that no longer exist"));
-      list.add(Component.literal("Cannot be duplicated"));
+   public void appendHoverText(ItemStack itemstack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> list, TooltipFlag flag) {
+      super.appendHoverText(itemstack, context, display, list, flag);
+      list.accept(Component.literal("Made with ancient materials that no longer exist"));
+      list.accept(Component.literal("Cannot be duplicated"));
    }
 }

@@ -3,16 +3,21 @@ package net.mcreator.flyingstuff.block.renderer;
 import net.mcreator.flyingstuff.block.entity.AridRewardDispenserTileEntity;
 import net.mcreator.flyingstuff.block.model.AridRewardDispenserBlockModel;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.renderer.GeoBlockRenderer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.resources.Identifier;
+import net.mcreator.flyingstuff.client.renderer.geo.SkyGeoBlockRenderState;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import com.geckolib.renderer.GeoBlockRenderer;
 
-public class AridRewardDispenserTileRenderer extends GeoBlockRenderer<AridRewardDispenserTileEntity> {
-   public AridRewardDispenserTileRenderer() {
-      super(new AridRewardDispenserBlockModel());
+public class AridRewardDispenserTileRenderer extends GeoBlockRenderer<AridRewardDispenserTileEntity, SkyGeoBlockRenderState> {
+   public AridRewardDispenserTileRenderer(BlockEntityRendererProvider.Context context) {
+      super(context, new AridRewardDispenserBlockModel());
    }
 
-   public RenderType getRenderType(AridRewardDispenserTileEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
-      return RenderType.entityTranslucent(this.getTextureLocation(animatable));
+   public RenderType getRenderType(SkyGeoBlockRenderState state, Identifier texture) {
+      return RenderTypes.entityTranslucent(texture);
    }
+   @Override
+   public SkyGeoBlockRenderState createRenderState() { return new SkyGeoBlockRenderState(); }
 }

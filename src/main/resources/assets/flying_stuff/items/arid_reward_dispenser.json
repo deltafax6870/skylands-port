@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "flying_stuff:item/arid_reward_dispenser",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

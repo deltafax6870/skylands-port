@@ -20,26 +20,22 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 public class FieryLeavesBlock extends LeavesBlock {
-   public FieryLeavesBlock() {
-      super(Properties.ofFullCopy(Blocks.OAK_LEAVES));
+   public FieryLeavesBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(0.0F, properties);
    }
 
-   public void appendHoverText(ItemStack itemstack, TooltipContext context, List<Component> list, TooltipFlag flag) {
-      super.appendHoverText(itemstack, context, list, flag);
-   }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+
+   @Override
+   public int getLightDampening(BlockState state) {
       return 5;
    }
 
    public VoxelShape getVisualShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
       return Shapes.empty();
    }
-
-   @OnlyIn(Dist.CLIENT)
    public void animateTick(BlockState blockstate, Level world, BlockPos pos, RandomSource random) {
       super.animateTick(blockstate, world, pos, random);
       Player entity = Minecraft.getInstance().player;
@@ -48,4 +44,11 @@ public class FieryLeavesBlock extends LeavesBlock {
       int z = pos.getZ();
       FieryLeavesClientDisplayRandomTickProcedure.execute(world, (double)x, (double)y, (double)z);
    }
+   @Override
+   protected void spawnFallingLeavesParticle(net.minecraft.world.level.Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
+      // Original leaves had no falling-leaf particle effect.
+   }
+   public static final com.mojang.serialization.MapCodec<FieryLeavesBlock> CODEC = simpleCodec(FieryLeavesBlock::new);
+   @Override
+   public com.mojang.serialization.MapCodec<FieryLeavesBlock> codec() { return CODEC; }
 }

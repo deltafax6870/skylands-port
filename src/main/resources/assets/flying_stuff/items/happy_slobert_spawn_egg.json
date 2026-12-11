@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "flying_stuff:item/happy_slobert_spawn_egg",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 39270
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 10269864
+      }
+    ]
+  }
+}

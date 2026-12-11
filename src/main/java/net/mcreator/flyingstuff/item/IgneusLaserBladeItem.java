@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
@@ -16,7 +16,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow.Pickup;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileWeaponItem;
@@ -29,11 +29,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class IgneusLaserBladeItem extends Item {
-   public IgneusLaserBladeItem() {
-      super(new Properties().durability(400).fireResistant().rarity(Rarity.RARE));
+   public IgneusLaserBladeItem(net.minecraft.world.item.Item.Properties properties) {
+      super(properties.durability(400).fireResistant().rarity(Rarity.RARE));
    }
 
-   public int getUseDuration(ItemStack itemstack) {
+   public int getUseDuration(ItemStack itemstack, net.minecraft.world.entity.LivingEntity user) {
       return 72000;
    }
 
@@ -41,38 +41,40 @@ public class IgneusLaserBladeItem extends Item {
       return 1.5F;
    }
 
-   public ItemAttributeModifiers getDefaultAttributeModifiers() {
-      return super.getDefaultAttributeModifiers()
+   public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
+      return super.getDefaultAttributeModifiers(stack)
          .withModifierAdded(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 6.0, Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
          .withModifierAdded(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.4, Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
    }
 
-   public void appendHoverText(ItemStack itemstack, TooltipContext context, List<Component> list, TooltipFlag flag) {
-      super.appendHoverText(itemstack, context, list, flag);
-      list.add(Component.literal("Right Click For Special Ability"));
+   public void appendHoverText(ItemStack itemstack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> list, TooltipFlag flag) {
+      super.appendHoverText(itemstack, context, display, list, flag);
+      list.accept(Component.literal("Right Click For Special Ability"));
    }
 
-   public InteractionResultHolder<ItemStack> use(Level world, Player entity, InteractionHand hand) {
-      InteractionResultHolder<ItemStack> ar = InteractionResultHolder.fail(entity.getItemInHand(hand));
+   public InteractionResult use(Level world, Player entity, InteractionHand hand) {
+      InteractionResult ar = InteractionResult.FAIL;
       if (entity.getAbilities().instabuild || this.findAmmo(entity) != ItemStack.EMPTY) {
-         ar = InteractionResultHolder.success(entity.getItemInHand(hand));
+         ar = InteractionResult.SUCCESS;
          entity.startUsingItem(hand);
       }
 
       return ar;
    }
 
-   public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
+   public void hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
       itemstack.hurtAndBreak(1, entity, EquipmentSlot.MAINHAND);
       IgneusLaserBladeLivingEntityIsHitWithToolProcedure.execute(entity);
-      return true;
+      return;
    }
 
-   public void releaseUsing(ItemStack itemstack, Level world, LivingEntity entity, int time) {
+   public boolean releaseUsing(ItemStack itemstack, Level world, LivingEntity entity, int time) {
+      boolean fired = false;
       if (!world.isClientSide() && entity instanceof ServerPlayer player) {
          ItemStack stack = this.findAmmo(player);
          if (player.getAbilities().instabuild || stack != ItemStack.EMPTY) {
             FireWaveEntity projectile = FireWaveEntity.shoot(world, entity, world.getRandom());
+            fired = true;
             itemstack.hurtAndBreak(1, entity, entity.getUsedItemHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             if (player.getAbilities().instabuild) {
                projectile.pickup = Pickup.CREATIVE_ONLY;
@@ -94,13 +96,15 @@ public class IgneusLaserBladeItem extends Item {
             IgneusLaserBladeRangedItemUsedProcedure.execute(entity, itemstack);
          }
       }
+
+      return fired;
    }
 
    private ItemStack findAmmo(Player player) {
       ItemStack stack = ProjectileWeaponItem.getHeldProjectile(player, e -> e.getItem() == FireWaveEntity.PROJECTILE_ITEM.getItem());
       if (stack == ItemStack.EMPTY) {
-         for (int i = 0; i < player.getInventory().items.size(); i++) {
-            ItemStack teststack = (ItemStack)player.getInventory().items.get(i);
+         for (int i = 0; i < player.getInventory().getNonEquipmentItems().size(); i++) {
+            ItemStack teststack = (ItemStack)player.getInventory().getNonEquipmentItems().get(i);
             if (teststack != null && teststack.getItem() == FireWaveEntity.PROJECTILE_ITEM.getItem()) {
                stack = teststack;
                break;

@@ -3,7 +3,7 @@ package net.mcreator.flyingstuff.entity;
 import net.mcreator.flyingstuff.procedures.FriendlyVexOnEntityTickUpdateProcedure;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -65,19 +65,19 @@ public class FriendlyVexEntity extends PathfinderMob {
    }
 
    public SoundEvent getHurtSound(DamageSource ds) {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.allay.ambient_with_item"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.allay.ambient_with_item"));
    }
 
    public SoundEvent getDeathSound() {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.generic.death"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.generic.death"));
    }
 
    public boolean causeFallDamage(float l, float d, DamageSource source) {
       return false;
    }
 
-   public boolean hurt(DamageSource damagesource, float amount) {
-      return damagesource.getDirectEntity() instanceof Player ? false : super.hurt(damagesource, amount);
+   public boolean hurtServer(net.minecraft.server.level.ServerLevel serverLevel, DamageSource damagesource, float amount) {
+      return damagesource.getDirectEntity() instanceof Player ? false : super.hurtServer(serverLevel, damagesource, amount);
    }
 
    public void baseTick() {

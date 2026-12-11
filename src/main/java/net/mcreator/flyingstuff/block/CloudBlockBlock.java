@@ -18,17 +18,16 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 public class CloudBlockBlock extends Block {
-   public CloudBlockBlock() {
+   public CloudBlockBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .instrument(NoteBlockInstrument.BASEDRUM)
             .mapColor(MapColor.NONE)
             .sound(SoundType.SNOW)
             .strength(0.1F, 1.0F)
-            .noCollission()
+            .noCollision()
             .noOcclusion()
             .isRedstoneConductor((bs, br, bp) -> false)
       );
@@ -38,19 +37,19 @@ public class CloudBlockBlock extends Block {
       return adjacentBlockState.getBlock() == this ? true : super.skipRendering(state, adjacentBlockState, side);
    }
 
-   public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+   @Override
+   public boolean propagatesSkylightDown(BlockState state) {
       return true;
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 0;
    }
 
    public VoxelShape getVisualShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
       return Shapes.empty();
    }
-
-   @OnlyIn(Dist.CLIENT)
    public void animateTick(BlockState blockstate, Level world, BlockPos pos, RandomSource random) {
       super.animateTick(blockstate, world, pos, random);
       Player entity = Minecraft.getInstance().player;

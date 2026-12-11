@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a"
+  ],
+  "key": {
+    "a": "flying_stuff:glaciated_planks"
+  },
+  "result": {
+    "count": 1,
+    "id": "flying_stuff:glaciated_wood_button"
+  }
+}

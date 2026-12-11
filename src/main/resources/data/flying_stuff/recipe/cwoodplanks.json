@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "flying_stuff:celestial_log"
+  ],
+  "result": {
+    "count": 4,
+    "id": "flying_stuff:celestial_planks"
+  }
+}

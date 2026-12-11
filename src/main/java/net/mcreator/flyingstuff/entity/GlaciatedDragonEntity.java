@@ -10,7 +10,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.SynchedEntityData.Builder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -34,19 +34,18 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.ThrownPotion;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThrownPotion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.PlayState;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
-import software.bernie.geckolib.animation.AnimationController.State;
-import software.bernie.geckolib.util.GeckoLibUtil;
+import com.geckolib.animatable.GeoEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.state.AnimationTest;
+import com.geckolib.animation.object.PlayState;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar;
+import com.geckolib.util.GeckoLibUtil;
 
 public class GlaciatedDragonEntity extends Monster implements RangedAttackMob, GeoEntity {
    public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(GlaciatedDragonEntity.class, EntityDataSerializers.BOOLEAN);
@@ -124,7 +123,7 @@ public class GlaciatedDragonEntity extends Monster implements RangedAttackMob, G
                public void tick() {
                   LivingEntity livingentity = GlaciatedDragonEntity.this.getTarget();
                   if (GlaciatedDragonEntity.this.getBoundingBox().intersects(livingentity.getBoundingBox())) {
-                     GlaciatedDragonEntity.this.doHurtTarget(livingentity);
+                     GlaciatedDragonEntity.this.doHurtTarget((net.minecraft.server.level.ServerLevel) GlaciatedDragonEntity.this.level(), livingentity);
                   } else {
                      double d0 = GlaciatedDragonEntity.this.distanceToSqr(livingentity);
                      if (d0 < 40.0) {
@@ -154,34 +153,34 @@ public class GlaciatedDragonEntity extends Monster implements RangedAttackMob, G
    }
 
    public SoundEvent getAmbientSound() {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("flying_stuff:ice_dragon_flap"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("flying_stuff:ice_dragon_flap"));
    }
 
    public SoundEvent getHurtSound(DamageSource ds) {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("flying_stuff:dragon_attack"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("flying_stuff:dragon_attack"));
    }
 
    public SoundEvent getDeathSound() {
-      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("flying_stuff:dragon_final_kill"));
+      return (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("flying_stuff:dragon_final_kill"));
    }
 
    public boolean causeFallDamage(float l, float d, DamageSource source) {
       return false;
    }
 
-   public boolean hurt(DamageSource source, float amount) {
-      return !(source.getDirectEntity() instanceof ThrownPotion) && !(source.getDirectEntity() instanceof AreaEffectCloud) ? super.hurt(source, amount) : false;
+   public boolean hurtServer(net.minecraft.server.level.ServerLevel serverLevel, DamageSource source, float amount) {
+      return !(source.getDirectEntity() instanceof AbstractThrownPotion) && !(source.getDirectEntity() instanceof AreaEffectCloud) ? super.hurtServer(serverLevel, source, amount) : false;
    }
 
-   public void addAdditionalSaveData(CompoundTag compound) {
+   public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
       super.addAdditionalSaveData(compound);
       compound.putString("Texture", this.getTexture());
    }
 
-   public void readAdditionalSaveData(CompoundTag compound) {
+   public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
       super.readAdditionalSaveData(compound);
-      if (compound.contains("Texture")) {
-         this.setTexture(compound.getString("Texture"));
+      if (compound.getString("Texture").isPresent()) {
+         this.setTexture(compound.getStringOr("Texture", ""));
       }
    }
 
@@ -222,7 +221,7 @@ public class GlaciatedDragonEntity extends Monster implements RangedAttackMob, G
       return builder.add(Attributes.FLYING_SPEED, 1.0);
    }
 
-   private PlayState movementPredicate(AnimationState event) {
+   private PlayState movementPredicate(AnimationTest<GlaciatedDragonEntity> event) {
       if (this.animationprocedure.equals("empty")) {
          if (this.isDeadOrDying()) {
             return event.setAndContinue(RawAnimation.begin().thenPlay("death"));
@@ -234,11 +233,11 @@ public class GlaciatedDragonEntity extends Monster implements RangedAttackMob, G
       }
    }
 
-   private PlayState attackingPredicate(AnimationState event) {
+   private PlayState attackingPredicate(AnimationTest<GlaciatedDragonEntity> event) {
       double d1 = this.getX() - this.xOld;
       double d0 = this.getZ() - this.zOld;
       float velocity = (float)Math.sqrt(d1 * d1 + d0 * d0);
-      if (this.getAttackAnim(event.getPartialTick()) > 0.0F && !this.swinging) {
+      if (this.getAttackAnim(event.renderState().getPartialTick()) > 0.0F && !this.swinging) {
          this.swinging = true;
          this.lastSwing = this.level().getGameTime();
       }
@@ -247,25 +246,26 @@ public class GlaciatedDragonEntity extends Monster implements RangedAttackMob, G
          this.swinging = false;
       }
 
-      if ((this.swinging || (Boolean)this.entityData.get(SHOOT)) && event.getController().getAnimationState() == State.STOPPED) {
-         event.getController().forceAnimationReset();
+      if ((this.swinging || (Boolean)this.entityData.get(SHOOT)) && (event.controller().getCurrentRawAnimation() == null || event.controller().hasAnimationFinished())) {
+         event.controller().reset();
          return event.setAndContinue(RawAnimation.begin().thenPlay("attacl"));
       } else {
          return PlayState.CONTINUE;
       }
    }
 
-   private PlayState procedurePredicate(AnimationState event) {
-      if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == State.STOPPED) {
-         event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-         if (event.getController().getAnimationState() == State.STOPPED) {
-            this.animationprocedure = "empty";
-            event.getController().forceAnimationReset();
-         }
-      } else if (this.animationprocedure.equals("empty")) {
+   private PlayState procedurePredicate(AnimationTest<GlaciatedDragonEntity> event) {
+      if (this.animationprocedure.equals("empty")) {
          return PlayState.STOP;
       }
-
+      RawAnimation requested = RawAnimation.begin().thenPlay(this.animationprocedure);
+      if (!event.isCurrentAnimation(requested)) {
+         event.setAnimation(requested);
+      } else if (event.controller().hasAnimationFinished()) {
+         this.animationprocedure = "empty";
+         event.controller().reset();
+         return PlayState.STOP;
+      }
       return PlayState.CONTINUE;
    }
 
@@ -273,7 +273,9 @@ public class GlaciatedDragonEntity extends Monster implements RangedAttackMob, G
       this.deathTime++;
       if (this.deathTime == 40) {
          this.remove(RemovalReason.KILLED);
-         this.dropExperience(this.getLastHurtByMob());
+         if (this.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.dropExperience(serverLevel, this.getLastHurtByMob());
+         }
          GlaciatedDragonDeathTimeIsReachedProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ());
       }
    }
@@ -287,9 +289,9 @@ public class GlaciatedDragonEntity extends Monster implements RangedAttackMob, G
    }
 
    public void registerControllers(ControllerRegistrar data) {
-      data.add(new AnimationController[]{new AnimationController(this, "movement", 4, this::movementPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "attacking", 4, this::attackingPredicate)});
-      data.add(new AnimationController[]{new AnimationController(this, "procedure", 4, this::procedurePredicate)});
+      data.add(new AnimationController[]{new AnimationController<GlaciatedDragonEntity>( "movement", 4, this::movementPredicate)});
+      data.add(new AnimationController[]{new AnimationController<GlaciatedDragonEntity>( "attacking", 4, this::attackingPredicate)});
+      data.add(new AnimationController[]{new AnimationController<GlaciatedDragonEntity>( "procedure", 4, this::procedurePredicate)});
    }
 
    public AnimatableInstanceCache getAnimatableInstanceCache() {

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "flying_stuff:smithing_template_upgrade_of_the_sky",
+  "base": "minecraft:netherite_sword",
+  "addition": "flying_stuff:ingot_of_the_sky",
+  "result": {
+    "id": "flying_stuff:sword_of_the_sky"
+  }
+}

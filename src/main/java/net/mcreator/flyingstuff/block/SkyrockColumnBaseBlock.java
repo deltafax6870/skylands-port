@@ -18,12 +18,13 @@ import net.minecraft.world.level.block.state.properties.Property;
 public class SkyrockColumnBaseBlock extends Block {
    public static final EnumProperty<Axis> AXIS = BlockStateProperties.AXIS;
 
-   public SkyrockColumnBaseBlock() {
-      super(Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE).strength(1.2F, 11.0F).requiresCorrectToolForDrops());
+   public SkyrockColumnBaseBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE).strength(1.2F, 11.0F).requiresCorrectToolForDrops());
       this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue(AXIS, Axis.Y));
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 4;
    }
 

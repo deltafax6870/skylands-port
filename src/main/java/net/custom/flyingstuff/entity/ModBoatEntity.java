@@ -13,16 +13,22 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.ByIdMap.OutOfBoundsStrategy;
 import net.minecraft.util.StringRepresentable.EnumCodec;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
 public class ModBoatEntity extends Boat {
-   private static final EntityDataAccessor<Integer> DATA_ID_TYPE = SynchedEntityData.defineId(Boat.class, EntityDataSerializers.INT);
+   private static final EntityDataAccessor<Integer> DATA_ID_TYPE = SynchedEntityData.defineId(ModBoatEntity.class, EntityDataSerializers.INT);
 
    public ModBoatEntity(EntityType<? extends Boat> pEntityType, Level pLevel) {
-      super(pEntityType, pLevel);
+      this(pEntityType, pLevel, new java.util.concurrent.atomic.AtomicReference<>());
+   }
+
+   private ModBoatEntity(EntityType<? extends Boat> entityType, Level level,
+         java.util.concurrent.atomic.AtomicReference<ModBoatEntity> owner) {
+      super(entityType, level, () -> owner.get().getVariantDropItem());
+      owner.set(this);
    }
 
    public ModBoatEntity(Level level, double pX, double pY, double pZ) {
@@ -33,7 +39,7 @@ public class ModBoatEntity extends Boat {
       this.zo = pZ;
    }
 
-   public Item getDropItem() {
+   public Item getVariantDropItem() {
       return switch (this.getModVariant()) {
          case GOLDEN_LEAVES -> (Item)FlyingStuffModSigns.GOLDEN_LEAVES_BOAT.get();
          case GLACIATED -> (Item)FlyingStuffModSigns.GLACIATED_BOAT.get();
@@ -55,13 +61,15 @@ public class ModBoatEntity extends Boat {
       builder.define(DATA_ID_TYPE, ModBoatEntity.Type.GOLDEN_LEAVES.ordinal());
    }
 
-   protected void addAdditionalSaveData(CompoundTag pCompound) {
+   protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput pCompound) {
+      super.addAdditionalSaveData(pCompound);
       pCompound.putString("Type", this.getModVariant().getSerializedName());
    }
 
-   protected void readAdditionalSaveData(CompoundTag pCompound) {
-      if (pCompound.contains("Type", 8)) {
-         this.setVariant(ModBoatEntity.Type.byName(pCompound.getString("Type")));
+   protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput pCompound) {
+      super.readAdditionalSaveData(pCompound);
+      if (pCompound.getString("Type").isPresent()) {
+         this.setVariant(ModBoatEntity.Type.byName(pCompound.getStringOr("Type", "")));
       }
    }
 

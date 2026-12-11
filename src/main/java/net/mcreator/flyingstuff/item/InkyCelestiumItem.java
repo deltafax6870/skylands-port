@@ -5,7 +5,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.Item.Properties;
 
 public class InkyCelestiumItem extends Item {
-   public InkyCelestiumItem() {
-      super(new Properties().stacksTo(64).rarity(Rarity.COMMON));
+   public InkyCelestiumItem(net.minecraft.world.item.Item.Properties properties) {
+      super(properties.stacksTo(64).rarity(Rarity.COMMON));
    }
 }

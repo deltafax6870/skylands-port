@@ -7,42 +7,17 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.PickaxeItem;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 
-public class ShovelOfTheSkyItem extends PickaxeItem {
-   public ShovelOfTheSkyItem() {
+public class ShovelOfTheSkyItem extends Item {
+   public ShovelOfTheSkyItem(net.minecraft.world.item.Item.Properties properties) {
       super(
-         new Tier() {
-            public int getUses() {
-               return 3104;
-            }
 
-            public float getSpeed() {
-               return 11.0F;
-            }
-
-            public float getAttackDamageBonus() {
-               return 2.0F;
-            }
-
-            public TagKey<Block> getIncorrectBlocksForDrops() {
-               return BlockTags.INCORRECT_FOR_NETHERITE_TOOL;
-            }
-
-            public int getEnchantmentValue() {
-               return 20;
-            }
-
-            public Ingredient getRepairIngredient() {
-               return Ingredient.of();
-            }
-         },
-         new Properties()
+         properties.pickaxe(new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 3104, 11.0F, 2.0F, 20, net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("flying_stuff", "repairs/shovel_of_the_sky"))), 0.0F, 0.0F)
             .fireResistant()
             .attributes(
                ItemAttributeModifiers.builder()

@@ -22,11 +22,11 @@ public class AbyssalDoorOnBlockRightClickedProcedure {
          BlockState _bs = ((Block)FlyingStuffModBlocks.WALKABLE_ABYSSAL_DOOR.get()).defaultBlockState();
          BlockState _bso = world.getBlockState(_bp);
 
-         for (Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
-            Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+         for (var entry : _bso.getValues().toList()) {
+            Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.property().getName());
             if (_property != null && _bs.getValue(_property) != null) {
                try {
-                  _bs = (BlockState)_bs.setValue(_property, (Comparable) entry.getValue());
+                  _bs = (BlockState)_bs.setValue(_property, (Comparable) entry.value());
                } catch (Exception var17) {
                }
             }

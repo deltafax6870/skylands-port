@@ -8,7 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -24,16 +24,16 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class GlaciatedTreeSaplingBlock extends FlowerBlock {
-   public GlaciatedTreeSaplingBlock() {
+   public GlaciatedTreeSaplingBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         MobEffects.MOVEMENT_SPEED,
+         MobEffects.SPEED,
          100.0F,
-         Properties.of()
+         properties
             .mapColor(MapColor.PLANT)
             .randomTicks()
             .sound(SoundType.GRASS)
             .instabreak()
-            .noCollission()
+            .noCollision()
             .offsetType(OffsetType.XZ)
             .pushReaction(PushReaction.DESTROY)
       );
@@ -61,11 +61,11 @@ public class GlaciatedTreeSaplingBlock extends FlowerBlock {
       return InteractionResult.SUCCESS;
    }
 
-   public ItemInteractionResult useItemOn(
+   public InteractionResult useItemOn(
       ItemStack itemstack, BlockState blockstate, Level world, BlockPos pos, Player entity, InteractionHand hand, BlockHitResult hit
    ) {
       super.useItemOn(itemstack, blockstate, world, pos, entity, hand, hit);
       GlaciatedTreeSaplingBonemealProcedure.execute(world, (double)pos.getX(), (double)pos.getY(), (double)pos.getZ(), entity);
-      return ItemInteractionResult.SUCCESS;
+      return InteractionResult.SUCCESS;
    }
 }

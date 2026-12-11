@@ -14,7 +14,7 @@ public class IceArrowProjectileHitsLivingEntityProcedure {
          }
 
          if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
-            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1));
+            _entity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1));
          }
       }
    }

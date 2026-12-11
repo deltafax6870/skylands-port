@@ -9,20 +9,17 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 public class MasterKeyItem extends Item {
-   public MasterKeyItem() {
-      super(new Properties().stacksTo(1).rarity(Rarity.EPIC));
+   public MasterKeyItem(net.minecraft.world.item.Item.Properties properties) {
+      super(properties.stacksTo(1).rarity(Rarity.EPIC));
    }
-
-   @OnlyIn(Dist.CLIENT)
    public boolean isFoil(ItemStack itemstack) {
       return true;
    }
 
-   public void appendHoverText(ItemStack itemstack, TooltipContext context, List<Component> list, TooltipFlag flag) {
-      super.appendHoverText(itemstack, context, list, flag);
-      list.add(Component.literal("An ancient key, but what is it for?"));
+   public void appendHoverText(ItemStack itemstack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> list, TooltipFlag flag) {
+      super.appendHoverText(itemstack, context, display, list, flag);
+      list.accept(Component.literal("An ancient key, but what is it for?"));
    }
 }

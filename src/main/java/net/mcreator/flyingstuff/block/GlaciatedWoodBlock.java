@@ -18,12 +18,13 @@ import net.minecraft.world.level.block.state.properties.Property;
 public class GlaciatedWoodBlock extends Block {
    public static final EnumProperty<Axis> AXIS = BlockStateProperties.AXIS;
 
-   public GlaciatedWoodBlock() {
-      super(Properties.of().ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(0.7F, 5.0F).friction(0.8F));
+   public GlaciatedWoodBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+      super(properties.ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(0.7F, 5.0F).friction(0.8F));
       this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue(AXIS, Axis.Y));
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 15;
    }
 

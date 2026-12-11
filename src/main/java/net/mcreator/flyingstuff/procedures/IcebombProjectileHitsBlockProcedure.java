@@ -6,7 +6,7 @@ import net.mcreator.flyingstuff.init.FlyingStuffModParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -43,7 +43,7 @@ public class IcebombProjectileHitsBlockProcedure {
             _level.playSound(
                null,
                BlockPos.containing(x, y, z),
-               (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("flying_stuff:ice_bomb_hits")),
+               (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("flying_stuff:ice_bomb_hits")),
                SoundSource.PLAYERS,
                1.0F,
                1.0F
@@ -53,7 +53,7 @@ public class IcebombProjectileHitsBlockProcedure {
                x,
                y,
                z,
-               (SoundEvent)BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("flying_stuff:ice_bomb_hits")),
+               (SoundEvent)BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("flying_stuff:ice_bomb_hits")),
                SoundSource.PLAYERS,
                1.0F,
                1.0F,

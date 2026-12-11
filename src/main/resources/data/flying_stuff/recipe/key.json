@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cde",
+    "afa"
+  ],
+  "key": {
+    "a": "minecraft:diamond",
+    "b": "flying_stuff:celestium_core",
+    "c": "flying_stuff:inky_celestium_core",
+    "d": "minecraft:netherite_ingot",
+    "e": "flying_stuff:amber_celestium_core",
+    "f": "flying_stuff:pale_celestium_core"
+  },
+  "result": {
+    "count": 1,
+    "id": "flying_stuff:master_key"
+  }
+}

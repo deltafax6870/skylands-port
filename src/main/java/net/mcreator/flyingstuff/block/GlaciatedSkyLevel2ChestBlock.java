@@ -13,12 +13,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -36,7 +35,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
@@ -44,18 +43,18 @@ import net.minecraft.world.phys.BlockHitResult;
 public class GlaciatedSkyLevel2ChestBlock extends BaseEntityBlock implements EntityBlock {
    public static final MapCodec<GlaciatedSkyLevel2ChestBlock> CODEC = RecordCodecBuilder.mapCodec(
       instance -> instance.group(Properties.CODEC.fieldOf("properties").forGetter(BlockBehaviour::properties))
-            .apply(instance, props -> new GlaciatedSkyLevel2ChestBlock())
+            .apply(instance, props -> new GlaciatedSkyLevel2ChestBlock(props))
    );
    public static final IntegerProperty ANIMATION = IntegerProperty.create("animation", 0, 1);
-   public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+   public static final EnumProperty<net.minecraft.core.Direction> FACING = HorizontalDirectionalBlock.FACING;
 
    public MapCodec<GlaciatedSkyLevel2ChestBlock> codec() {
       return CODEC;
    }
 
-   public GlaciatedSkyLevel2ChestBlock() {
+   public GlaciatedSkyLevel2ChestBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .sound(SoundType.METAL)
             .strength(-1.0F, 3600000.0F)
             .requiresCorrectToolForDrops()
@@ -66,7 +65,7 @@ public class GlaciatedSkyLevel2ChestBlock extends BaseEntityBlock implements Ent
    }
 
    public RenderShape getRenderShape(BlockState state) {
-      return RenderShape.ENTITYBLOCK_ANIMATED;
+      return RenderShape.INVISIBLE;
    }
 
    @Nullable
@@ -74,11 +73,13 @@ public class GlaciatedSkyLevel2ChestBlock extends BaseEntityBlock implements Ent
       return ((BlockEntityType)FlyingStuffModBlockEntities.GLACIATED_SKY_LEVEL_2_CHEST.get()).create(blockPos, blockState);
    }
 
-   public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+   @Override
+   public boolean propagatesSkylightDown(BlockState state) {
       return true;
    }
 
-   public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+   @Override
+   public int getLightDampening(BlockState state) {
       return 0;
    }
 
@@ -99,7 +100,7 @@ public class GlaciatedSkyLevel2ChestBlock extends BaseEntityBlock implements Ent
    }
 
    public boolean canHarvestBlock(BlockState state, BlockGetter world, BlockPos pos, Player player) {
-      return player.getInventory().getSelected().getItem() instanceof TieredItem tieredItem ? TierHelper.getLevel(tieredItem.getTier()) >= 1 : false;
+      return player.getMainHandItem().isCorrectToolForDrops(state);
    }
 
    public List<ItemStack> getDrops(BlockState state, net.minecraft.world.level.storage.loot.LootParams.Builder builder) {
@@ -120,7 +121,7 @@ public class GlaciatedSkyLevel2ChestBlock extends BaseEntityBlock implements Ent
       return InteractionResult.SUCCESS;
    }
 
-   public ItemInteractionResult useItemOn(
+   public InteractionResult useItemOn(
       ItemStack itemstack, BlockState blockstate, Level world, BlockPos pos, Player entity, InteractionHand hand, BlockHitResult hit
    ) {
       super.useItemOn(itemstack, blockstate, world, pos, entity, hand, hit);
@@ -132,7 +133,7 @@ public class GlaciatedSkyLevel2ChestBlock extends BaseEntityBlock implements Ent
       double hitZ = hit.getLocation().z;
       Direction direction = hit.getDirection();
       GlaciatedSkyLevel2ChestOnRightCLickProcedure.execute(world, (double)x, (double)y, (double)z, entity);
-      return ItemInteractionResult.SUCCESS;
+      return InteractionResult.SUCCESS;
    }
 
    public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {

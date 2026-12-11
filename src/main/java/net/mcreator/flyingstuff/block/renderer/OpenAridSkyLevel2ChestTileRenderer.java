@@ -3,16 +3,21 @@ package net.mcreator.flyingstuff.block.renderer;
 import net.mcreator.flyingstuff.block.entity.OpenAridSkyLevel2ChestTileEntity;
 import net.mcreator.flyingstuff.block.model.OpenAridSkyLevel2ChestBlockModel;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.renderer.GeoBlockRenderer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.resources.Identifier;
+import net.mcreator.flyingstuff.client.renderer.geo.SkyGeoBlockRenderState;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import com.geckolib.renderer.GeoBlockRenderer;
 
-public class OpenAridSkyLevel2ChestTileRenderer extends GeoBlockRenderer<OpenAridSkyLevel2ChestTileEntity> {
-   public OpenAridSkyLevel2ChestTileRenderer() {
-      super(new OpenAridSkyLevel2ChestBlockModel());
+public class OpenAridSkyLevel2ChestTileRenderer extends GeoBlockRenderer<OpenAridSkyLevel2ChestTileEntity, SkyGeoBlockRenderState> {
+   public OpenAridSkyLevel2ChestTileRenderer(BlockEntityRendererProvider.Context context) {
+      super(context, new OpenAridSkyLevel2ChestBlockModel());
    }
 
-   public RenderType getRenderType(OpenAridSkyLevel2ChestTileEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
-      return RenderType.entityTranslucent(this.getTextureLocation(animatable));
+   public RenderType getRenderType(SkyGeoBlockRenderState state, Identifier texture) {
+      return RenderTypes.entityTranslucent(texture);
    }
+   @Override
+   public SkyGeoBlockRenderState createRenderState() { return new SkyGeoBlockRenderState(); }
 }

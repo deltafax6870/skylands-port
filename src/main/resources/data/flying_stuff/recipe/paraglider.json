@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aba",
+    "bcb",
+    "ded"
+  ],
+  "key": {
+    "a": "#minecraft:wool",
+    "b": "minecraft:iron_ingot",
+    "c": "minecraft:leather",
+    "d": "minecraft:string",
+    "e": "flying_stuff:celestium"
+  },
+  "result": {
+    "count": 1,
+    "id": "flying_stuff:glider"
+  }
+}

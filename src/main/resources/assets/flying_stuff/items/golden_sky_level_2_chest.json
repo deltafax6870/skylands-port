@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "flying_stuff:item/golden_sky_level_2_chest",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

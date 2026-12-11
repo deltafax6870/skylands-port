@@ -7,10 +7,10 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 
 public class InkyPressurePlateBlock extends PressurePlateBlock {
-   public InkyPressurePlateBlock() {
+   public InkyPressurePlateBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
          BlockSetType.OAK,
-         Properties.of().ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(1.1F, 11.0F).dynamicShape().forceSolidOn()
+         properties.ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(1.1F, 11.0F).dynamicShape().forceSolidOn()
       );
    }
 }

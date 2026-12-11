@@ -4,7 +4,7 @@ import java.util.Optional;
 import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.mcreator.flyingstuff.init.FlyingStuffModBlocks;
-import net.minecraft.BlockUtil.FoundRectangle;
+import net.minecraft.util.BlockUtil.FoundRectangle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos.MutableBlockPos;
@@ -76,7 +76,7 @@ public class UnderGroundPortalShape {
 
    @Nullable
    private BlockPos calculateBottomLeft(BlockPos p_77734_) {
-      int i = Math.max(this.level.getMinBuildHeight(), p_77734_.getY() - 21);
+      int i = Math.max(this.level.getMinY(), p_77734_.getY() - 21);
 
       while (p_77734_.getY() > i && isEmpty(this.level.getBlockState(p_77734_.below()))) {
          p_77734_ = p_77734_.below();

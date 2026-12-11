@@ -12,13 +12,13 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public class GoldenFernBlock extends DoublePlantBlock {
-   public GoldenFernBlock() {
+   public GoldenFernBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .mapColor(MapColor.PLANT)
             .sound(SoundType.LILY_PAD)
             .instabreak()
-            .noCollission()
+            .noCollision()
             .replaceable()
             .offsetType(OffsetType.XZ)
             .pushReaction(PushReaction.DESTROY)

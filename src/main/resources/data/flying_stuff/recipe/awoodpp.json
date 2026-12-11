@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aa"
+  ],
+  "key": {
+    "a": "flying_stuff:inky_planks"
+  },
+  "result": {
+    "count": 2,
+    "id": "flying_stuff:inky_pressure_plate"
+  }
+}

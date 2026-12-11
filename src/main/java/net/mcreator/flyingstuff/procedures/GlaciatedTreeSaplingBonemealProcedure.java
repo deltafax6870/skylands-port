@@ -2,7 +2,7 @@ package net.mcreator.flyingstuff.procedures;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -34,14 +34,14 @@ public class GlaciatedTreeSaplingBonemealProcedure {
          }
 
          if (Mth.nextInt(RandomSource.create(), 1, 8) <= 1 && world instanceof ServerLevel _serverworld) {
-            StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("flying_stuff", "ice_tree"));
+            StructureTemplate template = _serverworld.getStructureManager().getOrCreate(Identifier.fromNamespaceAndPath("flying_stuff", "ice_tree"));
             if (template != null) {
                template.placeInWorld(
                   _serverworld,
                   BlockPos.containing(x - 4.0, y, z - 5.0),
                   BlockPos.containing(x - 4.0, y, z - 5.0),
                   new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false),
-                  _serverworld.random,
+                  _serverworld.getRandom(),
                   3
                );
             }

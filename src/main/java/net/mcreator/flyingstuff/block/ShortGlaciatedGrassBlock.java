@@ -13,16 +13,16 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public class ShortGlaciatedGrassBlock extends FlowerBlock {
-   public ShortGlaciatedGrassBlock() {
+   public ShortGlaciatedGrassBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         MobEffects.MOVEMENT_SPEED,
+         MobEffects.SPEED,
          100.0F,
-         Properties.of()
+         properties
             .mapColor(MapColor.PLANT)
             .sound(SoundType.LARGE_AMETHYST_BUD)
             .instabreak()
             .lightLevel(s -> 3)
-            .noCollission()
+            .noCollision()
             .replaceable()
             .offsetType(OffsetType.XZ)
             .pushReaction(PushReaction.DESTROY)

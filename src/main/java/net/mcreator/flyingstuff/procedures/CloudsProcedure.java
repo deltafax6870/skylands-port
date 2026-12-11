@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
@@ -32,10 +32,10 @@ public class CloudsProcedure {
    }
 
    private static boolean is_in_biome(double x_new, double z_new, double y, LevelAccessor world) {
-      return world.getBiome(BlockPos.containing(x_new, y, z_new)).is(ResourceLocation.parse("flying_stuff:flying_islands"))
-         || world.getBiome(BlockPos.containing(x_new, y, z_new)).is(ResourceLocation.parse("flying_stuff:glaciated_floating_islands"))
-         || world.getBiome(BlockPos.containing(x_new, y, z_new)).is(ResourceLocation.parse("flying_stuff:lavic_floating_islands"))
-         || world.getBiome(BlockPos.containing(x_new, y, z_new)).is(ResourceLocation.parse("flying_stuff:arid_floating_islands"));
+      return world.getBiome(BlockPos.containing(x_new, y, z_new)).is(Identifier.parse("flying_stuff:flying_islands"))
+         || world.getBiome(BlockPos.containing(x_new, y, z_new)).is(Identifier.parse("flying_stuff:glaciated_floating_islands"))
+         || world.getBiome(BlockPos.containing(x_new, y, z_new)).is(Identifier.parse("flying_stuff:lavic_floating_islands"))
+         || world.getBiome(BlockPos.containing(x_new, y, z_new)).is(Identifier.parse("flying_stuff:arid_floating_islands"));
    }
 
    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, SimplexNoise noise) {
@@ -73,7 +73,7 @@ public class CloudsProcedure {
 
          if (FlyingStuffModVariables.CloudActiveOutside.getValue()
             && (world instanceof Level _lvl ? _lvl.dimension() : (world instanceof WorldGenLevel _wgl ? _wgl.getLevel().dimension() : Level.OVERWORLD))
-               == ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("minecraft:overworld"))) {
+               == ResourceKey.create(Registries.DIMENSION, Identifier.parse("minecraft:overworld"))) {
             if ((double)Mth.nextFloat(rand, 0.0F, 1.0F) < 0.65) {
                return;
             }

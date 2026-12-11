@@ -1,65 +1,61 @@
 package net.custom.flyingstuff.entity.client;
 
-import com.google.common.collect.ImmutableMap;
-import com.mojang.datafixers.util.Pair;
+import com.mojang.blaze3d.vertex.PoseStack;
+import java.util.EnumMap;
 import java.util.Map;
-import java.util.stream.Stream;
 import net.custom.flyingstuff.entity.ModBoatEntity;
 import net.custom.flyingstuff.entity.ModChestBoatEntity;
-import net.minecraft.client.model.BoatModel;
-import net.minecraft.client.model.ChestBoatModel;
-import net.minecraft.client.model.ListModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.BoatRenderer;
+import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.client.renderer.entity.state.BoatRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 
-public class ModBoatRenderer extends BoatRenderer {
-   private final Map<ModBoatEntity.Type, Pair<ResourceLocation, ListModel<Boat>>> boatResources;
+/** Capture variant selection with the render state; never mutate a shared renderer texture. */
+public class ModBoatRenderer extends EntityRenderer<AbstractBoat, ModBoatRenderer.VariantState> {
+    private final Map<ModBoatEntity.Type, BoatRenderer> variants = new EnumMap<>(ModBoatEntity.Type.class);
 
-   public ModBoatRenderer(Context pContext, boolean pChestBoat) {
-      super(pContext, pChestBoat);
-      this.boatResources = Stream.of(ModBoatEntity.Type.values())
-         .collect(
-            ImmutableMap.toImmutableMap(
-               type -> type,
-               type -> Pair.of(
-                     ResourceLocation.fromNamespaceAndPath("flying_stuff", getTextureLocation(type, pChestBoat)),
-                     this.createBoatModel(pContext, type, pChestBoat)
-                  )
-            )
-         );
-   }
+    public ModBoatRenderer(Context context, boolean chestBoat) {
+        super(context);
+        this.shadowRadius = 0.8F;
+        for (ModBoatEntity.Type type : ModBoatEntity.Type.values()) {
+            variants.put(type, new BoatRenderer(context, chestBoat ? createChestBoatModelName(type) : createBoatModelName(type)));
+        }
+    }
 
-   private static String getTextureLocation(ModBoatEntity.Type pType, boolean pChestBoat) {
-      return pChestBoat ? "textures/entity/chest_boat/" + pType.getName() + ".png" : "textures/entity/boat/" + pType.getName() + ".png";
-   }
+    @Override
+    public VariantState createRenderState() { return new VariantState(); }
 
-   private ListModel<Boat> createBoatModel(Context pContext, ModBoatEntity.Type pType, boolean pChestBoat) {
-      ModelLayerLocation modellayerlocation = pChestBoat ? createChestBoatModelName(pType) : createBoatModelName(pType);
-      ModelPart modelpart = pContext.bakeLayer(modellayerlocation);
-      return (ListModel<Boat>)(pChestBoat ? new ChestBoatModel(modelpart) : new BoatModel(modelpart));
-   }
+    @Override
+    public void extractRenderState(AbstractBoat entity, VariantState state, float partialTick) {
+        ModBoatEntity.Type type = entity instanceof ModBoatEntity boat ? boat.getModVariant()
+                : entity instanceof ModChestBoatEntity boat ? boat.getModVariant() : ModBoatEntity.Type.GOLDEN_LEAVES;
+        state.renderer = variants.get(type);
+        state.renderer.extractRenderState(entity, state, partialTick);
+    }
 
-   public static ModelLayerLocation createBoatModelName(ModBoatEntity.Type pType) {
-      return createLocation("boat/" + pType.getName(), "main");
-   }
+    @Override
+    public void submit(VariantState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        state.renderer.submit(state, poseStack, collector, camera);
+    }
 
-   public static ModelLayerLocation createChestBoatModelName(ModBoatEntity.Type pType) {
-      return createLocation("chest_boat/" + pType.getName(), "main");
-   }
+    public static ModelLayerLocation createBoatModelName(ModBoatEntity.Type type) {
+        return createLocation("boat/" + type.getName(), "main");
+    }
 
-   private static ModelLayerLocation createLocation(String pPath, String pModel) {
-      return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("flying_stuff", pPath), pModel);
-   }
+    public static ModelLayerLocation createChestBoatModelName(ModBoatEntity.Type type) {
+        return createLocation("chest_boat/" + type.getName(), "main");
+    }
 
-   public Pair<ResourceLocation, ListModel<Boat>> getModelWithLocation(Boat boat) {
-      if (boat instanceof ModBoatEntity modBoat) {
-         return this.boatResources.get(modBoat.getModVariant());
-      } else {
-         return boat instanceof ModChestBoatEntity modChestBoatEntity ? this.boatResources.get(modChestBoatEntity.getModVariant()) : null;
-      }
-   }
+    private static ModelLayerLocation createLocation(String path, String model) {
+        return new ModelLayerLocation(Identifier.fromNamespaceAndPath("flying_stuff", path), model);
+    }
+
+    public static final class VariantState extends BoatRenderState {
+        private BoatRenderer renderer;
+    }
 }

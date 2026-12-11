@@ -17,12 +17,12 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
 public class UnderGroundItem extends Item {
-   public UnderGroundItem() {
-      super(new Properties().durability(64));
+   public UnderGroundItem(net.minecraft.world.item.Item.Properties properties) {
+      super(properties.durability(64));
    }
 
-   public void appendHoverText(ItemStack itemstack, TooltipContext context, List<Component> list, TooltipFlag flag) {
-      super.appendHoverText(itemstack, context, list, flag);
+   public void appendHoverText(ItemStack itemstack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> list, TooltipFlag flag) {
+      super.appendHoverText(itemstack, context, display, list, flag);
    }
 
    public InteractionResult useOn(UseOnContext context) {

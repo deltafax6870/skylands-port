@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "a  ",
+    "aa ",
+    "aaa"
+  ],
+  "key": {
+    "a": "flying_stuff:celestial_planks"
+  },
+  "result": {
+    "count": 4,
+    "id": "flying_stuff:celestial_stairs"
+  }
+}

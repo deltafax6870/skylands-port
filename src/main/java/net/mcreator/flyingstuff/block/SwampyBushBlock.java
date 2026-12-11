@@ -14,17 +14,16 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 public class SwampyBushBlock extends DoublePlantBlock {
-   public SwampyBushBlock() {
+   public SwampyBushBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
       super(
-         Properties.of()
+         properties
             .mapColor(MapColor.PLANT)
             .sound(SoundType.GRASS)
             .instabreak()
             .lightLevel(s -> 3)
-            .noCollission()
+            .noCollision()
             .replaceable()
             .offsetType(OffsetType.XZ)
             .pushReaction(PushReaction.DESTROY)
@@ -38,8 +37,6 @@ public class SwampyBushBlock extends DoublePlantBlock {
    public int getFireSpreadSpeed(BlockState state, BlockGetter world, BlockPos pos, Direction face) {
       return 60;
    }
-
-   @OnlyIn(Dist.CLIENT)
    public void animateTick(BlockState blockstate, Level world, BlockPos pos, RandomSource random) {
       super.animateTick(blockstate, world, pos, random);
       SwampyBushOnRandomClientDisplayTickProcedure.execute(world, (double)pos.getX(), (double)pos.getY(), (double)pos.getZ());

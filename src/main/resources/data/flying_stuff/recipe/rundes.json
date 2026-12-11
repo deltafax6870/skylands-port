@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "flying_stuff:glider",
+    "flying_stuff:rune_glider_design"
+  ],
+  "result": {
+    "count": 1,
+    "nbt": "{canvas:21}",
+    "id": "flying_stuff:glider"
+  }
+}

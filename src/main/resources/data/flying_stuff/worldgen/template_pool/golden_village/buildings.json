@@ -10,7 +10,8 @@
         "location": "flying_stuff:golden_village/house_medium",
         "processors": "minecraft:empty"
       }
-    },{
+    },
+    {
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
@@ -18,7 +19,6 @@
         "location": "flying_stuff:golden_village/house_small",
         "processors": "minecraft:empty"
       }
-   }
-   ]
-   
+    }
+  ]
 }
