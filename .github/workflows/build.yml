@@ -55,6 +55,14 @@ jobs:
             --output .local/dependencies-26.1.2/geckolib-neoforge-26.1.2-5.5.2.jar
           echo "e335e5392274016c0e50d52f867b8975c6ee9d21035b45e4baf853a4d2d9dd2d  .local/dependencies-26.1.2/geckolib-neoforge-26.1.2-5.5.2.jar" | sha256sum --check
           unzip -t .local/dependencies-26.1.2/geckolib-neoforge-26.1.2-5.5.2.jar
+      - name: Fetch the official Minecraft 1.21.1 resource archive for legacy egg textures
+        run: |
+          mkdir -p .local
+          curl --fail --location --retry 3 \
+            https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar \
+            --output .local/legacy-minecraft-resources.jar
+          echo "30c73b1c5da787909b2f73340419fdf13b9def88  .local/legacy-minecraft-resources.jar" | sha1sum --check
+          unzip -t .local/legacy-minecraft-resources.jar
       - name: Build all production variants
         run: ./gradlew --no-daemon clean build
       - name: Validate production mod jars
