@@ -1,5 +1,7 @@
 # Sky Lands — NeoForge 1.21.1 port
 
+[**Optimization report, benchmark data, and plots**](optimization.md) · [Reproduction and contribution guide](CONTRIBUTING.md)
+
 Unofficial compatibility work on [Sky Lands by DeepCanionStudio](https://github.com/DeepCanionStudio/SkyLandsForge).
 See [LICENSE.md](LICENSE.md) for original creator links and the upstream license discrepancy.
 See [TESTING.md](TESTING.md) for the Crystal Launcher verification results.
