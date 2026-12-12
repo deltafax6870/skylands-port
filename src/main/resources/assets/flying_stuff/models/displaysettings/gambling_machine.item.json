@@ -92,6 +92,6 @@
     }
   },
   "textures": {
-    "particle": "gambling_machine"
+    "particle": "flying_stuff:block/gambling_machine"
   }
 }

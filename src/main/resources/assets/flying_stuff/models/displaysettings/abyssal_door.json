@@ -22,6 +22,6 @@
     }
   },
   "textures": {
-    "particle": "flying_stuff:item/abyssal_door"
+    "particle": "flying_stuff:block/abyssal_door"
   }
 }
